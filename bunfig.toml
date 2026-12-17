@@ -4,6 +4,7 @@ ignorePatterns = [
   "**/.tanstack/**",
   ".agents",
   "src/components/ui",
+  "src/blocks/proto",
 ]
 
 [fmt.sortTailwindcss]

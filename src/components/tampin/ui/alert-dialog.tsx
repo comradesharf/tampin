@@ -1,7 +1,13 @@
 import * as UIAlertDialog from "@/components/ui/alert-dialog";
 import { useFormContext } from "@/components/tampin/ui/context";
-import { Block, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { useBlocker, useNavigate } from "@tanstack/react-router";
 import { submitWithFormErrors } from "@protovalidate-extensions/protovalidate-lingui/tanstack-form";
+import { Spinner } from "@/components/ui/spinner";
+
+function isPending(state: { isSubmitting: boolean; isValidating: boolean }) {
+  return state.isSubmitting || state.isValidating;
+}
 
 function AlertDialog(
   props: Omit<
@@ -11,27 +17,24 @@ function AlertDialog(
 ) {
   const form = useFormContext();
   const navigate = useNavigate();
+  // Read the live store even before React commits the disabled buttons.
+  const blockDismissal = () => isPending(form.state);
+  useBlocker({
+    shouldBlockFn: blockDismissal,
+    enableBeforeUnload: blockDismissal,
+  });
+
   return (
-    <form.Subscribe selector={({ isSubmitting }) => [isSubmitting]}>
-      {([isSubmitting]) => (
-        <Block shouldBlockFn={() => isSubmitting}>
-          <UIAlertDialog.AlertDialog
-            {...props}
-            defaultOpen
-            onOpenChange={(_open, eventDetails) => {
-              if (isSubmitting) {
-                eventDetails.cancel();
-              }
-            }}
-            onOpenChangeComplete={(isOpen) => {
-              if (!isOpen) {
-                void navigate({ to: ".." });
-              }
-            }}
-          />
-        </Block>
-      )}
-    </form.Subscribe>
+    <UIAlertDialog.AlertDialog
+      defaultOpen
+      {...props}
+      onOpenChange={(open, details) => {
+        if (!open && blockDismissal()) details.cancel();
+      }}
+      onOpenChangeComplete={(open) => {
+        if (!open) void navigate({ to: ".." });
+      }}
+    />
   );
 }
 
@@ -40,9 +43,15 @@ const AlertDialogTrigger = UIAlertDialog.AlertDialogTrigger;
 const AlertDialogOverlay = UIAlertDialog.AlertDialogOverlay;
 
 function AlertDialogContent(
-  props: React.ComponentProps<typeof UIAlertDialog.AlertDialogContent>,
+  props: Omit<
+    React.ComponentProps<typeof UIAlertDialog.AlertDialogContent>,
+    "render" | "onSubmit"
+  >,
 ) {
   const form = useFormContext();
+
+  const [failure, setFailure] = useState<{ error: unknown }>();
+  if (failure) throw failure.error;
 
   return (
     <UIAlertDialog.AlertDialogContent
@@ -51,7 +60,9 @@ function AlertDialogContent(
       onSubmit={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        void submitWithFormErrors(form);
+        if (isPending(form.state)) return;
+        // Expected validation errors stay on the form. Surface unexpected failures to React.
+        void submitWithFormErrors(form).catch((error) => setFailure({ error }));
       }}
     />
   );
@@ -75,31 +86,33 @@ function AlertDialogAction(
 ) {
   const form = useFormContext();
   return (
-    <form.Subscribe
-      selector={(state) => state.isSubmitting || state.isValidating}
-    >
+    <form.Subscribe selector={isPending}>
       {(pending) => (
         <UIAlertDialog.AlertDialogAction
           {...props}
           disabled={pending || props.disabled}
           type="submit"
-        />
+        >
+          {pending ? <Spinner /> : null} {props.children as React.ReactNode}
+        </UIAlertDialog.AlertDialogAction>
       )}
     </form.Subscribe>
   );
 }
 
 function AlertDialogCancel(
-  props: React.ComponentProps<typeof UIAlertDialog.AlertDialogCancel>,
+  props: Omit<
+    React.ComponentProps<typeof UIAlertDialog.AlertDialogCancel>,
+    "type"
+  >,
 ) {
   const form = useFormContext();
   return (
-    <form.Subscribe
-      selector={(state) => state.isSubmitting || state.isValidating}
-    >
+    <form.Subscribe selector={isPending}>
       {(pending) => (
         <UIAlertDialog.AlertDialogCancel
           {...props}
+          type="button"
           disabled={pending || props.disabled}
         />
       )}

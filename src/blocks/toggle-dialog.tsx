@@ -1,27 +1,116 @@
 import { useAppForm } from "@/components/tampin/forms/alert-dialog";
+import {
+  createConnectQueryKey,
+  useMutation,
+  useSuspenseQuery,
+  useTransport,
+} from "@connectrpc/connect-query";
+import {
+  GetUserResponseSchema,
+  UpdateUserRequestSchema,
+  UserService,
+} from "@/blocks/proto/acme/user/v1/user_service_pb";
+import type { UpdateUserRequestMessages } from "@/blocks/proto/acme/user/v1/user_service_lingui";
+import { Trans } from "@lingui/react/macro";
+import { msg } from "@lingui/core/macro";
+import { create, type MessageInitShape } from "@bufbuild/protobuf";
+import { createMutationFormOptions } from "@/components/tampin/forms/mutation";
+
+const messages: UpdateUserRequestMessages = {
+  user: {
+    required: msg`Enter the user’s details.`,
+    update_user_id_required: msg`A user ID is required to change verification.`,
+    update_user_id_pattern: msg`The user ID must be a valid lookup ID.`,
+  },
+};
+
+const fallbackMessage = msg`Could not update the user. Please try again.`;
+
+const lookup = { id: "user_00000000000000000000000000" };
 
 export function ToggleDialog() {
-  const form = useAppForm({
-    onSubmit() {
-      console.log("submit");
+  const { data: defaultValues } = useSuspenseQuery(
+    UserService.method.getUser,
+    lookup,
+    {
+      select({ user }): MessageInitShape<typeof UpdateUserRequestSchema> {
+        return {
+          user: user && {
+            id: user.id,
+            isVerified: !user.isVerified,
+          },
+        };
+      },
+    },
+  );
+
+  const willVerify = defaultValues.user?.isVerified ?? true;
+
+  const transport = useTransport();
+  const mutation = useMutation(UserService.method.updateUser, {
+    async onSuccess({ user }, request, _onMutateResult, { client }) {
+      if (
+        !user ||
+        user.id !== request.user?.id ||
+        user.isVerified !== request.user.isVerified
+      ) {
+        throw new Error(
+          "Update did not confirm the requested verification change",
+        );
+      }
+      const queryKey = createConnectQueryKey({
+        cardinality: "finite",
+        schema: UserService.method.getUser,
+        input: lookup,
+        transport,
+      });
+      // A refetch started before the update must not overwrite the new status.
+      await client.cancelQueries({ queryKey, exact: true });
+      client.setQueryData(queryKey, create(GetUserResponseSchema, { user }));
     },
   });
+  const form = useAppForm(
+    createMutationFormOptions({
+      schema: UpdateUserRequestSchema,
+      messages,
+      fallback: fallbackMessage,
+      validators: ["onSubmit"],
+      defaultValues,
+      mutationFn: mutation.mutateAsync,
+    }),
+  );
   return (
     <form.AppForm>
       <form.AlertDialog>
         <form.AlertDialogContent>
           <form.AlertDialogHeader>
             <form.AlertDialogTitle>
-              Are you absolutely sure?
+              {willVerify ? (
+                <Trans>Verify user?</Trans>
+              ) : (
+                <Trans>Remove verification?</Trans>
+              )}
             </form.AlertDialogTitle>
             <form.AlertDialogDescription>
-              This action cannot be undone. This will permanently delete your
-              account and remove your data from our servers.
+              {willVerify ? (
+                <Trans>This will mark the user as verified.</Trans>
+              ) : (
+                <Trans>This will mark the user as unverified.</Trans>
+              )}
             </form.AlertDialogDescription>
           </form.AlertDialogHeader>
+          <form.FormErrors />
           <form.AlertDialogFooter>
-            <form.AlertDialogCancel>Cancel</form.AlertDialogCancel>
-            <form.AlertDialogAction>Continue</form.AlertDialogAction>
+            <form.AlertDialogCancel>
+              <Trans>Cancel</Trans>
+            </form.AlertDialogCancel>
+            <form.AlertDialogAction>
+              {willVerify ? (
+                <Trans>Verify</Trans>
+              ) : (
+                <Trans>Remove verification</Trans>
+              )}
+            </form.AlertDialogAction>
           </form.AlertDialogFooter>
         </form.AlertDialogContent>
       </form.AlertDialog>

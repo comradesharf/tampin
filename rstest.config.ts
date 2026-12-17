@@ -1,9 +1,11 @@
+import { linguiTools } from "./lingui-tools";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { pluginTailwindcss } from "@rsbuild/plugin-tailwindcss";
 import { defineConfig } from "@rstest/core";
 
 export default defineConfig({
   plugins: [pluginTailwindcss(), pluginReact()],
+  tools: linguiTools,
   browser: {
     enabled: true,
     provider: "playwright",

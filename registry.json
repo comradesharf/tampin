@@ -2,5 +2,134 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "@comradesharf/tampin",
   "homepage": "https://github.com/comradesharf/tampin",
-  "items": []
+  "items": [
+    {
+      "name": "form-base",
+      "type": "registry:component",
+      "title": "Base form",
+      "description": "TanStack Form hooks with a text input, submit button and localized validation errors.",
+      "dependencies": [
+        "@bufbuild/protobuf",
+        "@bufbuild/protovalidate",
+        "@connectrpc/connect",
+        "@lingui/core",
+        "@protovalidate-extensions/protovalidate-lingui@^1.2.2",
+        "@lingui/react",
+        "@tanstack/form-core@^1.33.6",
+        "@tanstack/react-form@^1.33.6"
+      ],
+      "registryDependencies": ["alert", "button", "field", "input", "spinner"],
+      "files": [
+        {
+          "path": "src/components/tampin/forms/base.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/forms/base.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/context.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/context.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/input.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/input.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/button.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form-mutation",
+      "type": "registry:lib",
+      "title": "Mutation form options",
+      "description": "Validate Protobuf messages and map Connect RPC errors to TanStack Form.",
+      "dependencies": [
+        "@bufbuild/protobuf",
+        "@bufbuild/protovalidate",
+        "@connectrpc/connect",
+        "@lingui/core",
+        "@protovalidate-extensions/protovalidate-lingui@^1.2.2",
+        "@tanstack/form-core@^1.33.6"
+      ],
+      "files": [
+        {
+          "path": "src/components/tampin/forms/mutation.ts",
+          "type": "registry:lib",
+          "target": "@components/tampin/forms/mutation.ts"
+        }
+      ]
+    },
+    {
+      "name": "form-alert-dialog",
+      "type": "registry:component",
+      "title": "Alert dialog form",
+      "description": "Extend the base form with an alert dialog that blocks navigation during submission.",
+      "dependencies": ["@tanstack/react-router"],
+      "registryDependencies": ["comradesharf/tampin/form-base", "alert-dialog"],
+      "files": [
+        {
+          "path": "src/components/tampin/forms/alert-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/forms/alert-dialog.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/alert-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-dialog",
+      "type": "registry:block",
+      "title": "Toggle dialog",
+      "description": "Confirm a change to a user's verification status using Connect Query and the sample UserService.",
+      "dependencies": ["@connectrpc/connect-query", "@tanstack/react-query"],
+      "registryDependencies": [
+        "comradesharf/tampin/form-alert-dialog",
+        "comradesharf/tampin/form-mutation"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/toggle-dialog.tsx",
+          "type": "registry:component",
+          "target": "blocks/toggle-dialog.tsx"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_service_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_service_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_service_lingui.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_service_lingui.ts"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_lingui.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_lingui.ts"
+        },
+        {
+          "path": "src/blocks/proto/buf/validate/validate_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/buf/validate/validate_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/google/api/field_behavior_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/google/api/field_behavior_pb.ts"
+        }
+      ]
+    }
+  ]
 }

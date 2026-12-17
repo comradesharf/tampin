@@ -1,0 +1,111 @@
+edition = "2024";
+
+package acme.user.v1;
+
+import "acme/user/v1/user.proto";
+import "buf/validate/validate.proto";
+import "google/api/field_behavior.proto";
+
+service UserService {
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc GetUser(GetUserRequest) returns (GetUserResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+}
+
+message CreateUserRequest {
+  User user = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (buf.validate.field).required = true,
+    (buf.validate.field).cel = {
+      id: "create_user_id_uuid"
+      message: "The user ID must be a valid UUID."
+      expression: "has(this.id) && this.id.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')"
+    },
+    (buf.validate.field).cel = {
+      id: "create_user_email"
+      message: "Enter a valid email address."
+      expression: "has(this.email) && this.email.isEmail()"
+    },
+    (buf.validate.field).cel = {
+      id: "create_user_age"
+      message: "Age must be 150 or younger."
+      expression: "!has(this.age) || this.age <= 150u"
+    },
+    (buf.validate.field).cel = {
+      id: "create_user_first_name_length"
+      message: "First name must be 64 characters or fewer."
+      expression: "!has(this.first_name) || this.first_name.size() <= 64"
+    },
+    (buf.validate.field).cel = {
+      id: "create_user_last_name_length"
+      message: "Last name must be 64 characters or fewer."
+      expression: "!has(this.last_name) || this.last_name.size() <= 64"
+    },
+    (buf.validate.field).cel = {
+      id: "first_name_requires_last_name"
+      message: "Enter a last name when you provide a first name."
+      expression: "this.first_name == '' || this.last_name != ''"
+    }
+  ];
+}
+
+message CreateUserResponse {
+  User user = 1 [(buf.validate.field).required = true];
+}
+
+message GetUserRequest {
+  string id = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.pattern = "^user_[0-7][0-9a-hjkmnp-tv-z]{25}$"
+  ];
+}
+
+message GetUserResponse {
+  User user = 1 [(buf.validate.field).required = true];
+}
+
+message UpdateUserRequest {
+  User user = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (buf.validate.field).required = true,
+    (buf.validate.field).cel = {
+      id: "update_user_id_required"
+      message: "User ID is required for updates"
+      expression: "has(this.id)"
+    },
+    (buf.validate.field).cel = {
+      id: "update_user_id_pattern"
+      message: "The user ID must be a valid lookup ID."
+      expression: "!has(this.id) || this.id.matches('^user_[0-7][0-9a-hjkmnp-tv-z]{25}$')"
+    },
+    (buf.validate.field).cel = {
+      id: "update_user_email"
+      message: "Enter a valid email address."
+      expression: "!has(this.email) || this.email.isEmail()"
+    },
+    (buf.validate.field).cel = {
+      id: "update_user_age"
+      message: "Age must be 150 or younger."
+      expression: "!has(this.age) || this.age <= 150u"
+    },
+    (buf.validate.field).cel = {
+      id: "update_user_first_name_length"
+      message: "First name must be 64 characters or fewer."
+      expression: "!has(this.first_name) || this.first_name.size() <= 64"
+    },
+    (buf.validate.field).cel = {
+      id: "update_user_last_name_length"
+      message: "Last name must be 64 characters or fewer."
+      expression: "!has(this.last_name) || this.last_name.size() <= 64"
+    }
+  ];
+}
+
+message UpdateUserResponse {
+  User user = 1 [(buf.validate.field).required = true];
+}

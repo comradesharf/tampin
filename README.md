@@ -1,31 +1,119 @@
-# TanStack Start + shadcn/ui
+# Tampin
 
-This is a template for a new TanStack Start project with React, TypeScript, and shadcn/ui.
+Tampin is a [shadcn registry](registry.json) for React and TanStack Form. Start
+with a text field and submit button, or add Protobuf validation, ConnectRPC
+error handling, and a confirmation dialog.
 
-## Adding components
+## Install in your app
 
-To add components to your app, run the following command:
+Run these commands from your React TypeScript app. If you already have a
+`components.json`, skip the initialization step.
 
-```bash
-npx shadcn@latest add button
+```sh
+npx shadcn@latest init
+npx shadcn@latest add comradesharf/tampin/form-base
 ```
 
-This will place the ui components in the `components` directory.
+The CLI reads the [GitHub registry](https://ui.shadcn.com/docs/registry/github)
+directly and copies the source into your project. You can edit the files
+after installation. No custom registry entry is needed in `components.json`.
 
-## Using components
+Replace `form-base` in the command with the item you want. The CLI resolves
+the listed registry dependencies automatically.
 
-To use the components in your app, import them as follows:
+| Item                                                              | What you get                                                                                                  |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| [form-base](src/components/tampin/forms/base.tsx)                 | `useAppForm`, a text input, a submit button with a pending state, and localized form errors.                  |
+| [form-mutation](src/components/tampin/forms/mutation.ts)          | `createMutationFormOptions` to validate Protobuf messages and map ConnectRPC errors to form and field errors. |
+| [form-alert-dialog](src/components/tampin/forms/alert-dialog.tsx) | Extends `form-base` with a dialog that blocks dismissal and TanStack Router navigation during submission.     |
+| [toggle-dialog](src/blocks/toggle-dialog.tsx)                     | A user verification example with generated Protobuf types. Includes `form-alert-dialog` and `form-mutation`.  |
+
+## Use the base form
+
+Configure Lingui macro compilation and wrap your app in an `I18nProvider`
+with an active locale. See [the build configuration](rsbuild.config.ts) and
+[provider setup](src/router.tsx) for examples. The import below assumes
+`@/components` is your shadcn components alias.
 
 ```tsx
-import { Button } from "@/components/ui/button";
+import { Suspense } from "react";
+import { useAppForm } from "@/components/tampin/forms/base";
+
+export function NameForm({ save }: { save: (name: string) => Promise<void> }) {
+  const form = useAppForm({
+    defaultValues: { name: "" },
+    onSubmit: ({ value }) => save(value.name),
+  });
+
+  return (
+    <Suspense fallback={<p>Loading form…</p>}>
+      <form
+        onSubmit={(event) => {
+          event.preventDefault();
+          void form.handleSubmit();
+        }}
+      >
+        <form.AppForm>
+          <form.AppField name="name">
+            {(field) => <field.Input aria-label="Name" required />}
+          </form.AppField>
+          <form.FormErrors />
+          <form.SubmitButton>Save</form.SubmitButton>
+        </form.AppForm>
+      </form>
+    </Suspense>
+  );
+}
 ```
 
-## Browser tests
+## Use the example dialog
 
-Install Playwright's Chromium headless shell once after installing dependencies.
+```sh
+npx shadcn@latest add comradesharf/tampin/toggle-dialog
+```
 
-```bash
+Render `ToggleDialog` as a [TanStack Router route](src/routes/alert-dialog.route.tsx).
+It opens on mount and navigates to the parent route when closed. This repo
+uses the `ui-sdk-rhea` style in [components.json](components.json). If your
+alert dialog uses different primitives, check that it supports
+`onOpenChangeComplete` and cancellation via `eventDetails.cancel()`.
+
+The block expects Lingui, a TanStack Query client, and a Connect Query
+transport. It includes the sample service definitions. Supply your own
+transport or adapt [the in-memory implementation](src/mock-transport.ts)
+and [router setup](src/router.tsx). Neither file is installed with the block.
+
+## Run the demo locally
+
+From a checkout of this repo, use pnpm and Bun (version 1.4.5 in
+[package.json](package.json)).
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Open [localhost:3000/alert-dialog](http://localhost:3000/alert-dialog) to
+toggle the sample user's verification status. The home route is empty.
+The demo stores changes in memory and needs no backend.
+
+## Maintain the registry
+
+Update [registry.json](registry.json) when adding files or changing item
+dependencies. Build the registry locally to check the manifest and inspect
+the generated JSON in `public/r/`.
+
+```sh
+pnpm exec shadcn build
+```
+
+Install Chromium once, then run the browser tests.
+
+```sh
 pnpm exec playwright install --only-shell chromium
+pnpm test
 ```
 
-Run the Rstest suite with `pnpm test`.
+After changing UI messages, run `pnpm run i18n:extract` and commit the
+updated PO catalogs. After changing Protobuf definitions, run
+`pnpm run generate-proto` with Docker running.
