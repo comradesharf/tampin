@@ -1,0 +1,11 @@
+[fmt]
+ignorePatterns = [
+  "**/*.gen.ts",
+  "**/.tanstack/**",
+  ".agents",
+  "src/components/ui",
+]
+
+[fmt.sortTailwindcss]
+stylesheet = "src/styles.css"
+functions = ["clsx", "cn", "cva", "tw"]
