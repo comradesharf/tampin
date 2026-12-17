@@ -1,7 +1,11 @@
 import { useAppForm } from "@/components/tampin/forms/alert-dialog";
 
-export function AlertDialogForm() {
-  const form = useAppForm({});
+export function ToggleDialog() {
+  const form = useAppForm({
+    onSubmit() {
+      console.log("submit");
+    },
+  });
   return (
     <form.AppForm>
       <form.AlertDialog>

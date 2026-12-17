@@ -1,6 +1,7 @@
 import * as UIAlertDialog from "@/components/ui/alert-dialog";
 import { useFormContext } from "@/components/tampin/ui/context";
 import { Block, useNavigate } from "@tanstack/react-router";
+import { submitWithFormErrors } from "@protovalidate-extensions/protovalidate-lingui/tanstack-form";
 
 function AlertDialog(
   props: Omit<
@@ -38,7 +39,23 @@ const AlertDialogTrigger = UIAlertDialog.AlertDialogTrigger;
 
 const AlertDialogOverlay = UIAlertDialog.AlertDialogOverlay;
 
-const AlertDialogContent = UIAlertDialog.AlertDialogContent;
+function AlertDialogContent(
+  props: React.ComponentProps<typeof UIAlertDialog.AlertDialogContent>,
+) {
+  const form = useFormContext();
+
+  return (
+    <UIAlertDialog.AlertDialogContent
+      {...props}
+      render={<form />}
+      onSubmit={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        void submitWithFormErrors(form);
+      }}
+    />
+  );
+}
 
 const AlertDialogHeader = UIAlertDialog.AlertDialogHeader;
 
@@ -51,7 +68,10 @@ const AlertDialogTitle = UIAlertDialog.AlertDialogTitle;
 const AlertDialogDescription = UIAlertDialog.AlertDialogDescription;
 
 function AlertDialogAction(
-  props: React.ComponentProps<typeof UIAlertDialog.AlertDialogAction>,
+  props: Omit<
+    React.ComponentProps<typeof UIAlertDialog.AlertDialogAction>,
+    "type"
+  >,
 ) {
   const form = useFormContext();
   return (
@@ -62,6 +82,7 @@ function AlertDialogAction(
         <UIAlertDialog.AlertDialogAction
           {...props}
           disabled={pending || props.disabled}
+          type="submit"
         />
       )}
     </form.Subscribe>

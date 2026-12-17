@@ -19,3 +19,13 @@ To use the components in your app, import them as follows:
 ```tsx
 import { Button } from "@/components/ui/button";
 ```
+
+## Browser tests
+
+Install Playwright's Chromium headless shell once after installing dependencies.
+
+```bash
+pnpm exec playwright install --only-shell chromium
+```
+
+Run the Rstest suite with `pnpm test`.

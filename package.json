@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "rstest run",
     "dev": "bun run --bun rsbuild dev --port 3000",
     "generate-routes": "tsr generate",
     "build": "bun run --bun rsbuild build",
@@ -12,6 +13,9 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
+    "@lingui/core": "^6.13.0",
+    "@lingui/react": "^6.13.0",
+    "@protovalidate-extensions/protovalidate-lingui": "^1.2.2",
     "@tanstack/react-devtools": "latest",
     "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-router": "latest",
@@ -28,12 +32,18 @@
     "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
+    "@lingui/swc-plugin": "^6.8.0",
     "@rsbuild/core": "^2.3.10",
     "@rsbuild/plugin-react": "^2.1.1",
     "@rsbuild/plugin-tailwindcss": "^2.0.5",
+    "@rstest/browser": "^0.12.6",
+    "@rstest/core": "^0.12.6",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/bun": "1.4.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   },

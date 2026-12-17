@@ -1,0 +1,9 @@
+# pnpm
+/protovalidate-lingui
+/protovalidate-lingui-connectrpc
+/protovalidate-lingui-tanstack-form
+/react-router
+/react-start
+/router-query
+/ui-sdk
+# pnpm end

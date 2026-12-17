@@ -5,3 +5,22 @@ allowBuilds:
   lightningcss: true
   unrs-resolver: true
   msw: false
+
+permissions:
+  "@protovalidate-extensions/protovalidate-lingui":
+    skills:
+      [
+        protovalidate-lingui,
+        protovalidate-lingui-connectrpc,
+        protovalidate-lingui-tanstack-form,
+      ]
+  "@tanstack/react-router":
+    skills: [react-router, router-query]
+  "@tanstack/react-start":
+    skills: [react-start]
+  "@ui-sdk/core":
+    skills: true
+
+skills:
+  dirs:
+    - .agents/skills
