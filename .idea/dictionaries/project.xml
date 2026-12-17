@@ -2,6 +2,8 @@
   <dictionary name="project">
     <words>
       <w>lucide</w>
+      <w>rsbuild</w>
+      <w>tanstack</w>
     </words>
   </dictionary>
 </component>
