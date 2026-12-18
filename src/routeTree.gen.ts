@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlertDialogRouteRouteImport } from './routes/alert-dialog.route'
+import { Route as DialogRouteRouteImport } from './routes/dialog.route'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const AlertDialogRouteRoute = AlertDialogRouteRouteImport.update({
   path: '/alert-dialog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DialogRouteRoute = DialogRouteRouteImport.update({
+  id: '/dialog',
+  path: '/dialog',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/alert-dialog': typeof AlertDialogRouteRoute
+  '/dialog': typeof DialogRouteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/alert-dialog': typeof AlertDialogRouteRoute
+  '/dialog': typeof DialogRouteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/alert-dialog': typeof AlertDialogRouteRoute
+  '/dialog': typeof DialogRouteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/alert-dialog'
+  fullPaths: '/' | '/alert-dialog' | '/dialog'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/alert-dialog'
-  id: '__root__' | '/' | '/alert-dialog'
+  to: '/' | '/alert-dialog' | '/dialog'
+  id: '__root__' | '/' | '/alert-dialog' | '/dialog'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AlertDialogRouteRoute: typeof AlertDialogRouteRoute
+  DialogRouteRoute: typeof DialogRouteRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AlertDialogRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dialog': {
+      id: '/dialog'
+      path: '/dialog'
+      fullPath: '/dialog'
+      preLoaderRoute: typeof DialogRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlertDialogRouteRoute: AlertDialogRouteRoute,
+  DialogRouteRoute: DialogRouteRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

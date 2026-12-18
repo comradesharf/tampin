@@ -1,0 +1,242 @@
+import { I18nProvider } from "@lingui/react";
+import { createI18n } from "@/locales";
+import { TransportProvider } from "@connectrpc/connect-query";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
+import { UserService } from "./proto/acme/user/v1/user_service_pb";
+import { ViolationsSchema } from "./proto/buf/validate/validate_pb";
+import { createMockTransport } from "@/mock-transport";
+import { page } from "@rstest/browser";
+import { afterEach, expect, test } from "@rstest/core";
+import {
+  createMemoryHistory,
+  createRootRoute,
+  createRoute,
+  createRouter,
+  RouterProvider,
+} from "@tanstack/react-router";
+import { cleanup, render, screen } from "@testing-library/react";
+import { FormDialog } from "./form-dialog";
+import "@/styles.css";
+
+afterEach(cleanup);
+
+function renderDialog(
+  transport = createMockTransport(),
+  client = new QueryClient(),
+) {
+  const root = createRootRoute();
+  const home = createRoute({
+    getParentRoute: () => root,
+    path: "/",
+    component: () => <h1>Home</h1>,
+  });
+  const alert = createRoute({
+    getParentRoute: () => root,
+    path: "alert-dialog",
+    component: FormDialog,
+  });
+  const router = createRouter({
+    routeTree: root.addChildren([home, alert]),
+    history: createMemoryHistory({ initialEntries: ["/alert-dialog"] }),
+  });
+
+  const i18n = createI18n();
+  render(
+    <QueryClientProvider client={client}>
+      <TransportProvider transport={transport}>
+        <I18nProvider i18n={i18n}>
+          <RouterProvider router={router} />
+        </I18nProvider>
+      </TransportProvider>
+    </QueryClientProvider>,
+  );
+
+  return page.getByRole("dialog");
+}
+
+const fields = [
+  [
+    "First Name",
+    "a".repeat(65),
+    "Alex",
+    "First name must be 64 characters or fewer.",
+  ],
+  [
+    "Last Name",
+    "b".repeat(65),
+    "Lee",
+    "Last name must be 64 characters or fewer.",
+  ],
+  ["Email", "invalid", "alex@example.com", "Enter a valid email address."],
+  ["Age", "151", "150", "Age must be 150 or younger."],
+] as const;
+
+test.each(fields)(
+  "shows and clears %s errors on change",
+  async (label, invalid, valid, message) => {
+    const dialog = renderDialog();
+    const input = dialog.getByRole("textbox", { name: label });
+    await input.fill(invalid);
+    await expect.element(input).toHaveAttribute("aria-invalid", "true");
+    expect(
+      screen
+        .getByLabelText(label)
+        .closest('[data-slot="field"]')
+        ?.contains(screen.getByText(message)),
+    ).toBe(true);
+    await input.fill(valid);
+    await expect.element(input).toHaveAttribute("aria-invalid", "false");
+    await expect.element(dialog).not.toContainText(message);
+  },
+);
+
+test("shows inline errors and unbound update errors on submit", async () => {
+  const transport = createRouterTransport((router) => {
+    router.service(UserService, {
+      getUser: () => ({
+        user: {
+          firstName: "a".repeat(65),
+          lastName: "b".repeat(65),
+          age: 151,
+          email: "invalid",
+        },
+      }),
+    });
+  });
+  const dialog = renderDialog(transport);
+  await dialog.getByRole("button", { name: "Update" }).click();
+  const idError = "A user ID is required to update the user.";
+  await expect.element(dialog).toContainText(idError);
+  expect(screen.getByText(idError).closest('[data-slot="alert"]')).toBeTruthy();
+  for (const [label, , , message] of fields) {
+    const input = dialog.getByRole("textbox", { name: label });
+    await expect.element(input).toHaveAttribute("aria-invalid", "true");
+    expect(
+      screen
+        .getByLabelText(label)
+        .closest('[data-slot="field"]')
+        ?.contains(screen.getByText(message)),
+    ).toBe(true);
+  }
+});
+
+test("requires a last name only while a first name is present", async () => {
+  const dialog = renderDialog();
+  const firstName = dialog.getByRole("textbox", { name: "First Name" });
+  const lastName = dialog.getByRole("textbox", { name: "Last Name" });
+  const message = "Enter a last name when you provide a first name.";
+
+  await lastName.fill("");
+  await expect.element(dialog).toContainText(message);
+  expect(
+    screen
+      .getByLabelText("Last Name")
+      .closest('[data-slot="field"]')
+      ?.contains(screen.getByText(message)),
+  ).toBe(true);
+  await firstName.fill("");
+  await expect.element(dialog).not.toContainText(message);
+  await firstName.fill("Alex");
+  await expect.element(dialog).toContainText(message);
+  await lastName.fill("Lee");
+  await expect.element(dialog).not.toContainText(message);
+});
+
+test("blocks client-invalid submissions and sends the corrected email", async () => {
+  const emails: string[] = [];
+  const transport = createRouterTransport((router) => {
+    router.service(UserService, {
+      getUser: ({ id }) => ({ user: { id, email: "invalid" } }),
+      updateUser: ({ user }) => {
+        emails.push(user!.email);
+        return { user };
+      },
+    });
+  });
+  const dialog = renderDialog(transport);
+  const update = dialog.getByRole("button", { name: "Update" });
+  const email = dialog.getByRole("textbox", { name: "Email" });
+  const message = "Enter a valid email address.";
+
+  await update.click();
+  await expect.element(dialog).toContainText(message);
+  expect(emails).toEqual([]);
+
+  await email.fill("alex@example.com");
+  await expect.element(dialog).not.toContainText(message);
+  await update.click();
+  await expect.poll(() => emails).toEqual(["alex@example.com"]);
+});
+
+test("shows inline and unbound server violations and retries unchanged values", async () => {
+  let attempts = 0;
+  const transport = createRouterTransport((router) => {
+    router.service(UserService, {
+      getUser: ({ id }) => ({ user: { id, email: "alex@example.com" } }),
+      updateUser: ({ user }) => {
+        if (++attempts === 1) {
+          throw new ConnectError("Rejected", Code.InvalidArgument, undefined, [
+            {
+              desc: ViolationsSchema,
+              value: {
+                violations: [
+                  {
+                    field: {
+                      elements: [{ fieldNumber: 1, fieldName: "user" }],
+                    },
+                    ruleId: "update_user_email",
+                  },
+                  {
+                    field: {
+                      elements: [{ fieldNumber: 1, fieldName: "user" }],
+                    },
+                    ruleId: "update_user_id_pattern",
+                  },
+                ],
+              },
+            },
+          ]);
+        }
+        return { user };
+      },
+    });
+  });
+  const dialog = renderDialog(transport);
+  const update = dialog.getByRole("button", { name: "Update" });
+  const email = dialog.getByRole("textbox", { name: "Email" });
+  const message = "Enter a valid email address.";
+  const idError = "The user ID must be a valid lookup ID.";
+
+  await update.click();
+  await expect.element(email).toHaveAttribute("aria-invalid", "true");
+  await expect.element(dialog).toContainText(idError);
+  expect(screen.getByText(idError).closest('[data-slot="alert"]')).toBeTruthy();
+  expect(
+    screen
+      .getByLabelText("Email")
+      .closest('[data-slot="field"]')
+      ?.contains(screen.getByText(message)),
+  ).toBe(true);
+  await update.click();
+  await expect.element(dialog).not.toContainText(message);
+  await expect.element(dialog).not.toContainText(idError);
+  expect(attempts).toBe(2);
+});
+
+test("shows a form alert when the server returns no validation details", async () => {
+  const transport = createRouterTransport((router) => {
+    router.service(UserService, {
+      getUser: ({ id }) => ({ user: { id, email: "alex@example.com" } }),
+      updateUser: () => {
+        throw new ConnectError("Internal failure", Code.Internal);
+      },
+    });
+  });
+  const dialog = renderDialog(transport);
+  await dialog.getByRole("button", { name: "Update" }).click();
+  await expect
+    .element(dialog.getByRole("alert"))
+    .toContainText("Could not update the user. Please try again.");
+  await expect.element(dialog).not.toContainText("Internal failure");
+});

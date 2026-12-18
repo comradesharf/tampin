@@ -20,7 +20,10 @@ permissions:
     skills: [react-start]
   "@ui-sdk/core":
     skills: true
-
 skills:
   dirs:
     - .agents/skills
+
+minimumReleaseAgeExclude:
+  - "@protovalidate-extensions/protovalidate-lingui@1.2.2"
+  - "@protovalidate-extensions/protovalidate-lingui@1.3.0"

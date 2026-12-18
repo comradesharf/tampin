@@ -5,6 +5,7 @@ package acme.user.v1;
 import "acme/user/v1/user.proto";
 import "buf/validate/validate.proto";
 import "google/api/field_behavior.proto";
+import "protovalidate/lingui/v1/options.proto";
 
 service UserService {
   rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
@@ -25,30 +26,27 @@ message CreateUserRequest {
       message: "The user ID must be a valid UUID."
       expression: "has(this.id) && this.id.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')"
     },
+    (protovalidate.lingui.v1.field).violation_path = {
+      rule_id: "create_user_id_uuid"
+      paths: ["id"]
+    },
     (buf.validate.field).cel = {
       id: "create_user_email"
       message: "Enter a valid email address."
       expression: "has(this.email) && this.email.isEmail()"
     },
-    (buf.validate.field).cel = {
-      id: "create_user_age"
-      message: "Age must be 150 or younger."
-      expression: "!has(this.age) || this.age <= 150u"
-    },
-    (buf.validate.field).cel = {
-      id: "create_user_first_name_length"
-      message: "First name must be 64 characters or fewer."
-      expression: "!has(this.first_name) || this.first_name.size() <= 64"
-    },
-    (buf.validate.field).cel = {
-      id: "create_user_last_name_length"
-      message: "Last name must be 64 characters or fewer."
-      expression: "!has(this.last_name) || this.last_name.size() <= 64"
+    (protovalidate.lingui.v1.field).violation_path = {
+      rule_id: "create_user_email"
+      paths: ["email"]
     },
     (buf.validate.field).cel = {
       id: "first_name_requires_last_name"
       message: "Enter a last name when you provide a first name."
       expression: "this.first_name == '' || this.last_name != ''"
+    },
+    (protovalidate.lingui.v1.field).violation_path = {
+      rule_id: "first_name_requires_last_name"
+      paths: ["last_name"]
     }
   ];
 }
@@ -78,30 +76,36 @@ message UpdateUserRequest {
       message: "User ID is required for updates"
       expression: "has(this.id)"
     },
+    (protovalidate.lingui.v1.field).violation_path = {
+      rule_id: "update_user_id_required"
+      paths: ["id"]
+    },
     (buf.validate.field).cel = {
       id: "update_user_id_pattern"
       message: "The user ID must be a valid lookup ID."
       expression: "!has(this.id) || this.id.matches('^user_[0-7][0-9a-hjkmnp-tv-z]{25}$')"
+    },
+    (protovalidate.lingui.v1.field).violation_path = {
+      rule_id: "update_user_id_pattern"
+      paths: ["id"]
     },
     (buf.validate.field).cel = {
       id: "update_user_email"
       message: "Enter a valid email address."
       expression: "!has(this.email) || this.email.isEmail()"
     },
-    (buf.validate.field).cel = {
-      id: "update_user_age"
-      message: "Age must be 150 or younger."
-      expression: "!has(this.age) || this.age <= 150u"
+    (protovalidate.lingui.v1.field).violation_path = {
+      rule_id: "update_user_email"
+      paths: ["email"]
     },
     (buf.validate.field).cel = {
-      id: "update_user_first_name_length"
-      message: "First name must be 64 characters or fewer."
-      expression: "!has(this.first_name) || this.first_name.size() <= 64"
+      id: "first_name_requires_last_name"
+      message: "Enter a last name when you provide a first name."
+      expression: "this.first_name == '' || this.last_name != ''"
     },
-    (buf.validate.field).cel = {
-      id: "update_user_last_name_length"
-      message: "Last name must be 64 characters or fewer."
-      expression: "!has(this.last_name) || this.last_name.size() <= 64"
+    (protovalidate.lingui.v1.field).violation_path = {
+      rule_id: "first_name_requires_last_name"
+      paths: ["last_name"]
     }
   ];
 }

@@ -7,25 +7,49 @@ msgstr ""
 "X-Generator: @lingui/cli\n"
 "Language: en\n"
 
-#: src/blocks/toggle-dialog.tsx:21
-msgid "A user ID is required to change verification."
-msgstr "A user ID is required to change verification."
-
-#: src/blocks/create-user-form.tsx:138
-msgid "Age"
-msgstr "Age"
-
 #. js-lingui-explicit-id
 #: src/blocks/proto/acme/user/v1/user_service_lingui.ts:7
-msgid "create_user_age"
-msgstr "Age must be 150 or younger."
+#~ msgid "create_user_age"
+#~ msgstr "Age must be 150 or younger."
 
 #. js-lingui-explicit-id
 #: src/blocks/proto/acme/user/v1/user_service_lingui.ts:13
-msgid "update_user_age"
-msgstr "Age must be 150 or younger."
+#~ msgid "update_user_age"
+#~ msgstr "Age must be 150 or younger."
 
-#: src/blocks/create-user-form.tsx:56
+#. js-lingui-explicit-id
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:9
+#~ msgid "create_user_first_name_length"
+#~ msgstr "First name must be 64 characters or fewer."
+
+#. js-lingui-explicit-id
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:15
+#~ msgid "update_user_first_name_length"
+#~ msgstr "First name must be 64 characters or fewer."
+
+#. js-lingui-explicit-id
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:11
+#~ msgid "create_user_last_name_length"
+#~ msgstr "Last name must be 64 characters or fewer."
+
+#. js-lingui-explicit-id
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:18
+#~ msgid "update_user_last_name_length"
+#~ msgstr "Last name must be 64 characters or fewer."
+
+#: src/blocks/toggle-dialog.tsx:23
+msgid "A user ID is required to change verification."
+msgstr "A user ID is required to change verification."
+
+#: src/blocks/form-dialog.tsx:23
+msgid "A user ID is required to update the user."
+msgstr "A user ID is required to update the user."
+
+#: src/blocks/form-dialog.tsx:152
+msgid "Age"
+msgstr "Age"
+
+#: src/blocks/form-dialog.tsx:28
 msgid "Age must be 150 or younger."
 msgstr "Age must be 150 or younger."
 
@@ -33,7 +57,8 @@ msgstr "Age must be 150 or younger."
 #~ msgid "Are you absolutely sure?"
 #~ msgstr "Are you absolutely sure?"
 
-#: src/blocks/toggle-dialog.tsx:80
+#: src/blocks/form-dialog.tsx:165
+#: src/blocks/toggle-dialog.tsx:106
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -42,14 +67,15 @@ msgstr "Cancel"
 #~ msgstr "Continue"
 
 #: src/blocks/create-user-form.tsx:75
-msgid "Could not create the user. Please try again."
-msgstr "Could not create the user. Please try again."
+#~ msgid "Could not create the user. Please try again."
+#~ msgstr "Could not create the user. Please try again."
 
 #: src/routes/index.tsx:44
-msgid "Could not retrieve the user."
-msgstr "Could not retrieve the user."
+#~ msgid "Could not retrieve the user."
+#~ msgstr "Could not retrieve the user."
 
-#: src/blocks/toggle-dialog.tsx:26
+#: src/blocks/form-dialog.tsx:39
+#: src/blocks/toggle-dialog.tsx:28
 msgid "Could not update the user. Please try again."
 msgstr "Could not update the user. Please try again."
 
@@ -59,176 +85,194 @@ msgstr "Could not update the user. Please try again."
 
 #: src/blocks/create-user-form.tsx:114
 #: src/blocks/create-user-form.tsx:157
-msgid "Create user"
-msgstr "Create user"
+#~ msgid "Create user"
+#~ msgstr "Create user"
 
 #. placeholder {0}: mutation.data.user?.email
 #: src/blocks/create-user-form.tsx:162
-msgid "Created {0}."
-msgstr "Created {0}."
+#~ msgid "Created {0}."
+#~ msgstr "Created {0}."
 
-#: src/blocks/create-user-form.tsx:118
+#: src/components/tampin/ui/number-input.tsx:103
+msgid "Decrease"
+msgstr "Decrease"
+
+#: src/blocks/form-dialog.tsx:141
 msgid "Email"
 msgstr "Email"
 
-#: src/blocks/create-user-form.tsx:69
+#: src/blocks/form-dialog.tsx:26
 msgid "Enter a last name when you provide a first name."
 msgstr "Enter a last name when you provide a first name."
 
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:12
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:9
 msgid "first_name_requires_last_name"
-msgstr "last_name must be present if first_name is present"
+msgstr "Enter a last name when you provide a first name."
 
 #: src/blocks/create-user-form.tsx:52
-msgid "Enter a user ID."
-msgstr "Enter a user ID."
+#~ msgid "Enter a user ID."
+#~ msgstr "Enter a user ID."
+
+#: src/blocks/form-dialog.tsx:25
+msgid "Enter a valid email address."
+msgstr "Enter a valid email address."
 
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:8
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:7
 msgid "create_user_email"
 msgstr "Enter a valid email address."
 
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:14
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:10
 msgid "update_user_email"
 msgstr "Enter a valid email address."
 
-#: src/blocks/create-user-form.tsx:60
-msgid "Enter a valid email address."
-msgstr "Enter a valid email address."
+#: src/blocks/form-dialog.tsx:156
+msgid "Enter a whole number from 0 to 150."
+msgstr "Enter a whole number from 0 to 150."
 
 #: src/blocks/create-user-form.tsx:59
-msgid "Enter an email address."
-msgstr "Enter an email address."
+#~ msgid "Enter an email address."
+#~ msgstr "Enter an email address."
 
-#: src/blocks/create-user-form.tsx:49
-#: src/blocks/toggle-dialog.tsx:20
+#: src/blocks/form-dialog.tsx:22
+#: src/blocks/toggle-dialog.tsx:22
 msgid "Enter the user’s details."
 msgstr "Enter the user’s details."
 
 #: src/routes/index.tsx:42
-msgid "Find user"
-msgstr "Find user"
+#~ msgid "Find user"
+#~ msgstr "Find user"
 
 #: src/blocks/create-user-form.tsx:119
-msgid "First name"
-msgstr "First name"
+#~ msgid "First name"
+#~ msgstr "First name"
 
-#. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:9
-msgid "create_user_first_name_length"
-msgstr "First name must be 64 characters or fewer."
+#: src/blocks/form-dialog.tsx:113
+msgid "First Name"
+msgstr "First Name"
 
-#. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:15
-msgid "update_user_first_name_length"
-msgstr "First name must be 64 characters or fewer."
-
-#: src/blocks/create-user-form.tsx:63
+#: src/blocks/form-dialog.tsx:30
 msgid "First name must be 64 characters or fewer."
 msgstr "First name must be 64 characters or fewer."
 
+#: src/components/tampin/ui/number-input.tsx:97
+msgid "Increase"
+msgstr "Increase"
+
 #: src/blocks/create-user-form.tsx:120
-msgid "Last name"
-msgstr "Last name"
+#~ msgid "Last name"
+#~ msgstr "Last name"
 
-#. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:11
-msgid "create_user_last_name_length"
-msgstr "Last name must be 64 characters or fewer."
+#: src/blocks/form-dialog.tsx:127
+msgid "Last Name"
+msgstr "Last Name"
 
-#. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:18
-msgid "update_user_last_name_length"
-msgstr "Last name must be 64 characters or fewer."
-
-#: src/blocks/create-user-form.tsx:66
+#: src/blocks/form-dialog.tsx:33
 msgid "Last name must be 64 characters or fewer."
 msgstr "Last name must be 64 characters or fewer."
 
 #: src/routes/index.tsx:33
-msgid "Lookup ID"
-msgstr "Lookup ID"
+#~ msgid "Lookup ID"
+#~ msgstr "Lookup ID"
 
 #. js-lingui-explicit-id
-#: node_modules/.pnpm/@protovalidate-extensions+protovalidate-lingui@1.2.2_@bufbuild+protobuf@2.17.0_@bufbuil_1c6a09a123845ec7dfc5bc6d84b0cf0a/node_modules/@protovalidate-extensions/protovalidate-lingui/dist/messages.js:3
+#: node_modules/.pnpm/@protovalidate-extensions+protovalidate-lingui@1.3.0_@bufbuild+protobuf@2.17.0_@bufbuil_7560779c38aedac9a9b7ab36124fefd7/node_modules/@protovalidate-extensions/protovalidate-lingui/dist/messages.js:3
 msgid "protovalidate.expected_object"
 msgstr "Please provide a valid value."
 
-#: src/blocks/toggle-dialog.tsx:82
+#: src/blocks/toggle-dialog.tsx:112
 msgid "Remove verification"
 msgstr "Remove verification"
 
-#: src/blocks/toggle-dialog.tsx:70
+#: src/blocks/toggle-dialog.tsx:92
 msgid "Remove verification?"
 msgstr "Remove verification?"
 
 #: src/routes/index.tsx:42
-msgid "Searching…"
-msgstr "Searching…"
+#~ msgid "Searching…"
+#~ msgstr "Searching…"
 
-#: src/routes/__root.tsx:43
+#: src/routes/__root.tsx:44
 msgid "The requested page could not be found."
 msgstr "The requested page could not be found."
 
-#: src/blocks/toggle-dialog.tsx:22
+#: src/blocks/form-dialog.tsx:24
+#: src/blocks/toggle-dialog.tsx:24
 msgid "The user ID must be a valid lookup ID."
 msgstr "The user ID must be a valid lookup ID."
 
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:16
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:11
 msgid "update_user_id_pattern"
 msgstr "The user ID must be a valid lookup ID."
 
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:10
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:8
 msgid "create_user_id_uuid"
 msgstr "The user ID must be a valid UUID."
 
 #: src/blocks/create-user-form.tsx:53
-msgid "The user ID must be a valid UUID."
-msgstr "The user ID must be a valid UUID."
+#~ msgid "The user ID must be a valid UUID."
+#~ msgstr "The user ID must be a valid UUID."
 
 #: src/blocks/toggle-dialog.tsx:82
 #~ msgid "This action cannot be undone. This will permanently delete your account and remove your data from our servers."
 #~ msgstr "This action cannot be undone. This will permanently delete your account and remove your data from our servers."
 
-#: src/blocks/toggle-dialog.tsx:75
+#: src/blocks/toggle-dialog.tsx:99
 msgid "This will mark the user as unverified."
 msgstr "This will mark the user as unverified."
 
-#: src/blocks/toggle-dialog.tsx:74
+#: src/blocks/toggle-dialog.tsx:97
 msgid "This will mark the user as verified."
 msgstr "This will mark the user as verified."
 
+#: src/blocks/form-dialog.tsx:104
+msgid "This will update the user's information."
+msgstr "This will update the user's information."
+
+#: src/blocks/form-dialog.tsx:168
+msgid "Update"
+msgstr "Update"
+
+#: src/blocks/form-dialog.tsx:101
+msgid "Update user"
+msgstr "Update user"
+
+#: src/blocks/form-dialog.tsx:117
+#: src/blocks/form-dialog.tsx:131
+msgid "Use up to 64 characters."
+msgstr "Use up to 64 characters."
+
 #: src/blocks/create-user-form.tsx:117
-msgid "User ID (UUID)"
-msgstr "User ID (UUID)"
+#~ msgid "User ID (UUID)"
+#~ msgstr "User ID (UUID)"
 
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:17
+#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:12
 msgid "update_user_id_required"
 msgstr "User ID is required for updates"
 
 #: src/routes/index.tsx:22
-msgid "Users"
-msgstr "Users"
+#~ msgid "Users"
+#~ msgstr "Users"
 
 #. js-lingui-explicit-id
-#: node_modules/.pnpm/@protovalidate-extensions+protovalidate-lingui@1.2.2_@bufbuild+protobuf@2.17.0_@bufbuil_1c6a09a123845ec7dfc5bc6d84b0cf0a/node_modules/@protovalidate-extensions/protovalidate-lingui/dist/messages.js:7
+#: node_modules/.pnpm/@protovalidate-extensions+protovalidate-lingui@1.3.0_@bufbuild+protobuf@2.17.0_@bufbuil_7560779c38aedac9a9b7ab36124fefd7/node_modules/@protovalidate-extensions/protovalidate-lingui/dist/messages.js:7
 msgid "protovalidate.compilation_error"
 msgstr "Validation is unavailable. Please try again later."
 
-#: src/blocks/toggle-dialog.tsx:82
+#: src/blocks/toggle-dialog.tsx:110
 msgid "Verify"
 msgstr "Verify"
 
-#: src/blocks/toggle-dialog.tsx:70
+#: src/blocks/toggle-dialog.tsx:90
 msgid "Verify user?"
 msgstr "Verify user?"
 
 #. js-lingui-explicit-id
-#: node_modules/.pnpm/@protovalidate-extensions+protovalidate-lingui@1.2.2_@bufbuild+protobuf@2.17.0_@bufbuil_1c6a09a123845ec7dfc5bc6d84b0cf0a/node_modules/@protovalidate-extensions/protovalidate-lingui/dist/messages.js:11
+#: node_modules/.pnpm/@protovalidate-extensions+protovalidate-lingui@1.3.0_@bufbuild+protobuf@2.17.0_@bufbuil_7560779c38aedac9a9b7ab36124fefd7/node_modules/@protovalidate-extensions/protovalidate-lingui/dist/messages.js:11
 msgid "protovalidate.runtime_error"
 msgstr "We couldn't validate this value. Please try again."

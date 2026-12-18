@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { useAppForm } from "@/components/tampin/forms/alert-dialog";
 import {
   createConnectQueryKey,
@@ -48,15 +49,9 @@ export function ToggleDialog() {
 
   const transport = useTransport();
   const mutation = useMutation(UserService.method.updateUser, {
-    async onSuccess({ user }, request, _onMutateResult, { client }) {
-      if (
-        !user ||
-        user.id !== request.user?.id ||
-        user.isVerified !== request.user.isVerified
-      ) {
-        throw new Error(
-          "Update did not confirm the requested verification change",
-        );
+    async onSuccess({ user }, _request, _onMutateResult, { client }) {
+      if (!user) {
+        throw new Error("UpdateUser response is missing the user");
       }
       const queryKey = createConnectQueryKey({
         cardinality: "finite",
@@ -65,20 +60,26 @@ export function ToggleDialog() {
         transport,
       });
       // A refetch started before the update must not overwrite the new status.
-      await client.cancelQueries({ queryKey, exact: true });
+      await client.cancelQueries({
+        queryKey,
+        exact: true,
+      });
       client.setQueryData(queryKey, create(GetUserResponseSchema, { user }));
     },
   });
-  const form = useAppForm(
-    createMutationFormOptions({
-      schema: UpdateUserRequestSchema,
-      messages,
-      fallback: fallbackMessage,
-      validators: ["onSubmit"],
-      defaultValues,
-      mutationFn: mutation.mutateAsync,
-    }),
+  const options = useMemo(
+    () =>
+      createMutationFormOptions({
+        schema: UpdateUserRequestSchema,
+        messages,
+        fallback: fallbackMessage,
+        validators: ["onSubmit"],
+        defaultValues,
+        mutationFn: mutation.mutateAsync,
+      }),
+    [defaultValues, mutation.mutateAsync],
   );
+  const form = useAppForm(options);
   return (
     <form.AppForm>
       <form.AlertDialog>
