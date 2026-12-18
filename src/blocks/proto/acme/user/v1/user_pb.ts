@@ -4,13 +4,14 @@
 
 import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
 import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
 import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file acme/user/v1/user.proto.
  */
 export const file_acme_user_v1_user: GenFile = /*@__PURE__*/
-  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxImoKBFVzZXISCgoCaWQYASABKAkSCwoDYWdlGAIgASgNEg0KBWVtYWlsGAMgASgJEhIKCmZpcnN0X25hbWUYBCABKAkSEQoJbGFzdF9uYW1lGAUgASgJEhMKC2lzX3ZlcmlmaWVkGAYgASgIYghlZGl0aW9uc3DpBw");
+  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxIoYBCgRVc2VyEgoKAmlkGAEgASgJEhUKA2FnZRgCIAEoDUIIukgFKgMYlgESDQoFZW1haWwYAyABKAkSGwoKZmlyc3RfbmFtZRgEIAEoCUIHukgEcgIYQBIaCglsYXN0X25hbWUYBSABKAlCB7pIBHICGEASEwoLaXNfdmVyaWZpZWQYBiABKAhiCGVkaXRpb25zcOkH", [file_buf_validate_validate]);
 
 /**
  * @generated from message acme.user.v1.User

@@ -1,7 +1,53 @@
 import { createFileRoute } from "@tanstack/react-router";
+import {
+  Item,
+  ItemActions,
+  ItemContent,
+  ItemMedia,
+  ItemTitle,
+} from "@/components/ui/item";
+import { Terminal } from "lucide-react";
+import { CodeBlockCopyButton } from "@/components/ui/code-block";
 
-export const Route = createFileRoute("/")({ component: Users });
+export const Route = createFileRoute("/")({ component: RouteComponent });
 
-export function Users() {
-  return null;
+export function RouteComponent() {
+  return (
+    <div className="py-10">
+      <div className="mx-auto max-w-7xl space-y-10">
+        <Preview
+          command="pnpm dlx shadcn add comradesharf/tampin/form-dialog"
+          src="/form-dialog"
+        />
+        <Preview
+          command="pnpm dlx shadcn add comradesharf/tampin/toggle-dialog"
+          src="/toggle-dialog"
+        />
+      </div>
+    </div>
+  );
+}
+
+function Preview({ command, src }: { command: string; src: string }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <div className="flex justify-end">
+        <Item variant="outline" size="xs" className="w-fit rounded-xl">
+          <ItemMedia variant="icon">
+            <Terminal />
+          </ItemMedia>
+          <ItemContent>
+            <ItemTitle>{command}</ItemTitle>
+          </ItemContent>
+          <ItemActions>
+            <CodeBlockCopyButton value={command} />
+          </ItemActions>
+        </Item>
+      </div>
+      <iframe
+        src={src}
+        className="aspect-video h-250 w-full overflow-hidden rounded-lg border bg-background md:aspect-auto md:rounded-xl"
+      />
+    </div>
+  );
 }

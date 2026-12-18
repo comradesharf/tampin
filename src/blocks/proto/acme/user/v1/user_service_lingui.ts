@@ -4,18 +4,12 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 
 export const validationMessages: Readonly<Record<string, MessageDescriptor | undefined>> = {
-  ["create_user_age"]: msg({ id: "create_user_age", message: "Age must be 150 or younger." }),
   ["create_user_email"]: msg({ id: "create_user_email", message: "Enter a valid email address." }),
-  ["create_user_first_name_length"]: msg({ id: "create_user_first_name_length", message: "First name must be 64 characters or fewer." }),
   ["create_user_id_uuid"]: msg({ id: "create_user_id_uuid", message: "The user ID must be a valid UUID." }),
-  ["create_user_last_name_length"]: msg({ id: "create_user_last_name_length", message: "Last name must be 64 characters or fewer." }),
   ["first_name_requires_last_name"]: msg({ id: "first_name_requires_last_name", message: "Enter a last name when you provide a first name." }),
-  ["update_user_age"]: msg({ id: "update_user_age", message: "Age must be 150 or younger." }),
   ["update_user_email"]: msg({ id: "update_user_email", message: "Enter a valid email address." }),
-  ["update_user_first_name_length"]: msg({ id: "update_user_first_name_length", message: "First name must be 64 characters or fewer." }),
   ["update_user_id_pattern"]: msg({ id: "update_user_id_pattern", message: "The user ID must be a valid lookup ID." }),
   ["update_user_id_required"]: msg({ id: "update_user_id_required", message: "User ID is required for updates" }),
-  ["update_user_last_name_length"]: msg({ id: "update_user_last_name_length", message: "Last name must be 64 characters or fewer." }),
 };
 
 export function getValidationMessage(ruleId: string): MessageDescriptor | undefined {
@@ -26,11 +20,8 @@ export function getValidationMessage(ruleId: string): MessageDescriptor | undefi
 export type ValidationMessagesByType = {
   "acme.user.v1.CreateUserRequest": {
     "user"?: {
-      "create_user_age"?: MessageDescriptor;
       "create_user_email"?: MessageDescriptor;
-      "create_user_first_name_length"?: MessageDescriptor;
       "create_user_id_uuid"?: MessageDescriptor;
-      "create_user_last_name_length"?: MessageDescriptor;
       "first_name_requires_last_name"?: MessageDescriptor;
       "required"?: MessageDescriptor;
       "$fields"?: ValidationMessagesByType["acme.user.v1.User"];
@@ -56,13 +47,11 @@ export type ValidationMessagesByType = {
   };
   "acme.user.v1.UpdateUserRequest": {
     "user"?: {
+      "first_name_requires_last_name"?: MessageDescriptor;
       "required"?: MessageDescriptor;
-      "update_user_age"?: MessageDescriptor;
       "update_user_email"?: MessageDescriptor;
-      "update_user_first_name_length"?: MessageDescriptor;
       "update_user_id_pattern"?: MessageDescriptor;
       "update_user_id_required"?: MessageDescriptor;
-      "update_user_last_name_length"?: MessageDescriptor;
       "$fields"?: ValidationMessagesByType["acme.user.v1.User"];
     };
   };
@@ -73,7 +62,15 @@ export type ValidationMessagesByType = {
     };
   };
   "acme.user.v1.User": {
-    readonly [field: string]: never;
+    "age"?: {
+      "uint32.lte"?: MessageDescriptor;
+    };
+    "firstName"?: {
+      "string.max_len"?: MessageDescriptor;
+    };
+    "lastName"?: {
+      "string.max_len"?: MessageDescriptor;
+    };
   };
 };
 

@@ -1,6 +1,5 @@
 import * as UIAlertDialog from "@/components/ui/alert-dialog";
 import { useFormContext } from "@/components/tampin/ui/context";
-import { useState } from "react";
 import { useBlocker, useNavigate } from "@tanstack/react-router";
 import { submitWithFormErrors } from "@protovalidate-extensions/protovalidate-lingui/tanstack-form";
 import { Spinner } from "@/components/ui/spinner";
@@ -29,10 +28,14 @@ function AlertDialog(
       defaultOpen
       {...props}
       onOpenChange={(open, details) => {
-        if (!open && blockDismissal()) details.cancel();
+        if (!open && blockDismissal()) {
+          details.cancel();
+        }
       }}
       onOpenChangeComplete={(open) => {
-        if (!open) void navigate({ to: ".." });
+        if (!open) {
+          void navigate({ to: ".." });
+        }
       }}
     />
   );
@@ -49,10 +52,6 @@ function AlertDialogContent(
   >,
 ) {
   const form = useFormContext();
-
-  const [failure, setFailure] = useState<{ error: unknown }>();
-  if (failure) throw failure.error;
-
   return (
     <UIAlertDialog.AlertDialogContent
       {...props}
@@ -60,9 +59,10 @@ function AlertDialogContent(
       onSubmit={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        if (isPending(form.state)) return;
-        // Expected validation errors stay on the form. Surface unexpected failures to React.
-        void submitWithFormErrors(form).catch((error) => setFailure({ error }));
+        if (isPending(form.state)) {
+          return;
+        }
+        void submitWithFormErrors(form);
       }}
     />
   );

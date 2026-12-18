@@ -15,6 +15,7 @@ import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { create, type MessageInitShape } from "@bufbuild/protobuf";
 import { createMutationFormOptions } from "@/components/tampin/forms/mutation";
+import { useNavigate } from "@tanstack/react-router";
 
 const messages: UpdateUserRequestMessages = {
   user: {
@@ -47,16 +48,11 @@ export function ToggleDialog() {
   const willVerify = defaultValues.user?.isVerified ?? true;
 
   const transport = useTransport();
+  const navigate = useNavigate();
   const mutation = useMutation(UserService.method.updateUser, {
-    async onSuccess({ user }, request, _onMutateResult, { client }) {
-      if (
-        !user ||
-        user.id !== request.user?.id ||
-        user.isVerified !== request.user.isVerified
-      ) {
-        throw new Error(
-          "Update did not confirm the requested verification change",
-        );
+    async onSuccess({ user }, _request, _onMutateResult, { client }) {
+      if (!user) {
+        throw new Error("UpdateUser response is missing the user");
       }
       const queryKey = createConnectQueryKey({
         cardinality: "finite",
@@ -65,20 +61,27 @@ export function ToggleDialog() {
         transport,
       });
       // A refetch started before the update must not overwrite the new status.
-      await client.cancelQueries({ queryKey, exact: true });
+      await client.cancelQueries({
+        queryKey,
+        exact: true,
+      });
       client.setQueryData(queryKey, create(GetUserResponseSchema, { user }));
+      await navigate({
+        to: "..",
+        resetScroll: false,
+        ignoreBlocker: true,
+      });
     },
   });
-  const form = useAppForm(
-    createMutationFormOptions({
-      schema: UpdateUserRequestSchema,
-      messages,
-      fallback: fallbackMessage,
-      validators: ["onSubmit"],
-      defaultValues,
-      mutationFn: mutation.mutateAsync,
-    }),
-  );
+  const options = createMutationFormOptions({
+    schema: UpdateUserRequestSchema,
+    messages,
+    fallback: fallbackMessage,
+    validators: ["onSubmit"],
+    defaultValues,
+    mutationFn: mutation.mutateAsync,
+  });
+  const form = useAppForm(options);
   return (
     <form.AppForm>
       <form.AlertDialog>

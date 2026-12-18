@@ -3,6 +3,6 @@ target "buf" {
   tags = ["tampin-buf"]
   args = {
     "BUF_VERSION"                  = "1.76.0"
-    "PROTOVALIDATE_LINGUI_VERSION" = "1.2.0"
+    "PROTOVALIDATE_LINGUI_VERSION" = "1.3.0"
   }
 }

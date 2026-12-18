@@ -7,16 +7,19 @@
       "name": "form-base",
       "type": "registry:component",
       "title": "Base form",
-      "description": "TanStack Form hooks with a text input, submit button and localized validation errors.",
+      "description": "TanStack Form hooks with text and number inputs, a submit button and localized validation errors.",
       "dependencies": [
         "@bufbuild/protobuf",
         "@bufbuild/protovalidate",
         "@connectrpc/connect",
         "@lingui/core",
-        "@protovalidate-extensions/protovalidate-lingui@^1.2.2",
+        "@protovalidate-extensions/protovalidate-lingui@^1.3.0",
         "@lingui/react",
         "@tanstack/form-core@^1.33.6",
-        "@tanstack/react-form@^1.33.6"
+        "@tanstack/react-form@^1.33.6",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "lucide-react",
+        "cn@^0.5.2"
       ],
       "registryDependencies": ["alert", "button", "field", "input", "spinner"],
       "files": [
@@ -36,6 +39,11 @@
           "target": "@components/tampin/ui/input.tsx"
         },
         {
+          "path": "src/components/tampin/ui/number-input.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/number-input.tsx"
+        },
+        {
           "path": "src/components/tampin/ui/button.tsx",
           "type": "registry:component",
           "target": "@components/tampin/ui/button.tsx"
@@ -52,7 +60,7 @@
         "@bufbuild/protovalidate",
         "@connectrpc/connect",
         "@lingui/core",
-        "@protovalidate-extensions/protovalidate-lingui@^1.2.2",
+        "@protovalidate-extensions/protovalidate-lingui@^1.3.0",
         "@tanstack/form-core@^1.33.6"
       ],
       "files": [
@@ -123,6 +131,11 @@
           "path": "src/blocks/proto/buf/validate/validate_pb.ts",
           "type": "registry:file",
           "target": "blocks/proto/buf/validate/validate_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/protovalidate/lingui/v1/options_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/protovalidate/lingui/v1/options_pb.ts"
         },
         {
           "path": "src/blocks/proto/google/api/field_behavior_pb.ts",

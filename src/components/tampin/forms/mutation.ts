@@ -43,7 +43,16 @@ export function createMutationFormOptions<
       try {
         await mutationFn(value);
       } catch (error) {
-        rejectWithFormErrors(formApi, toFormErrors(error, options));
+        const errors = toFormErrors(error, options);
+        // TanStack only distributes server errors to registered fields.
+        for (const name in errors.fields) {
+          const issues = errors.fields[name];
+          if (issues && !formApi.getFieldMeta(name)) {
+            (errors.form ??= []).push(...issues);
+            delete errors.fields[name];
+          }
+        }
+        rejectWithFormErrors(formApi, errors);
       }
     },
   };

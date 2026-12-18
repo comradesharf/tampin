@@ -13,7 +13,15 @@ export function getValidationMessage(ruleId: string): MessageDescriptor | undefi
 /** Overrides use JavaScript field names; $message targets message-level rules. */
 export type ValidationMessagesByType = {
   "acme.user.v1.User": {
-    readonly [field: string]: never;
+    "age"?: {
+      "uint32.lte"?: MessageDescriptor;
+    };
+    "firstName"?: {
+      "string.max_len"?: MessageDescriptor;
+    };
+    "lastName"?: {
+      "string.max_len"?: MessageDescriptor;
+    };
   };
 };
 

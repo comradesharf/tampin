@@ -1,5 +1,5 @@
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
-import { UserService } from "./blocks/proto/acme/user/v1/user_service_pb";
+import { UserService } from "@/blocks/proto/acme/user/v1/user_service_pb";
 
 export const sampleLookupId = "user_00000000000000000000000000";
 
@@ -14,21 +14,24 @@ export function createMockTransport() {
 
   return createRouterTransport((router) => {
     router.service(UserService, {
-      getUser({ id }) {
+      async getUser({ id }) {
         if (id !== sampleLookupId) {
           throw new ConnectError("User not found", Code.NotFound);
         }
         return { user };
       },
-      updateUser({ user: changes }) {
-        console.log("changes", changes);
+      async updateUser({ user: changes }) {
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+
         if (changes?.id !== user.id) {
           throw new ConnectError("User not found", Code.NotFound);
         }
         user.isVerified = changes.isVerified;
         return { user };
       },
-      createUser({ user }) {
+      async createUser({ user }) {
+        await new Promise((resolve) => setTimeout(resolve, 5000));
+
         return { user };
       },
     });

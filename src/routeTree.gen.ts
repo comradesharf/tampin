@@ -10,43 +10,87 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AlertDialogRouteRouteImport } from './routes/alert-dialog.route'
+import { Route as FormDialogRouteRouteImport } from './routes/form-dialog.route'
+import { Route as ToggleDialogRouteRouteImport } from './routes/toggle-dialog.route'
+import { Route as FormDialogDialogRouteImport } from './routes/form-dialog.dialog'
+import { Route as ToggleDialogDialogRouteImport } from './routes/toggle-dialog.dialog'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AlertDialogRouteRoute = AlertDialogRouteRouteImport.update({
-  id: '/alert-dialog',
-  path: '/alert-dialog',
+const FormDialogRouteRoute = FormDialogRouteRouteImport.update({
+  id: '/form-dialog',
+  path: '/form-dialog',
   getParentRoute: () => rootRouteImport,
+} as any)
+const ToggleDialogRouteRoute = ToggleDialogRouteRouteImport.update({
+  id: '/toggle-dialog',
+  path: '/toggle-dialog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormDialogDialogRoute = FormDialogDialogRouteImport.update({
+  id: '/dialog',
+  path: '/dialog',
+  getParentRoute: () => FormDialogRouteRoute,
+} as any)
+const ToggleDialogDialogRoute = ToggleDialogDialogRouteImport.update({
+  id: '/dialog',
+  path: '/dialog',
+  getParentRoute: () => ToggleDialogRouteRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/alert-dialog': typeof AlertDialogRouteRoute
+  '/form-dialog': typeof FormDialogRouteRouteWithChildren
+  '/toggle-dialog': typeof ToggleDialogRouteRouteWithChildren
+  '/form-dialog/dialog': typeof FormDialogDialogRoute
+  '/toggle-dialog/dialog': typeof ToggleDialogDialogRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/alert-dialog': typeof AlertDialogRouteRoute
+  '/form-dialog': typeof FormDialogRouteRouteWithChildren
+  '/toggle-dialog': typeof ToggleDialogRouteRouteWithChildren
+  '/form-dialog/dialog': typeof FormDialogDialogRoute
+  '/toggle-dialog/dialog': typeof ToggleDialogDialogRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/alert-dialog': typeof AlertDialogRouteRoute
+  '/form-dialog': typeof FormDialogRouteRouteWithChildren
+  '/toggle-dialog': typeof ToggleDialogRouteRouteWithChildren
+  '/form-dialog/dialog': typeof FormDialogDialogRoute
+  '/toggle-dialog/dialog': typeof ToggleDialogDialogRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/alert-dialog'
+  fullPaths:
+    | '/'
+    | '/form-dialog'
+    | '/toggle-dialog'
+    | '/form-dialog/dialog'
+    | '/toggle-dialog/dialog'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/alert-dialog'
-  id: '__root__' | '/' | '/alert-dialog'
+  to:
+    | '/'
+    | '/form-dialog'
+    | '/toggle-dialog'
+    | '/form-dialog/dialog'
+    | '/toggle-dialog/dialog'
+  id:
+    | '__root__'
+    | '/'
+    | '/form-dialog'
+    | '/toggle-dialog'
+    | '/form-dialog/dialog'
+    | '/toggle-dialog/dialog'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AlertDialogRouteRoute: typeof AlertDialogRouteRoute
+  FormDialogRouteRoute: typeof FormDialogRouteRouteWithChildren
+  ToggleDialogRouteRoute: typeof ToggleDialogRouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -58,19 +102,64 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/alert-dialog': {
-      id: '/alert-dialog'
-      path: '/alert-dialog'
-      fullPath: '/alert-dialog'
-      preLoaderRoute: typeof AlertDialogRouteRouteImport
+    '/form-dialog': {
+      id: '/form-dialog'
+      path: '/form-dialog'
+      fullPath: '/form-dialog'
+      preLoaderRoute: typeof FormDialogRouteRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/toggle-dialog': {
+      id: '/toggle-dialog'
+      path: '/toggle-dialog'
+      fullPath: '/toggle-dialog'
+      preLoaderRoute: typeof ToggleDialogRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/form-dialog/dialog': {
+      id: '/form-dialog/dialog'
+      path: '/dialog'
+      fullPath: '/form-dialog/dialog'
+      preLoaderRoute: typeof FormDialogDialogRouteImport
+      parentRoute: typeof FormDialogRouteRoute
+    }
+    '/toggle-dialog/dialog': {
+      id: '/toggle-dialog/dialog'
+      path: '/dialog'
+      fullPath: '/toggle-dialog/dialog'
+      preLoaderRoute: typeof ToggleDialogDialogRouteImport
+      parentRoute: typeof ToggleDialogRouteRoute
     }
   }
 }
 
+interface FormDialogRouteRouteChildren {
+  FormDialogDialogRoute: typeof FormDialogDialogRoute
+}
+
+const FormDialogRouteRouteChildren: FormDialogRouteRouteChildren = {
+  FormDialogDialogRoute: FormDialogDialogRoute,
+}
+
+const FormDialogRouteRouteWithChildren = FormDialogRouteRoute._addFileChildren(
+  FormDialogRouteRouteChildren,
+)
+
+interface ToggleDialogRouteRouteChildren {
+  ToggleDialogDialogRoute: typeof ToggleDialogDialogRoute
+}
+
+const ToggleDialogRouteRouteChildren: ToggleDialogRouteRouteChildren = {
+  ToggleDialogDialogRoute: ToggleDialogDialogRoute,
+}
+
+const ToggleDialogRouteRouteWithChildren =
+  ToggleDialogRouteRoute._addFileChildren(ToggleDialogRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AlertDialogRouteRoute: AlertDialogRouteRoute,
+  FormDialogRouteRoute: FormDialogRouteRouteWithChildren,
+  ToggleDialogRouteRoute: ToggleDialogRouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
