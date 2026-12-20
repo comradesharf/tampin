@@ -13,8 +13,12 @@ export const Route = createFileRoute("/")({ component: RouteComponent });
 
 export function RouteComponent() {
   return (
-    <div className="py-10">
+    <div className="px-2 py-10 md:px-10">
       <div className="mx-auto max-w-7xl space-y-10">
+        <Preview
+          command="pnpm dlx shadcn add comradesharf/tampin/form"
+          src="/form"
+        />
         <Preview
           command="pnpm dlx shadcn add comradesharf/tampin/form-dialog"
           src="/form-dialog"

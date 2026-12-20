@@ -2,8 +2,8 @@
 // @generated from file acme/user/v1/user.proto (package acme.user.v1, edition 2024)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
+import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
+import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
 import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
 import type { Message } from "@bufbuild/protobuf";
 
@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file acme/user/v1/user.proto.
  */
 export const file_acme_user_v1_user: GenFile = /*@__PURE__*/
-  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxIoYBCgRVc2VyEgoKAmlkGAEgASgJEhUKA2FnZRgCIAEoDUIIukgFKgMYlgESDQoFZW1haWwYAyABKAkSGwoKZmlyc3RfbmFtZRgEIAEoCUIHukgEcgIYQBIaCglsYXN0X25hbWUYBSABKAlCB7pIBHICGEASEwoLaXNfdmVyaWZpZWQYBiABKAhiCGVkaXRpb25zcOkH", [file_buf_validate_validate]);
+  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxIvsBCgRVc2VyEgoKAmlkGAEgASgJEhUKA2FnZRgCIAEoDUIIukgFKgMYlgESDQoFZW1haWwYAyABKAkSGwoKZmlyc3RfbmFtZRgEIAEoCUIHukgEcgIYQBIaCglsYXN0X25hbWUYBSABKAlCB7pIBHICGEASEwoLaXNfdmVyaWZpZWQYBiABKAgSHQoLZGVzY3JpcHRpb24YByABKAlCCLpIBXIDGOgHEiYKDnNhdmluZ3NfYW1vdW50GAggASgBQg66SAsSCSkAAAAAAAAAABIsCgRyb2xlGAkgASgOMhIuYWNtZS51c2VyLnYxLlJvbGVCCrpIB4IBBBABIAAqOwoEUm9sZRIUChBST0xFX1VOU1BFQ0lGSUVEEAASDgoKUk9MRV9BRE1JThABEg0KCVJPTEVfVVNFUhACYghlZGl0aW9uc3DpBw", [file_buf_validate_validate]);
 
 /**
  * @generated from message acme.user.v1.User
@@ -46,6 +46,21 @@ export type User = Message<"acme.user.v1.User"> & {
    * @generated from field: bool is_verified = 6;
    */
   isVerified: boolean;
+
+  /**
+   * @generated from field: string description = 7;
+   */
+  description: string;
+
+  /**
+   * @generated from field: double savings_amount = 8;
+   */
+  savingsAmount: number;
+
+  /**
+   * @generated from field: acme.user.v1.Role role = 9;
+   */
+  role: Role;
 };
 
 /**
@@ -54,4 +69,30 @@ export type User = Message<"acme.user.v1.User"> & {
  */
 export const UserSchema: GenMessage<User> = /*@__PURE__*/
   messageDesc(file_acme_user_v1_user, 0);
+
+/**
+ * @generated from enum acme.user.v1.Role
+ */
+export enum Role {
+  /**
+   * @generated from enum value: ROLE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ROLE_ADMIN = 1;
+   */
+  ADMIN = 1,
+
+  /**
+   * @generated from enum value: ROLE_USER = 2;
+   */
+  USER = 2,
+}
+
+/**
+ * Describes the enum acme.user.v1.Role.
+ */
+export const RoleSchema: GenEnum<Role> = /*@__PURE__*/
+  enumDesc(file_acme_user_v1_user, 0);
 

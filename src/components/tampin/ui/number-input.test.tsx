@@ -11,8 +11,10 @@ afterEach(cleanup);
 const agent = createAgent();
 
 function QuantityForm({
+  grouped = false,
   formatOptions,
 }: {
+  grouped?: boolean;
   formatOptions?: Intl.NumberFormatOptions;
 }) {
   const form = useAppForm({
@@ -23,11 +25,18 @@ function QuantityForm({
       {(field) => (
         <>
           <field.FieldLabel>Quantity</field.FieldLabel>
-          <field.NumberInput
-            min={-10}
-            step={formatOptions ? 0.0001 : 0.5}
-            formatOptions={formatOptions}
-          />
+          {grouped ? (
+            <field.InputGroup>
+              <field.InputGroupAddon>kg</field.InputGroupAddon>
+              <field.InputGroupNumberInput step={0.5} />
+            </field.InputGroup>
+          ) : (
+            <field.NumberInput
+              min={-10}
+              step={formatOptions ? 0.0001 : 0.5}
+              formatOptions={formatOptions}
+            />
+          )}
           <output>{JSON.stringify(field.state.value) ?? "empty"}</output>
         </>
       )}
@@ -178,4 +187,28 @@ test("buttons, keyboard and agent steps update the same numeric field", async ()
   fireEvent.blur(input);
   await view.findByText("-10");
   expect(decrease.hasAttribute("data-disabled")).toBe(true);
+});
+
+test("InputGroupNumberInput steps beside an addon without duplicate registration", async () => {
+  const i18n = setupI18n({ locale: "en", messages: { en: {} } });
+  const view = render(
+    <I18nProvider i18n={i18n}>
+      <QuantityForm grouped />
+    </I18nProvider>,
+  );
+  const input = await view.findByRole("textbox", { name: "Quantity" });
+  const addon = view.getByText("kg");
+  expect(input.dataset.slot).toBe("input-group-control");
+  expect(input.closest('[data-slot="input-group"]')?.contains(addon)).toBe(
+    true,
+  );
+  expect(getComputedStyle(input).borderWidth).toBe("0px");
+  expect(input.getBoundingClientRect().left).toBeGreaterThanOrEqual(
+    addon.getBoundingClientRect().right,
+  );
+  expect(agent.snapshot().map((entry) => entry.label)).toEqual(["Quantity"]);
+  fireEvent.click(addon);
+  expect(document.activeElement).toBe(input);
+  fireEvent.click(view.getByRole("button", { name: "Increase" }));
+  await view.findByText("1234568");
 });

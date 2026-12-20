@@ -5,17 +5,19 @@ import {
   useSuspenseQuery,
   useTransport,
 } from "@connectrpc/connect-query";
+import { Role } from "@/blocks/proto/acme/user/v1/user_pb";
 import {
   GetUserResponseSchema,
   UpdateUserRequestSchema,
   UserService,
 } from "@/blocks/proto/acme/user/v1/user_service_pb";
 import type { UpdateUserRequestMessages } from "@/blocks/proto/acme/user/v1/user_service_lingui";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { create, type MessageInitShape } from "@bufbuild/protobuf";
 import { createMutationFormOptions } from "@/components/tampin/forms/mutation";
 import { useNavigate } from "@tanstack/react-router";
+import { MailIcon } from "lucide-react";
 
 const messages: UpdateUserRequestMessages = {
   user: {
@@ -32,6 +34,10 @@ const messages: UpdateUserRequestMessages = {
       lastName: {
         "string.max_len": msg`Last name must be 64 characters or fewer.`,
       },
+      role: {
+        "enum.defined_only": msg`Select a valid role.`,
+        "enum.not_in": msg`Select a valid role.`,
+      },
     },
   },
 };
@@ -41,6 +47,11 @@ const fallbackMessage = msg`Could not update the user. Please try again.`;
 const lookup = { id: "user_00000000000000000000000000" };
 
 export function FormDialog() {
+  const { t } = useLingui();
+  const roleItems = [
+    { value: Role.ADMIN, label: t`Admin` },
+    { value: Role.USER, label: t`User` },
+  ];
   const { data: defaultValues } = useSuspenseQuery(
     UserService.method.getUser,
     lookup,
@@ -54,7 +65,10 @@ export function FormDialog() {
             firstName: user.firstName,
             email: user.email,
             // SSR serialization drops inherited protobuf defaults.
+            role: user.role ?? Role.UNSPECIFIED,
             age: user.age ?? 0,
+            savingsAmount: user.savingsAmount ?? 0,
+            description: user.description,
           },
         };
       },
@@ -142,7 +156,37 @@ export function FormDialog() {
                   <field.FieldLabel>
                     <Trans>Email</Trans>
                   </field.FieldLabel>
-                  <field.Input autoComplete="email" inputMode="email" />
+                  <field.InputGroup>
+                    <field.InputGroupInput
+                      autoComplete="email"
+                      inputMode="email"
+                    />
+                    <field.InputGroupAddon>
+                      <MailIcon aria-hidden="true" />
+                    </field.InputGroupAddon>
+                  </field.InputGroup>
+                  <field.FieldError />
+                </field.Field>
+              )}
+            </form.AppField>
+            <form.AppField name="user.role">
+              {(field) => (
+                <field.Field>
+                  <field.FieldLabel>
+                    <Trans>Role</Trans>
+                  </field.FieldLabel>
+                  <field.Select items={roleItems}>
+                    <field.SelectTrigger>
+                      <field.SelectValue placeholder={t`Select a role`} />
+                    </field.SelectTrigger>
+                    <field.SelectContent>
+                      {roleItems.map(({ value, label }) => (
+                        <field.SelectItem key={value} value={value}>
+                          {label}
+                        </field.SelectItem>
+                      ))}
+                    </field.SelectContent>
+                  </field.Select>
                   <field.FieldError />
                 </field.Field>
               )}
@@ -153,9 +197,54 @@ export function FormDialog() {
                   <field.FieldLabel>
                     <Trans>Age</Trans>
                   </field.FieldLabel>
-                  <field.NumberInput min={0} step={1} />
+                  <field.InputGroup>
+                    <field.InputGroupNumberInput min={0} step={1} />
+                    <field.InputGroupAddon align="inline-end">
+                      <field.InputGroupText>
+                        <Trans>years old</Trans>
+                      </field.InputGroupText>
+                    </field.InputGroupAddon>
+                  </field.InputGroup>
                   <field.FieldDescription>
                     <Trans>Enter a whole number from 0 to 150.</Trans>
+                  </field.FieldDescription>
+                  <field.FieldError />
+                </field.Field>
+              )}
+            </form.AppField>
+            <form.AppField name="user.savingsAmount">
+              {(field) => (
+                <field.Field>
+                  <field.FieldLabel>
+                    <Trans>Savings Amount</Trans>
+                  </field.FieldLabel>
+                  <field.NumberInput
+                    min={0}
+                    step={1}
+                    formatOptions={{
+                      minimumFractionDigits: 2,
+                      maximumFractionDigits: 2,
+                      currency: "USD",
+                      currencyDisplay: "symbol",
+                      style: "currency",
+                    }}
+                  />
+                  <field.FieldDescription>
+                    <Trans>Enter an amount of zero or greater.</Trans>
+                  </field.FieldDescription>
+                  <field.FieldError />
+                </field.Field>
+              )}
+            </form.AppField>
+            <form.AppField name="user.description">
+              {(field) => (
+                <field.Field>
+                  <field.FieldLabel>
+                    <Trans>Description</Trans>
+                  </field.FieldLabel>
+                  <field.Textarea />
+                  <field.FieldDescription>
+                    <Trans>Enter a description.</Trans>
                   </field.FieldDescription>
                   <field.FieldError />
                 </field.Field>

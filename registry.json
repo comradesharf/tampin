@@ -7,7 +7,7 @@
       "name": "form-base",
       "type": "registry:component",
       "title": "Base form",
-      "description": "TanStack Form hooks with text and number inputs, a submit button and localized validation errors.",
+      "description": "TanStack Form hooks with a form submission wrapper, text and number inputs, field layout components, a submit button and localized validation errors.",
       "dependencies": [
         "@bufbuild/protobuf",
         "@bufbuild/protovalidate",
@@ -32,6 +32,11 @@
           "path": "src/components/tampin/ui/context.tsx",
           "type": "registry:component",
           "target": "@components/tampin/ui/context.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/field.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/field.tsx"
         },
         {
           "path": "src/components/tampin/ui/input.tsx",
@@ -75,7 +80,7 @@
       "name": "form-alert-dialog",
       "type": "registry:component",
       "title": "Alert dialog form",
-      "description": "Extend the base form with an alert dialog that blocks navigation during submission.",
+      "description": "Extend the base form with an alert dialog that blocks dismissal and navigation during validation and submission.",
       "dependencies": ["@tanstack/react-router"],
       "registryDependencies": ["comradesharf/tampin/form-base", "alert-dialog"],
       "files": [
@@ -88,6 +93,26 @@
           "path": "src/components/tampin/ui/alert-dialog.tsx",
           "type": "registry:component",
           "target": "@components/tampin/ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form-dialog",
+      "type": "registry:component",
+      "title": "Dialog form",
+      "description": "Extend the base form with a dialog that blocks dismissal and navigation during validation and submission.",
+      "dependencies": ["@tanstack/react-router"],
+      "registryDependencies": ["comradesharf/tampin/form-base", "dialog"],
+      "files": [
+        {
+          "path": "src/components/tampin/forms/dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/forms/dialog.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/dialog.tsx"
         }
       ]
     },
@@ -106,6 +131,113 @@
           "path": "src/blocks/toggle-dialog.tsx",
           "type": "registry:component",
           "target": "blocks/toggle-dialog.tsx"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_service_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_service_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_service_lingui.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_service_lingui.ts"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_lingui.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_lingui.ts"
+        },
+        {
+          "path": "src/blocks/proto/buf/validate/validate_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/buf/validate/validate_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/protovalidate/lingui/v1/options_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/protovalidate/lingui/v1/options_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/google/api/field_behavior_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/google/api/field_behavior_pb.ts"
+        }
+      ]
+    },
+    {
+      "name": "update-user-dialog",
+      "type": "registry:block",
+      "title": "Update user dialog",
+      "description": "Edit a user’s name, email and age using Connect Query and the sample UserService.",
+      "dependencies": ["@connectrpc/connect-query", "@tanstack/react-query"],
+      "registryDependencies": [
+        "comradesharf/tampin/form-dialog",
+        "comradesharf/tampin/form-mutation"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/form-dialog.tsx",
+          "type": "registry:component",
+          "target": "blocks/form-dialog.tsx"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_service_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_service_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_service_lingui.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_service_lingui.ts"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/acme/user/v1/user_lingui.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/acme/user/v1/user_lingui.ts"
+        },
+        {
+          "path": "src/blocks/proto/buf/validate/validate_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/buf/validate/validate_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/protovalidate/lingui/v1/options_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/protovalidate/lingui/v1/options_pb.ts"
+        },
+        {
+          "path": "src/blocks/proto/google/api/field_behavior_pb.ts",
+          "type": "registry:file",
+          "target": "blocks/proto/google/api/field_behavior_pb.ts"
+        }
+      ]
+    },
+    {
+      "name": "update-user",
+      "type": "registry:block",
+      "title": "Update user form",
+      "description": "Edit a user’s name, email and age in a card using Connect Query and the sample UserService.",
+      "dependencies": ["@connectrpc/connect-query", "@tanstack/react-query"],
+      "registryDependencies": [
+        "comradesharf/tampin/form-base",
+        "comradesharf/tampin/form-mutation",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/form.tsx",
+          "type": "registry:component",
+          "target": "blocks/form.tsx"
         },
         {
           "path": "src/blocks/proto/acme/user/v1/user_service_pb.ts",

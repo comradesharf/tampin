@@ -1,33 +1,30 @@
 import { createFormHook } from "@tanstack/react-form";
 import { fieldContext, formContext } from "@/components/tampin/ui/context";
-import { lazy } from "react";
+import { type ComponentType, lazy } from "react";
 
-const Input = lazy(() =>
-  import("@/components/tampin/ui/input").then((mod) => ({
-    default: mod.Input,
-  })),
-);
-
-const NumberInput = lazy(() =>
-  import("@/components/tampin/ui/number-input").then((mod) => ({
-    default: mod.NumberInput,
-  })),
-);
-
-const SubmitButton = lazy(() =>
-  import("@/components/tampin/ui/button").then((mod) => ({
-    default: mod.SubmitButton,
-  })),
-);
-
-function lazyField<
-  K extends keyof typeof import("@/components/tampin/ui/field"),
->(name: K) {
-  return lazy(async () => {
-    const mod = await import("@/components/tampin/ui/field");
-    return { default: mod[name] };
-  });
+function lazyComponents<T extends Record<string, ComponentType<any>>>(
+  load: () => Promise<T>,
+) {
+  return <K extends keyof T>(name: K) =>
+    lazy(async () => ({ default: (await load())[name] }));
 }
+
+const lazySelect = lazyComponents(
+  () => import("@/components/tampin/ui/select"),
+);
+
+const lazyField = lazyComponents(() => import("@/components/tampin/ui/field"));
+const lazyForm = lazyComponents(() => import("@/components/tampin/ui/form"));
+const lazyInputGroup = lazyComponents(
+  () => import("@/components/tampin/ui/input-group"),
+);
+const lazyInput = lazyComponents(() => import("@/components/tampin/ui/input"));
+const lazyNumberInput = lazyComponents(
+  () => import("@/components/tampin/ui/number-input"),
+);
+const lazyTextarea = lazyComponents(
+  () => import("@/components/tampin/ui/textarea"),
+);
 
 export const {
   extendForm,
@@ -39,17 +36,35 @@ export const {
   fieldContext,
   formContext,
   fieldComponents: {
-    Input,
-    NumberInput,
+    Select: lazySelect("Select"),
+    SelectContent: lazySelect("SelectContent"),
+    SelectGroup: lazySelect("SelectGroup"),
+    SelectItem: lazySelect("SelectItem"),
+    SelectLabel: lazySelect("SelectLabel"),
+    SelectSeparator: lazySelect("SelectSeparator"),
+    SelectTrigger: lazySelect("SelectTrigger"),
+    SelectValue: lazySelect("SelectValue"),
+    Input: lazyInput("Input"),
+    NumberInput: lazyNumberInput("NumberInput"),
     Field: lazyField("Field"),
     FieldLabel: lazyField("FieldLabel"),
     FieldDescription: lazyField("FieldDescription"),
     FieldError: lazyField("FieldError"),
     FieldContent: lazyField("FieldContent"),
     FieldTitle: lazyField("FieldTitle"),
+    InputGroup: lazyInputGroup("InputGroup"),
+    InputGroupAddon: lazyInputGroup("InputGroupAddon"),
+    InputGroupButton: lazyInputGroup("InputGroupButton"),
+    InputGroupText: lazyInputGroup("InputGroupText"),
+    InputGroupInput: lazyInputGroup("InputGroupInput"),
+    InputGroupNumberInput: lazyNumberInput("InputGroupNumberInput"),
+    InputGroupTextarea: lazyInputGroup("InputGroupTextarea"),
+    Textarea: lazyTextarea("Textarea"),
   },
   formComponents: {
-    SubmitButton,
+    Form: lazyForm("Form"),
+    SubmitButton: lazyForm("SubmitButton"),
+    ResetButton: lazyForm("ResetButton"),
     FormErrors: lazyField("FormErrors"),
     FieldGroup: lazyField("FieldGroup"),
     FieldLegend: lazyField("FieldLegend"),

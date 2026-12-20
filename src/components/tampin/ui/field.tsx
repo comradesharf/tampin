@@ -92,7 +92,9 @@ function FormErrors({ className }: { className?: string }) {
     { includeClient: true, includeFields: true },
   );
 
-  if (!issues.length) return null;
+  if (!issues.length) {
+    return null;
+  }
 
   return (
     <div className={className}>

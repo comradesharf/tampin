@@ -3,6 +3,7 @@ import { createI18n } from "@/locales";
 import { TransportProvider } from "@connectrpc/connect-query";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
+import { Role } from "./proto/acme/user/v1/user_pb";
 import { UserService } from "./proto/acme/user/v1/user_service_pb";
 import { ViolationsSchema } from "./proto/buf/validate/validate_pb";
 import { createMockTransport } from "@/mock-transport";
@@ -100,6 +101,7 @@ test("shows inline errors and unbound update errors on submit", async () => {
           lastName: "b".repeat(65),
           age: 151,
           email: "invalid",
+          role: Role.USER,
         },
       }),
     });
@@ -147,7 +149,9 @@ test("blocks client-invalid submissions and sends the corrected email", async ()
   const emails: string[] = [];
   const transport = createRouterTransport((router) => {
     router.service(UserService, {
-      getUser: ({ id }) => ({ user: { id, email: "invalid" } }),
+      getUser: ({ id }) => ({
+        user: { id, email: "invalid", role: Role.USER },
+      }),
       updateUser: ({ user }) => {
         emails.push(user!.email);
         return { user };
@@ -173,7 +177,9 @@ test("shows inline and unbound server violations and retries unchanged values", 
   let attempts = 0;
   const transport = createRouterTransport((router) => {
     router.service(UserService, {
-      getUser: ({ id }) => ({ user: { id, email: "alex@example.com" } }),
+      getUser: ({ id }) => ({
+        user: { id, email: "alex@example.com", role: Role.USER },
+      }),
       updateUser: ({ user }) => {
         if (++attempts === 1) {
           throw new ConnectError("Rejected", Code.InvalidArgument, undefined, [
@@ -219,15 +225,19 @@ test("shows inline and unbound server violations and retries unchanged values", 
       ?.contains(screen.getByText(message)),
   ).toBe(true);
   await update.click();
-  await expect.element(dialog).not.toContainText(message);
-  await expect.element(dialog).not.toContainText(idError);
+  await expect
+    .element(page.getByRole("heading", { name: "Home" }))
+    .toBeVisible();
+  await expect.element(dialog).toBeHidden();
   expect(attempts).toBe(2);
 });
 
 test("shows a form alert when the server returns no validation details", async () => {
   const transport = createRouterTransport((router) => {
     router.service(UserService, {
-      getUser: ({ id }) => ({ user: { id, email: "alex@example.com" } }),
+      getUser: ({ id }) => ({
+        user: { id, email: "alex@example.com", role: Role.USER },
+      }),
       updateUser: () => {
         throw new ConnectError("Internal failure", Code.Internal);
       },
@@ -239,4 +249,63 @@ test("shows a form alert when the server returns no validation details", async (
     .element(dialog.getByRole("alert"))
     .toContainText("Could not update the user. Please try again.");
   await expect.element(dialog).not.toContainText("Internal failure");
+});
+
+test("selects a role and submits the updated role", async () => {
+  const roles: Role[] = [];
+  const transport = createRouterTransport((router) => {
+    router.service(UserService, {
+      getUser: ({ id }) => ({
+        user: { id, email: "alex@example.com", role: Role.USER },
+      }),
+      updateUser: ({ user }) => {
+        roles.push(user!.role);
+        return { user };
+      },
+    });
+  });
+  const dialog = renderDialog(transport);
+  const role = dialog.getByRole("combobox", { name: "Role" });
+  await expect.element(role).toContainText("User");
+  await role.click();
+  await page.getByRole("option", { name: "Admin" }).click();
+  await expect.element(role).toContainText("Admin");
+  await dialog.getByRole("button", { name: "Update" }).click();
+  await expect.poll(() => roles).toEqual([Role.ADMIN]);
+});
+
+test("shows and clears role validation errors when selecting a valid option", async () => {
+  const roles: Role[] = [];
+  const transport = createRouterTransport((router) => {
+    router.service(UserService, {
+      getUser: ({ id }) => ({
+        user: { id, email: "alex@example.com", role: Role.UNSPECIFIED },
+      }),
+      updateUser: ({ user }) => {
+        roles.push(user!.role);
+        return { user };
+      },
+    });
+  });
+  const dialog = renderDialog(transport);
+  const role = dialog.getByRole("combobox", { name: "Role" });
+  const message = "Select a valid role.";
+  const update = dialog.getByRole("button", { name: "Update" });
+
+  await update.click();
+  await expect.element(role).toHaveAttribute("aria-invalid", "true");
+  expect(
+    screen
+      .getByLabelText("Role")
+      .closest('[data-slot="field"]')
+      ?.contains(screen.getByText(message)),
+  ).toBe(true);
+  expect(roles).toEqual([]);
+
+  await role.click();
+  await page.getByRole("option", { name: "Admin" }).click();
+  await expect.element(role).toHaveAttribute("aria-invalid", "false");
+  await expect.element(dialog).not.toContainText(message);
+  await update.click();
+  await expect.poll(() => roles).toEqual([Role.ADMIN]);
 });

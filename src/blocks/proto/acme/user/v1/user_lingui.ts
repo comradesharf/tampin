@@ -22,6 +22,16 @@ export type ValidationMessagesByType = {
     "lastName"?: {
       "string.max_len"?: MessageDescriptor;
     };
+    "description"?: {
+      "string.max_len"?: MessageDescriptor;
+    };
+    "savingsAmount"?: {
+      "double.gte"?: MessageDescriptor;
+    };
+    "role"?: {
+      "enum.defined_only"?: MessageDescriptor;
+      "enum.not_in"?: MessageDescriptor;
+    };
   };
 };
 

@@ -45,7 +45,9 @@ export function createMutationFormOptions<
       } catch (error) {
         const errors = toFormErrors(error, options);
         // TanStack only distributes server errors to registered fields.
-        for (const name in errors.fields) {
+        for (const name of Object.keys(
+          errors.fields,
+        ) as (keyof typeof errors.fields)[]) {
           const issues = errors.fields[name];
           if (issues && !formApi.getFieldMeta(name)) {
             (errors.form ??= []).push(...issues);

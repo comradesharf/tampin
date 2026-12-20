@@ -1,6 +1,9 @@
 import { I18nProvider } from "@lingui/react";
 import { createI18n } from "@/locales";
-import { TransportProvider } from "@connectrpc/connect-query";
+import {
+  createConnectQueryKey,
+  TransportProvider,
+} from "@connectrpc/connect-query";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRouterTransport } from "@connectrpc/connect";
 import { UserService } from "./proto/acme/user/v1/user_service_pb";
@@ -54,6 +57,13 @@ function renderDialog(
   return page.getByRole("alertdialog");
 }
 
+async function expectReturnedHome(dialog: ReturnType<typeof renderDialog>) {
+  await expect
+    .element(page.getByRole("heading", { name: "Home" }))
+    .toBeVisible();
+  await expect.element(dialog).toBeHidden();
+}
+
 test("returns home on Cancel", async () => {
   const dialog = renderDialog();
   await expect.element(dialog).toContainText("Verify user?");
@@ -95,10 +105,7 @@ for (const { isVerified, action, description } of [
     await expect.element(dialog).toContainText(description);
     await dialog.getByRole("button", { name: action }).click();
 
-    const nextAction = isVerified ? "Verify" : "Remove verification";
-    await expect
-      .element(dialog.getByRole("button", { name: nextAction }))
-      .toBeEnabled();
+    await expectReturnedHome(dialog);
     expect(updates).toMatchObject([
       { id: sampleLookupId, isVerified: !isVerified },
     ]);
@@ -142,8 +149,7 @@ test("keeps the dialog open after a failed update and retries the same change", 
   const error = "Could not update the user. Please try again.";
   await expect.element(dialog).toContainText(error);
   await verify.click();
-  await expect.element(dialog).toContainText("Remove verification?");
-  await expect.element(dialog).not.toContainText(error);
+  await expectReturnedHome(dialog);
   const change = { id: sampleLookupId, isVerified: true };
   expect(updates).toMatchObject([change, change]);
 });
@@ -176,13 +182,8 @@ test("prevents duplicate submits and dismissal until the update settles", async 
   } finally {
     pending.resolve();
   }
-  await expect.element(dialog).toContainText("Remove verification?");
+  await expectReturnedHome(dialog);
   expect(updates).toBe(1);
-  await expect.element(cancel).toBeEnabled();
-  await page.keyboard.press("Escape");
-  await expect
-    .element(page.getByRole("heading", { name: "Home" }))
-    .toBeVisible();
 });
 
 test("retains the current user when the update response is missing the user", async () => {
@@ -213,17 +214,28 @@ test("an older refetch cannot revert a successful verification", async () => {
       updateUser: ({ user }) => ({ user }),
     });
   });
+  const queryKey = createConnectQueryKey({
+    cardinality: "finite",
+    schema: UserService.method.getUser,
+    input: { id: sampleLookupId },
+    transport,
+  });
   const dialog = renderDialog(transport, client);
   await expect.element(dialog).toContainText("Verify user?");
   const refetch = client.refetchQueries();
   try {
     await dialog.getByRole("button", { name: "Verify" }).click();
-    await expect.element(dialog).toContainText("Remove verification?");
+    await expectReturnedHome(dialog);
+    expect(client.getQueryData(queryKey)).toMatchObject({
+      user: { isVerified: true },
+    });
     expect(reads).toBe(2);
     expect(client.isFetching()).toBe(0);
   } finally {
     stale.resolve();
     await refetch;
   }
-  await expect.element(dialog).toContainText("Remove verification?");
+  expect(client.getQueryData(queryKey)).toMatchObject({
+    user: { isVerified: true },
+  });
 });

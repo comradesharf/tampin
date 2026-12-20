@@ -1,4 +1,5 @@
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
+import { Role } from "@/blocks/proto/acme/user/v1/user_pb";
 import { UserService } from "@/blocks/proto/acme/user/v1/user_service_pb";
 
 export const sampleLookupId = "user_00000000000000000000000000";
@@ -9,7 +10,10 @@ export function createMockTransport() {
     firstName: "Alex",
     lastName: "Lee",
     email: "alex@example.com",
+    role: Role.USER,
     isVerified: false,
+    savingsAmount: 0,
+    description: "This is a description.",
   };
 
   return createRouterTransport((router) => {
@@ -27,6 +31,12 @@ export function createMockTransport() {
           throw new ConnectError("User not found", Code.NotFound);
         }
         user.isVerified = changes.isVerified;
+        if (changes.role !== undefined && changes.role !== Role.UNSPECIFIED) {
+          user.role = changes.role;
+        }
+        if (changes.savingsAmount !== undefined) {
+          user.savingsAmount = changes.savingsAmount;
+        }
         return { user };
       },
       async createUser({ user }) {

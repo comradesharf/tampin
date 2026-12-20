@@ -1,5 +1,6 @@
 import { Code, createClient } from "@connectrpc/connect";
 import { expect, test } from "@rstest/core";
+import { Role } from "./blocks/proto/acme/user/v1/user_pb";
 import { UserService } from "./blocks/proto/acme/user/v1/user_service_pb";
 import { createMockTransport, sampleLookupId } from "./mock-transport";
 
@@ -20,13 +21,27 @@ test("mock service looks up the sample user and echoes creations", async () => {
   expect((await client.createUser({ user })).user).toMatchObject(user);
 });
 
-test("verification updates stay local to each transport", async () => {
+test("verification, role, and savings updates stay local to each transport", async () => {
   const client = createClient(UserService, createMockTransport());
   const lookup = { id: sampleLookupId };
   const { user } = await client.getUser(lookup);
-  await client.updateUser({ user: { id: user?.id, isVerified: true } });
-  expect((await client.getUser(lookup)).user?.isVerified).toBe(true);
+  expect(user?.role).toBe(Role.USER);
+  await client.updateUser({
+    user: {
+      id: user?.id,
+      role: Role.ADMIN,
+      isVerified: true,
+      savingsAmount: 1234.56,
+    },
+  });
+  const updated = (await client.getUser(lookup)).user;
+  expect(updated?.role).toBe(Role.ADMIN);
+  expect(updated?.isVerified).toBe(true);
+  expect(updated?.savingsAmount).toBe(1234.56);
 
   const other = createClient(UserService, createMockTransport());
-  expect((await other.getUser(lookup)).user?.isVerified).toBe(false);
+  const original = (await other.getUser(lookup)).user;
+  expect(original?.role).toBe(Role.USER);
+  expect(original?.isVerified).toBe(false);
+  expect(original?.savingsAmount).toBe(0);
 });

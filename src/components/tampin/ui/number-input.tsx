@@ -32,7 +32,16 @@ type NumberInputProps = Pick<
   className?: string;
 } & Omit<React.AriaAttributes, "aria-invalid">;
 
-export function NumberInput({
+export function NumberInput(props: NumberInputProps) {
+  return <NumberInputField {...props} grouped={false} />;
+}
+
+export function InputGroupNumberInput(props: NumberInputProps) {
+  return <NumberInputField {...props} grouped />;
+}
+
+function NumberInputField({
+  grouped,
   formatOptions,
   placeholder,
   className,
@@ -46,7 +55,7 @@ export function NumberInput({
   readOnly,
   required,
   ...control
-}: NumberInputProps) {
+}: NumberInputProps & { grouped: boolean }) {
   const [focused, setFocused] = useState(false);
   const field = useFieldContext<number | undefined>();
   const { i18n, t } = useLingui();
@@ -57,6 +66,7 @@ export function NumberInput({
 
   return (
     <Root
+      className={grouped ? "min-w-0 flex-1" : undefined}
       name={field.name}
       value={field.state.value ?? null}
       onValueChange={(value) => field.handleChange(value ?? undefined)}
@@ -79,10 +89,15 @@ export function NumberInput({
       <NumberInputGroup className="relative">
         <NumberInputControl
           {...control}
+          render={
+            grouped ? <input data-slot="input-group-control" /> : undefined
+          }
           id={htmlInputId(field.form.formId, field.name)}
           placeholder={placeholder}
           className={cn(
             "h-8 w-full min-w-0 rounded-2xl border border-transparent bg-input/50 py-1 pr-9 pl-2.5 text-base tabular-nums transition-[color,box-shadow] duration-200 outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
+            grouped &&
+              "rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent",
             className,
           )}
           onFocus={() => setFocused(true)}
