@@ -11,13 +11,31 @@ Fetch the matching example without installing it. Use `add` instead of `view` to
 npx shadcn@latest view comradesharf/tampin/update-user-dialog
 ```
 
-Follow `use-suspense-update-user.ts` from the block. Keep data loading, validation, and submission in one reusable hook.
+## Form options
 
-1. Define Lingui `msg` overrides using the generated request messages type and a fallback submission message.
-2. Type defaults as `MessageInitShape<typeof RequestSchema>`. For creates, supply initial values directly. For edits, map the response in `useSuspenseQuery`’s `select`. Preserve IDs and restore protobuf defaults lost during SSR with `??`.
-3. Use `useMutation`. When an update returns the saved resource, check it exists, cancel the exact finite get query using the same input and transport, then cache the rebuilt get response with `create`.
-4. Pass `schema`, `messages`, `fallback`, `validators: ["onSubmit", "onChange"]`, `defaultValues`, and `mutationFn: mutation.mutateAsync` to `createMutationFormOptions`. Return `useAppForm(options)`.
+Use `src/blocks/form-dialog.tsx` and `src/hooks/use-suspense-update-user-form-options.ts` as examples. Return `createMutationFormOptions(...)` from the hook. The component imports `useAppForm` from `@/components/tampin/forms/dialog` and owns the form instance.
 
-Follow the block’s `form-dialog.tsx`. Show `form.FormErrors` above the fields and bind `form.AppField` names to request paths such as `user.firstName`.
+1. Reuse the same options hook across page, dialog and drawer variants. Type defaults as `MessageInitShape<typeof RequestSchema>`. Supply create defaults directly. For edits, accept the typed get request and map the response in `useSuspenseQuery`’s `select`. Preserve IDs and restore inherited protobuf defaults lost during SSR with `??` (e.g. `role ?? Role.UNSPECIFIED`, `age ?? 0`, `acceptTermsCondition ?? false`).
+2. Use Connect Query’s `useMutation`. When the RPC returns a saved resource, check that it exists in `onSuccess`. Build the finite get key with `createConnectQueryKey` using the same method, input and transport. Await `client.cancelQueries({ queryKey, exact: true })` before calling `client.setQueryData(queryKey, create(GetUserResponseSchema, { user }))` so an earlier refetch cannot overwrite the update.
+3. Pass the request `schema`, Lingui `msg` overrides typed with the generated request messages type as `messages`, a localized `fallback`, `validators: ["onSubmit", "onChange"]`, `defaultValues` and `mutationFn: mutation.mutateAsync` to `createMutationFormOptions`.
 
-Nest `form.Dialog` and `form.DialogContent` inside `form.AppForm`. Include a title and description in `form.DialogHeader` and place `form.DialogClose` and `form.SubmitButton` in `form.DialogFooter`. For routed dialogs, subscribe to `isSubmitSuccessful` with `useSelector` and navigate back on success. Keep the dialog open on submission errors.
+## Routed overlay
+
+Mount the block in a child route under the parent’s `Outlet`. Link to the child with `mask={{ to: parentPath }}` and `resetScroll={false}` to keep the parent URL and scroll position. For edits, preload the same get input in the child loader using the router’s query client and transport (see Tampin’s `src/loader/loadUser.ts`).
+
+The wrapper blocks dismissal while pending and returns to the parent on close. Bypass the blocker only after submission resolves. A rejected submission leaves the overlay open with errors.
+
+```tsx
+const navigate = useNavigate();
+const form = useAppForm({
+  ...formOptions,
+  async onSubmit(values) {
+    await formOptions.onSubmit(values);
+    await navigate({ to: "..", ignoreBlocker: true, resetScroll: false });
+  },
+});
+```
+
+Nest `form.Dialog` and `form.DialogContent` inside `form.AppForm`. The content renders the native form. Include a title and description in `form.DialogHeader`, then `form.FormErrors` and `form.FieldSet`. Place `form.DialogClose` and `form.SubmitButton` in `form.DialogFooter`.
+
+Bind `form.AppField` to request paths such as `user.firstName`. Inside `field.Field`, pair `field.FieldLabel` and `field.FieldError` with the matching control. Use `field.NumberInput` for numbers, `field.Select` with typed enum values and localized labels, and `field.Checkbox` for booleans.

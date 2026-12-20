@@ -183,9 +183,9 @@
           "target": "blocks/toggle-dialog.tsx"
         },
         {
-          "path": "src/hooks/use-suspense-toggle-user-verification.ts",
+          "path": "src/hooks/use-suspense-toggle-user-verification-form-options.ts",
           "type": "registry:hook",
-          "target": "@hooks/use-suspense-toggle-user-verification.ts"
+          "target": "@hooks/use-suspense-toggle-user-verification-form-options.ts"
         },
         {
           "path": "src/proto/acme/user/v1/user_service_pb.ts",
@@ -239,11 +239,6 @@
           "path": "src/blocks/form-dialog.tsx",
           "type": "registry:component",
           "target": "blocks/form-dialog.tsx"
-        },
-        {
-          "path": "src/hooks/use-suspense-update-user.ts",
-          "type": "registry:hook",
-          "target": "@hooks/use-suspense-update-user.ts"
         },
         {
           "path": "src/hooks/use-suspense-update-user-form-options.ts",
@@ -352,7 +347,7 @@
       "description": "Edit a user’s profile and terms acceptance in a card using Connect Query and the sample UserService.",
       "dependencies": ["@connectrpc/connect-query", "@tanstack/react-query"],
       "registryDependencies": [
-        "comradesharf/tampin/form-dialog",
+        "comradesharf/tampin/form-base",
         "comradesharf/tampin/form-mutation",
         "card"
       ],
@@ -361,11 +356,6 @@
           "path": "src/blocks/form.tsx",
           "type": "registry:component",
           "target": "blocks/form.tsx"
-        },
-        {
-          "path": "src/hooks/use-suspense-update-user.ts",
-          "type": "registry:hook",
-          "target": "@hooks/use-suspense-update-user.ts"
         },
         {
           "path": "src/hooks/use-suspense-update-user-form-options.ts",
