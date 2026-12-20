@@ -16,7 +16,6 @@ import {
   useTransport,
 } from "@connectrpc/connect-query";
 import { create, type MessageInitShape } from "@bufbuild/protobuf";
-import { useNavigate } from "@tanstack/react-router";
 
 const messages: UpdateUserRequestMessages = {
   user: {

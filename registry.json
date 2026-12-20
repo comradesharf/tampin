@@ -163,6 +163,11 @@
           "target": "blocks/toggle-dialog.tsx"
         },
         {
+          "path": "src/hooks/use-suspense-toggle-user-verification.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-suspense-toggle-user-verification.ts"
+        },
+        {
           "path": "src/proto/acme/user/v1/user_service_pb.ts",
           "type": "registry:file",
           "target": "proto/acme/user/v1/user_service_pb.ts"

@@ -1,8 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Form } from "@/blocks/form";
+import { loadUser } from "@/loader/loadUser";
 
 export const Route = createFileRoute("/form")({
   component: RouteComponent,
+  async loader({ context }) {
+    await loadUser({
+      context,
+      params: {
+        id: "user_00000000000000000000000000",
+      },
+    });
+  },
 });
 
 function RouteComponent() {
