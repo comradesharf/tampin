@@ -1,7 +1,7 @@
 import { Code, createClient } from "@connectrpc/connect";
 import { expect, test } from "@rstest/core";
-import { Role } from "./blocks/proto/acme/user/v1/user_pb";
-import { UserService } from "./blocks/proto/acme/user/v1/user_service_pb";
+import { Role } from "@/proto/acme/user/v1/user_pb";
+import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 import { createMockTransport, sampleLookupId } from "./mock-transport";
 
 test("mock service looks up the sample user and echoes creations", async () => {

@@ -6,7 +6,7 @@ import {
 } from "@connectrpc/connect-query";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRouterTransport } from "@connectrpc/connect";
-import { UserService } from "./proto/acme/user/v1/user_service_pb";
+import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 import { createMockTransport, sampleLookupId } from "@/mock-transport";
 import { page } from "@rstest/browser";
 import { afterEach, expect, test } from "@rstest/core";

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/form")({
 
 function RouteComponent() {
   return (
-    <div className="flex h-dvh w-dvw items-center justify-center bg-white bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] bg-size-[20px_20px] px-2">
+    <div className="flex min-h-dvh w-full items-center justify-center bg-white bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] bg-size-[20px_20px] px-2">
       <Form />
     </div>
   );

@@ -9,8 +9,8 @@ import {
   GetUserResponseSchema,
   UpdateUserRequestSchema,
   UserService,
-} from "@/blocks/proto/acme/user/v1/user_service_pb";
-import type { UpdateUserRequestMessages } from "@/blocks/proto/acme/user/v1/user_service_lingui";
+} from "@/proto/acme/user/v1/user_service_pb";
+import type { UpdateUserRequestMessages } from "@/proto/acme/user/v1/user_service_lingui";
 import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
 import { create, type MessageInitShape } from "@bufbuild/protobuf";

@@ -14,7 +14,6 @@ function Textarea(
     field.store,
     (state) => state.meta.isTouched && !state.meta.isValid,
   );
-  console.log(field.state.value);
   return (
     <UITextArea.Textarea
       {...props}

@@ -1,6 +1,6 @@
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
-import { Role } from "@/blocks/proto/acme/user/v1/user_pb";
-import { UserService } from "@/blocks/proto/acme/user/v1/user_service_pb";
+import { Role } from "@/proto/acme/user/v1/user_pb";
+import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 
 export const sampleLookupId = "user_00000000000000000000000000";
 
