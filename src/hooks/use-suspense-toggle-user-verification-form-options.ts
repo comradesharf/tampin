@@ -1,4 +1,3 @@
-import { useAppForm } from "@/components/tampin/forms/alert-dialog";
 import {
   createConnectQueryKey,
   useMutation,
@@ -26,7 +25,7 @@ const messages: UpdateUserRequestMessages = {
 
 const fallbackMessage = msg`Could not update the user. Please try again.`;
 
-export function useSuspenseToggleUserVerificationForm(
+export function useSuspenseToggleUserVerificationFormOptions(
   input: MessageInitShape<typeof GetUserRequestSchema>,
 ) {
   const { data: defaultValues } = useSuspenseQuery(
@@ -63,7 +62,7 @@ export function useSuspenseToggleUserVerificationForm(
       client.setQueryData(queryKey, create(GetUserResponseSchema, { user }));
     },
   });
-  const options = createMutationFormOptions({
+  return createMutationFormOptions({
     schema: UpdateUserRequestSchema,
     messages,
     fallback: fallbackMessage,
@@ -71,5 +70,4 @@ export function useSuspenseToggleUserVerificationForm(
     defaultValues,
     mutationFn: mutation.mutateAsync,
   });
-  return useAppForm(options);
 }

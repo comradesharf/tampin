@@ -1,10 +1,9 @@
 import { Role } from "@/proto/acme/user/v1/user_pb";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { MailIcon } from "lucide-react";
-import { useSuspenseUpdateUserForm } from "@/hooks/use-suspense-update-user";
 import { useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
-import { useSelector } from "@tanstack/react-form";
+import { useSuspenseUpdateUserFormOptions } from "@/hooks/use-suspense-update-user-form-options";
+import { useAppForm } from "@/components/tampin/forms/dialog";
 
 export function FormDialog() {
   const { t } = useLingui();
@@ -12,19 +11,21 @@ export function FormDialog() {
     { value: Role.ADMIN, label: t`Admin` },
     { value: Role.USER, label: t`User` },
   ];
-  const form = useSuspenseUpdateUserForm({
+  const formOptions = useSuspenseUpdateUserFormOptions({
     id: "user_00000000000000000000000000",
   });
-  const isSubmitSuccessful = useSelector(
-    form.store,
-    (state) => state.isSubmitSuccessful,
-  );
   const navigate = useNavigate();
-  useEffect(() => {
-    if (isSubmitSuccessful) {
-      void navigate({ to: ".." });
-    }
-  }, [isSubmitSuccessful]);
+  const form = useAppForm({
+    ...formOptions,
+    onSubmit: async (values) => {
+      await formOptions.onSubmit(values);
+      await navigate({
+        to: "..",
+        ignoreBlocker: true,
+        resetScroll: false,
+      });
+    },
+  });
 
   return (
     <form.AppForm>

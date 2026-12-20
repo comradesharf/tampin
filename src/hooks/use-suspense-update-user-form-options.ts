@@ -6,7 +6,6 @@ import {
 } from "@/proto/acme/user/v1/user_service_pb";
 import { Role } from "@/proto/acme/user/v1/user_pb";
 import { createMutationFormOptions } from "@/components/tampin/forms/mutation";
-import { useAppForm } from "@/components/tampin/forms/dialog";
 import type { UpdateUserRequestMessages } from "@/proto/acme/user/v1/user_service_lingui";
 import { msg } from "@lingui/core/macro";
 import {
@@ -45,7 +44,7 @@ const messages: UpdateUserRequestMessages = {
 
 const fallbackMessage = msg`Could not update the user. Please try again.`;
 
-export function useSuspenseUpdateUserForm(
+export function useSuspenseUpdateUserFormOptions(
   input: MessageInitShape<typeof GetUserRequestSchema>,
 ) {
   const { data: defaultValues } = useSuspenseQuery(
@@ -90,7 +89,7 @@ export function useSuspenseUpdateUserForm(
       client.setQueryData(queryKey, create(GetUserResponseSchema, { user }));
     },
   });
-  const options = createMutationFormOptions({
+  return createMutationFormOptions({
     schema: UpdateUserRequestSchema,
     messages,
     fallback: fallbackMessage,
@@ -98,5 +97,4 @@ export function useSuspenseUpdateUserForm(
     defaultValues,
     mutationFn: mutation.mutateAsync,
   });
-  return useAppForm(options);
 }

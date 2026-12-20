@@ -53,11 +53,13 @@ msgstr "Accept the terms and conditions to continue."
 
 #: src/blocks/form-dialog.tsx:55
 #: src/blocks/form.tsx:63
+#: src/blocks/form-drawer.tsx:14
 msgid "Admin"
 msgstr "Admin"
 
 #: src/blocks/form-dialog.tsx:202
 #: src/blocks/form.tsx:201
+#: src/blocks/form-drawer.tsx:120
 msgid "Age"
 msgstr "Age"
 
@@ -72,6 +74,7 @@ msgstr "Age must be 150 or younger."
 
 #: src/blocks/form-dialog.tsx:273
 #: src/blocks/toggle-dialog.tsx:108
+#: src/blocks/form-drawer.tsx:195
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -113,20 +116,24 @@ msgstr "Decrease"
 
 #: src/blocks/form-dialog.tsx:247
 #: src/blocks/form.tsx:246
+#: src/blocks/form-drawer.tsx:165
 msgid "Description"
 msgstr "Description"
 
 #: src/routes/form-dialog.route.tsx:27
+#: src/routes/form-drawer.route.tsx:27
 msgid "Edit"
 msgstr "Edit"
 
 #: src/blocks/form-dialog.tsx:161
 #: src/blocks/form.tsx:160
+#: src/blocks/form-drawer.tsx:79
 msgid "Email"
 msgstr "Email"
 
 #: src/blocks/form-dialog.tsx:251
 #: src/blocks/form.tsx:250
+#: src/blocks/form-drawer.tsx:169
 msgid "Enter a description."
 msgstr "Enter a description."
 
@@ -161,11 +168,13 @@ msgstr "Enter a valid email address."
 
 #: src/blocks/form-dialog.tsx:213
 #: src/blocks/form.tsx:212
+#: src/blocks/form-drawer.tsx:131
 msgid "Enter a whole number from 0 to 150."
 msgstr "Enter a whole number from 0 to 150."
 
 #: src/blocks/form-dialog.tsx:237
 #: src/blocks/form.tsx:236
+#: src/blocks/form-drawer.tsx:155
 msgid "Enter an amount of zero or greater."
 msgstr "Enter an amount of zero or greater."
 
@@ -189,6 +198,7 @@ msgstr "Enter the user’s details."
 
 #: src/blocks/form-dialog.tsx:133
 #: src/blocks/form.tsx:132
+#: src/blocks/form-drawer.tsx:51
 msgid "First Name"
 msgstr "First Name"
 
@@ -199,6 +209,7 @@ msgstr "First name must be 64 characters or fewer."
 
 #: src/blocks/form-dialog.tsx:263
 #: src/blocks/form.tsx:262
+#: src/blocks/form-drawer.tsx:184
 msgid "I accept the terms and conditions"
 msgstr "I accept the terms and conditions"
 
@@ -212,6 +223,7 @@ msgstr "Increase"
 
 #: src/blocks/form-dialog.tsx:147
 #: src/blocks/form.tsx:146
+#: src/blocks/form-drawer.tsx:65
 msgid "Last Name"
 msgstr "Last Name"
 
@@ -243,11 +255,13 @@ msgstr "Reset"
 
 #: src/blocks/form-dialog.tsx:180
 #: src/blocks/form.tsx:179
+#: src/blocks/form-drawer.tsx:98
 msgid "Role"
 msgstr "Role"
 
 #: src/blocks/form-dialog.tsx:223
 #: src/blocks/form.tsx:222
+#: src/blocks/form-drawer.tsx:141
 msgid "Savings Amount"
 msgstr "Savings Amount"
 
@@ -261,6 +275,7 @@ msgstr "Savings amount must be zero or greater."
 
 #: src/blocks/form-dialog.tsx:184
 #: src/blocks/form.tsx:183
+#: src/blocks/form-drawer.tsx:102
 msgid "Select a role"
 msgstr "Select a role"
 
@@ -308,6 +323,7 @@ msgid "This will mark the user as verified."
 msgstr "This will mark the user as verified."
 
 #: src/blocks/form-dialog.tsx:124
+#: src/blocks/form-drawer.tsx:41
 msgid "This will update the user's information."
 msgstr "This will update the user's information."
 
@@ -317,10 +333,12 @@ msgstr "Toggle"
 
 #: src/blocks/form-dialog.tsx:276
 #: src/blocks/form.tsx:276
+#: src/blocks/form-drawer.tsx:198
 msgid "Update"
 msgstr "Update"
 
 #: src/blocks/form-dialog.tsx:121
+#: src/blocks/form-drawer.tsx:38
 msgid "Update user"
 msgstr "Update user"
 
@@ -328,11 +346,14 @@ msgstr "Update user"
 #: src/blocks/form-dialog.tsx:151
 #: src/blocks/form.tsx:136
 #: src/blocks/form.tsx:150
+#: src/blocks/form-drawer.tsx:55
+#: src/blocks/form-drawer.tsx:69
 msgid "Use up to 64 characters."
 msgstr "Use up to 64 characters."
 
 #: src/blocks/form-dialog.tsx:56
 #: src/blocks/form.tsx:64
+#: src/blocks/form-drawer.tsx:15
 msgid "User"
 msgstr "User"
 
@@ -369,5 +390,6 @@ msgstr "We couldn't validate this value. Please try again."
 
 #: src/blocks/form-dialog.tsx:208
 #: src/blocks/form.tsx:207
+#: src/blocks/form-drawer.tsx:126
 msgid "years old"
 msgstr "years old"

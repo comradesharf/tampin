@@ -1,23 +1,24 @@
-import { useSuspenseToggleUserVerificationForm } from "@/hooks/use-suspense-toggle-user-verification";
 import { Trans } from "@lingui/react/macro";
-import { useSelector } from "@tanstack/react-form";
 import { useNavigate } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { useSuspenseToggleUserVerificationFormOptions } from "@/hooks/use-suspense-toggle-user-verification-form-options";
+import { useAppForm } from "@/components/tampin/forms/alert-dialog";
 
 export function ToggleDialog() {
-  const form = useSuspenseToggleUserVerificationForm({
+  const formOptions = useSuspenseToggleUserVerificationFormOptions({
     id: "user_00000000000000000000000000",
   });
-  const isSubmitSuccessful = useSelector(
-    form.store,
-    (state) => state.isSubmitSuccessful,
-  );
   const navigate = useNavigate();
-  useEffect(() => {
-    if (isSubmitSuccessful) {
-      void navigate({ to: "..", resetScroll: false, ignoreBlocker: true });
-    }
-  }, [isSubmitSuccessful, navigate]);
+  const form = useAppForm({
+    ...formOptions,
+    async onSubmit(values) {
+      await formOptions.onSubmit(values);
+      await navigate({
+        to: "..",
+        ignoreBlocker: true,
+        resetScroll: false,
+      });
+    },
+  });
 
   return (
     <form.AppForm>

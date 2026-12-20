@@ -147,6 +147,26 @@
       ]
     },
     {
+      "name": "form-drawer",
+      "type": "registry:component",
+      "title": "Drawer form",
+      "description": "Extend the base form with a drawer that blocks dismissal and navigation during validation and submission.",
+      "dependencies": ["@tanstack/react-router"],
+      "registryDependencies": ["comradesharf/tampin/form-base", "drawer"],
+      "files": [
+        {
+          "path": "src/components/tampin/forms/drawer.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/forms/drawer.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/drawer.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/drawer.tsx"
+        }
+      ]
+    },
+    {
       "name": "toggle-dialog",
       "type": "registry:block",
       "title": "Toggle dialog",
@@ -226,6 +246,69 @@
           "target": "@hooks/use-suspense-update-user.ts"
         },
         {
+          "path": "src/hooks/use-suspense-update-user-form-options.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-suspense-update-user-form-options.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_service_pb.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_service_pb.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_service_lingui.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_service_lingui.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_pb.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_pb.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_lingui.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_lingui.ts"
+        },
+        {
+          "path": "src/proto/buf/validate/validate_pb.ts",
+          "type": "registry:file",
+          "target": "proto/buf/validate/validate_pb.ts"
+        },
+        {
+          "path": "src/proto/protovalidate/lingui/v1/options_pb.ts",
+          "type": "registry:file",
+          "target": "proto/protovalidate/lingui/v1/options_pb.ts"
+        },
+        {
+          "path": "src/proto/google/api/field_behavior_pb.ts",
+          "type": "registry:file",
+          "target": "proto/google/api/field_behavior_pb.ts"
+        }
+      ]
+    },
+    {
+      "name": "update-user-drawer",
+      "type": "registry:block",
+      "title": "Update user drawer",
+      "description": "Edit a user’s profile and terms acceptance in a drawer using Connect Query and the sample UserService.",
+      "dependencies": ["@connectrpc/connect-query", "@tanstack/react-query"],
+      "registryDependencies": [
+        "comradesharf/tampin/form-drawer",
+        "comradesharf/tampin/form-mutation"
+      ],
+      "files": [
+        {
+          "path": "src/blocks/form-drawer.tsx",
+          "type": "registry:component",
+          "target": "blocks/form-drawer.tsx"
+        },
+        {
+          "path": "src/hooks/use-suspense-update-user-form-options.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-suspense-update-user-form-options.ts"
+        },
+        {
           "path": "src/proto/acme/user/v1/user_service_pb.ts",
           "type": "registry:file",
           "target": "proto/acme/user/v1/user_service_pb.ts"
@@ -283,6 +366,11 @@
           "path": "src/hooks/use-suspense-update-user.ts",
           "type": "registry:hook",
           "target": "@hooks/use-suspense-update-user.ts"
+        },
+        {
+          "path": "src/hooks/use-suspense-update-user-form-options.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-suspense-update-user-form-options.ts"
         },
         {
           "path": "src/proto/acme/user/v1/user_service_pb.ts",

@@ -9,7 +9,8 @@ import {
 } from "@/components/ui/card";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { MailIcon } from "lucide-react";
-import { useSuspenseUpdateUserForm } from "@/hooks/use-suspense-update-user";
+import { useSuspenseUpdateUserFormOptions } from "@/hooks/use-suspense-update-user-form-options";
+import { useAppForm } from "@/components/tampin/forms/base";
 
 export function Form() {
   const { t } = useLingui();
@@ -17,9 +18,10 @@ export function Form() {
     { value: Role.ADMIN, label: t`Admin` },
     { value: Role.USER, label: t`User` },
   ];
-  const form = useSuspenseUpdateUserForm({
+  const formOptions = useSuspenseUpdateUserFormOptions({
     id: "user_00000000000000000000000000",
   });
+  const form = useAppForm(formOptions);
 
   return (
     <form.AppForm>
