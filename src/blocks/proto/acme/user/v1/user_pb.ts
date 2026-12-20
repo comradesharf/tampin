@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file acme/user/v1/user.proto.
  */
 export const file_acme_user_v1_user: GenFile = /*@__PURE__*/
-  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxIvsBCgRVc2VyEgoKAmlkGAEgASgJEhUKA2FnZRgCIAEoDUIIukgFKgMYlgESDQoFZW1haWwYAyABKAkSGwoKZmlyc3RfbmFtZRgEIAEoCUIHukgEcgIYQBIaCglsYXN0X25hbWUYBSABKAlCB7pIBHICGEASEwoLaXNfdmVyaWZpZWQYBiABKAgSHQoLZGVzY3JpcHRpb24YByABKAlCCLpIBXIDGOgHEiYKDnNhdmluZ3NfYW1vdW50GAggASgBQg66SAsSCSkAAAAAAAAAABIsCgRyb2xlGAkgASgOMhIuYWNtZS51c2VyLnYxLlJvbGVCCrpIB4IBBBABIAAqOwoEUm9sZRIUChBST0xFX1VOU1BFQ0lGSUVEEAASDgoKUk9MRV9BRE1JThABEg0KCVJPTEVfVVNFUhACYghlZGl0aW9uc3DpBw", [file_buf_validate_validate]);
+  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxIqQCCgRVc2VyEgoKAmlkGAEgASgJEhUKA2FnZRgCIAEoDUIIukgFKgMYlgESDQoFZW1haWwYAyABKAkSGwoKZmlyc3RfbmFtZRgEIAEoCUIHukgEcgIYQBIaCglsYXN0X25hbWUYBSABKAlCB7pIBHICGEASEwoLaXNfdmVyaWZpZWQYBiABKAgSHQoLZGVzY3JpcHRpb24YByABKAlCCLpIBXIDGOgHEiYKDnNhdmluZ3NfYW1vdW50GAggASgBQg66SAsSCSkAAAAAAAAAABIsCgRyb2xlGAkgASgOMhIuYWNtZS51c2VyLnYxLlJvbGVCCrpIB4IBBBABIAASJwoWYWNjZXB0X3Rlcm1zX2NvbmRpdGlvbhgKIAEoCEIHukgEagIIASo7CgRSb2xlEhQKEFJPTEVfVU5TUEVDSUZJRUQQABIOCgpST0xFX0FETUlOEAESDQoJUk9MRV9VU0VSEAJiCGVkaXRpb25zcOkH", [file_buf_validate_validate]);
 
 /**
  * @generated from message acme.user.v1.User
@@ -61,6 +61,11 @@ export type User = Message<"acme.user.v1.User"> & {
    * @generated from field: acme.user.v1.Role role = 9;
    */
   role: Role;
+
+  /**
+   * @generated from field: bool accept_terms_condition = 10;
+   */
+  acceptTermsCondition: boolean;
 };
 
 /**

@@ -41,23 +41,28 @@ msgstr ""
 msgid "A user ID is required to change verification."
 msgstr "A user ID is required to change verification."
 
-#: src/blocks/form-dialog.tsx:24
-#: src/blocks/form.tsx:31
+#: src/blocks/form-dialog.tsx:25
+#: src/blocks/form.tsx:32
 msgid "A user ID is required to update the user."
 msgstr "A user ID is required to update the user."
 
-#: src/blocks/form-dialog.tsx:50
-#: src/blocks/form.tsx:58
+#: src/blocks/form-dialog.tsx:31
+#: src/blocks/form.tsx:38
+msgid "Accept the terms and conditions to continue."
+msgstr "Accept the terms and conditions to continue."
+
+#: src/blocks/form-dialog.tsx:55
+#: src/blocks/form.tsx:63
 msgid "Admin"
 msgstr "Admin"
 
-#: src/blocks/form-dialog.tsx:196
-#: src/blocks/form.tsx:195
+#: src/blocks/form-dialog.tsx:202
+#: src/blocks/form.tsx:201
 msgid "Age"
 msgstr "Age"
 
-#: src/blocks/form-dialog.tsx:29
-#: src/blocks/form.tsx:39
+#: src/blocks/form-dialog.tsx:33
+#: src/blocks/form.tsx:43
 msgid "Age must be 150 or younger."
 msgstr "Age must be 150 or younger."
 
@@ -65,7 +70,7 @@ msgstr "Age must be 150 or younger."
 #~ msgid "Are you absolutely sure?"
 #~ msgstr "Are you absolutely sure?"
 
-#: src/blocks/form-dialog.tsx:254
+#: src/blocks/form-dialog.tsx:273
 #: src/blocks/toggle-dialog.tsx:108
 msgid "Cancel"
 msgstr "Cancel"
@@ -82,8 +87,8 @@ msgstr "Cancel"
 #~ msgid "Could not retrieve the user."
 #~ msgstr "Could not retrieve the user."
 
-#: src/blocks/form-dialog.tsx:43
-#: src/blocks/form.tsx:53
+#: src/blocks/form-dialog.tsx:48
+#: src/blocks/form.tsx:58
 #: src/blocks/toggle-dialog.tsx:28
 msgid "Could not update the user. Please try again."
 msgstr "Could not update the user. Please try again."
@@ -106,8 +111,8 @@ msgstr "Could not update the user. Please try again."
 msgid "Decrease"
 msgstr "Decrease"
 
-#: src/blocks/form-dialog.tsx:241
-#: src/blocks/form.tsx:240
+#: src/blocks/form-dialog.tsx:247
+#: src/blocks/form.tsx:246
 msgid "Description"
 msgstr "Description"
 
@@ -115,18 +120,18 @@ msgstr "Description"
 msgid "Edit"
 msgstr "Edit"
 
-#: src/blocks/form-dialog.tsx:155
-#: src/blocks/form.tsx:154
+#: src/blocks/form-dialog.tsx:161
+#: src/blocks/form.tsx:160
 msgid "Email"
 msgstr "Email"
 
-#: src/blocks/form-dialog.tsx:245
-#: src/blocks/form.tsx:244
+#: src/blocks/form-dialog.tsx:251
+#: src/blocks/form.tsx:250
 msgid "Enter a description."
 msgstr "Enter a description."
 
-#: src/blocks/form-dialog.tsx:27
-#: src/blocks/form.tsx:34
+#: src/blocks/form-dialog.tsx:28
+#: src/blocks/form.tsx:35
 msgid "Enter a last name when you provide a first name."
 msgstr "Enter a last name when you provide a first name."
 
@@ -139,8 +144,8 @@ msgstr "Enter a last name when you provide a first name."
 #~ msgid "Enter a user ID."
 #~ msgstr "Enter a user ID."
 
-#: src/blocks/form-dialog.tsx:26
-#: src/blocks/form.tsx:33
+#: src/blocks/form-dialog.tsx:27
+#: src/blocks/form.tsx:34
 msgid "Enter a valid email address."
 msgstr "Enter a valid email address."
 
@@ -154,13 +159,13 @@ msgstr "Enter a valid email address."
 msgid "update_user_email"
 msgstr "Enter a valid email address."
 
-#: src/blocks/form-dialog.tsx:207
-#: src/blocks/form.tsx:206
+#: src/blocks/form-dialog.tsx:213
+#: src/blocks/form.tsx:212
 msgid "Enter a whole number from 0 to 150."
 msgstr "Enter a whole number from 0 to 150."
 
-#: src/blocks/form-dialog.tsx:231
-#: src/blocks/form.tsx:230
+#: src/blocks/form-dialog.tsx:237
+#: src/blocks/form.tsx:236
 msgid "Enter an amount of zero or greater."
 msgstr "Enter an amount of zero or greater."
 
@@ -168,8 +173,8 @@ msgstr "Enter an amount of zero or greater."
 #~ msgid "Enter an email address."
 #~ msgstr "Enter an email address."
 
-#: src/blocks/form-dialog.tsx:23
-#: src/blocks/form.tsx:30
+#: src/blocks/form-dialog.tsx:24
+#: src/blocks/form.tsx:31
 #: src/blocks/toggle-dialog.tsx:22
 msgid "Enter the user’s details."
 msgstr "Enter the user’s details."
@@ -182,15 +187,20 @@ msgstr "Enter the user’s details."
 #~ msgid "First name"
 #~ msgstr "First name"
 
-#: src/blocks/form-dialog.tsx:127
-#: src/blocks/form.tsx:126
+#: src/blocks/form-dialog.tsx:133
+#: src/blocks/form.tsx:132
 msgid "First Name"
 msgstr "First Name"
 
-#: src/blocks/form-dialog.tsx:31
-#: src/blocks/form.tsx:41
+#: src/blocks/form-dialog.tsx:35
+#: src/blocks/form.tsx:45
 msgid "First name must be 64 characters or fewer."
 msgstr "First name must be 64 characters or fewer."
+
+#: src/blocks/form-dialog.tsx:263
+#: src/blocks/form.tsx:262
+msgid "I accept the terms and conditions"
+msgstr "I accept the terms and conditions"
 
 #: src/components/tampin/ui/number-input.tsx:112
 msgid "Increase"
@@ -200,13 +210,13 @@ msgstr "Increase"
 #~ msgid "Last name"
 #~ msgstr "Last name"
 
-#: src/blocks/form-dialog.tsx:141
-#: src/blocks/form.tsx:140
+#: src/blocks/form-dialog.tsx:147
+#: src/blocks/form.tsx:146
 msgid "Last Name"
 msgstr "Last Name"
 
-#: src/blocks/form-dialog.tsx:34
-#: src/blocks/form.tsx:44
+#: src/blocks/form-dialog.tsx:38
+#: src/blocks/form.tsx:48
 msgid "Last name must be 64 characters or fewer."
 msgstr "Last name must be 64 characters or fewer."
 
@@ -227,21 +237,21 @@ msgstr "Remove verification"
 msgid "Remove verification?"
 msgstr "Remove verification?"
 
-#: src/blocks/form.tsx:254
+#: src/blocks/form.tsx:273
 msgid "Reset"
 msgstr "Reset"
 
-#: src/blocks/form-dialog.tsx:174
-#: src/blocks/form.tsx:173
+#: src/blocks/form-dialog.tsx:180
+#: src/blocks/form.tsx:179
 msgid "Role"
 msgstr "Role"
 
-#: src/blocks/form-dialog.tsx:217
-#: src/blocks/form.tsx:216
+#: src/blocks/form-dialog.tsx:223
+#: src/blocks/form.tsx:222
 msgid "Savings Amount"
 msgstr "Savings Amount"
 
-#: src/blocks/form.tsx:37
+#: src/blocks/form.tsx:41
 msgid "Savings amount must be zero or greater."
 msgstr "Savings amount must be zero or greater."
 
@@ -249,13 +259,15 @@ msgstr "Savings amount must be zero or greater."
 #~ msgid "Searching…"
 #~ msgstr "Searching…"
 
-#: src/blocks/form-dialog.tsx:178
-#: src/blocks/form.tsx:177
+#: src/blocks/form-dialog.tsx:184
+#: src/blocks/form.tsx:183
 msgid "Select a role"
 msgstr "Select a role"
 
-#: src/blocks/form-dialog.tsx:37
-#: src/blocks/form.tsx:47
+#: src/blocks/form-dialog.tsx:41
+#: src/blocks/form-dialog.tsx:42
+#: src/blocks/form.tsx:51
+#: src/blocks/form.tsx:52
 msgid "Select a valid role."
 msgstr "Select a valid role."
 
@@ -263,8 +275,8 @@ msgstr "Select a valid role."
 msgid "The requested page could not be found."
 msgstr "The requested page could not be found."
 
-#: src/blocks/form-dialog.tsx:25
-#: src/blocks/form.tsx:32
+#: src/blocks/form-dialog.tsx:26
+#: src/blocks/form.tsx:33
 #: src/blocks/toggle-dialog.tsx:24
 msgid "The user ID must be a valid lookup ID."
 msgstr "The user ID must be a valid lookup ID."
@@ -295,7 +307,7 @@ msgstr "This will mark the user as unverified."
 msgid "This will mark the user as verified."
 msgstr "This will mark the user as verified."
 
-#: src/blocks/form-dialog.tsx:118
+#: src/blocks/form-dialog.tsx:124
 msgid "This will update the user's information."
 msgstr "This will update the user's information."
 
@@ -303,24 +315,24 @@ msgstr "This will update the user's information."
 msgid "Toggle"
 msgstr "Toggle"
 
-#: src/blocks/form-dialog.tsx:257
-#: src/blocks/form.tsx:257
+#: src/blocks/form-dialog.tsx:276
+#: src/blocks/form.tsx:276
 msgid "Update"
 msgstr "Update"
 
-#: src/blocks/form-dialog.tsx:115
+#: src/blocks/form-dialog.tsx:121
 msgid "Update user"
 msgstr "Update user"
 
-#: src/blocks/form-dialog.tsx:131
-#: src/blocks/form-dialog.tsx:145
-#: src/blocks/form.tsx:130
-#: src/blocks/form.tsx:144
+#: src/blocks/form-dialog.tsx:137
+#: src/blocks/form-dialog.tsx:151
+#: src/blocks/form.tsx:136
+#: src/blocks/form.tsx:150
 msgid "Use up to 64 characters."
 msgstr "Use up to 64 characters."
 
-#: src/blocks/form-dialog.tsx:51
-#: src/blocks/form.tsx:59
+#: src/blocks/form-dialog.tsx:56
+#: src/blocks/form.tsx:64
 msgid "User"
 msgstr "User"
 
@@ -355,7 +367,7 @@ msgstr "Verify user?"
 msgid "protovalidate.runtime_error"
 msgstr "We couldn't validate this value. Please try again."
 
-#: src/blocks/form-dialog.tsx:202
-#: src/blocks/form.tsx:201
+#: src/blocks/form-dialog.tsx:208
+#: src/blocks/form.tsx:207
 msgid "years old"
 msgstr "years old"

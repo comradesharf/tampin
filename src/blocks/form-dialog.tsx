@@ -27,6 +27,9 @@ const messages: UpdateUserRequestMessages = {
     update_user_email: msg`Enter a valid email address.`,
     first_name_requires_last_name: msg`Enter a last name when you provide a first name.`,
     $fields: {
+      acceptTermsCondition: {
+        "bool.const": msg`Accept the terms and conditions to continue.`,
+      },
       age: { "uint32.lte": msg`Age must be 150 or younger.` },
       firstName: {
         "string.max_len": msg`First name must be 64 characters or fewer.`,
@@ -61,6 +64,7 @@ export function FormDialog() {
           user: user && {
             id: user.id || undefined,
             isVerified: user.isVerified,
+            acceptTermsCondition: user.acceptTermsCondition ?? false,
             lastName: user.lastName,
             firstName: user.firstName,
             email: user.email,
@@ -247,6 +251,19 @@ export function FormDialog() {
                     <Trans>Enter a description.</Trans>
                   </field.FieldDescription>
                   <field.FieldError />
+                </field.Field>
+              )}
+            </form.AppField>
+            <form.AppField name="user.acceptTermsCondition">
+              {(field) => (
+                <field.Field orientation="horizontal">
+                  <field.Checkbox />
+                  <field.FieldContent>
+                    <field.FieldLabel>
+                      <Trans>I accept the terms and conditions</Trans>
+                    </field.FieldLabel>
+                    <field.FieldError />
+                  </field.FieldContent>
                 </field.Field>
               )}
             </form.AppField>

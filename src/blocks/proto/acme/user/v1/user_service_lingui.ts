@@ -81,6 +81,9 @@ export type ValidationMessagesByType = {
       "enum.defined_only"?: MessageDescriptor;
       "enum.not_in"?: MessageDescriptor;
     };
+    "acceptTermsCondition"?: {
+      "bool.const"?: MessageDescriptor;
+    };
   };
 };
 

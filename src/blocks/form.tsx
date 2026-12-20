@@ -34,6 +34,9 @@ const messages: UpdateUserRequestMessages = {
     update_user_email: msg`Enter a valid email address.`,
     first_name_requires_last_name: msg`Enter a last name when you provide a first name.`,
     $fields: {
+      acceptTermsCondition: {
+        "bool.const": msg`Accept the terms and conditions to continue.`,
+      },
       savingsAmount: {
         "double.gte": msg`Savings amount must be zero or greater.`,
       },
@@ -69,6 +72,7 @@ export function Form() {
           user: user && {
             id: user.id || undefined,
             isVerified: user.isVerified,
+            acceptTermsCondition: user.acceptTermsCondition ?? false,
             lastName: user.lastName,
             firstName: user.firstName,
             email: user.email,
@@ -246,6 +250,19 @@ export function Form() {
                     <Trans>Enter a description.</Trans>
                   </field.FieldDescription>
                   <field.FieldError />
+                </field.Field>
+              )}
+            </form.AppField>
+            <form.AppField name="user.acceptTermsCondition">
+              {(field) => (
+                <field.Field orientation="horizontal">
+                  <field.Checkbox />
+                  <field.FieldContent>
+                    <field.FieldLabel>
+                      <Trans>I accept the terms and conditions</Trans>
+                    </field.FieldLabel>
+                    <field.FieldError />
+                  </field.FieldContent>
                 </field.Field>
               )}
             </form.AppField>

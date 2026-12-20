@@ -12,6 +12,7 @@ export function createMockTransport() {
     email: "alex@example.com",
     role: Role.USER,
     isVerified: false,
+    acceptTermsCondition: false,
     savingsAmount: 0,
     description: "This is a description.",
   };
@@ -31,6 +32,9 @@ export function createMockTransport() {
           throw new ConnectError("User not found", Code.NotFound);
         }
         user.isVerified = changes.isVerified;
+        if (changes.acceptTermsCondition !== undefined) {
+          user.acceptTermsCondition = changes.acceptTermsCondition;
+        }
         if (changes.role !== undefined && changes.role !== Role.UNSPECIFIED) {
           user.role = changes.role;
         }

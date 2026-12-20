@@ -21,8 +21,20 @@
         "lucide-react",
         "cn@^0.5.2"
       ],
-      "registryDependencies": ["alert", "button", "field", "input", "spinner"],
+      "registryDependencies": [
+        "alert",
+        "button",
+        "checkbox",
+        "field",
+        "input",
+        "spinner"
+      ],
       "files": [
+        {
+          "path": "src/components/tampin/ui/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/checkbox.tsx"
+        },
         {
           "path": "src/components/tampin/forms/base.tsx",
           "type": "registry:component",

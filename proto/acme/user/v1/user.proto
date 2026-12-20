@@ -23,4 +23,5 @@ message User {
     defined_only: true
     not_in: [0]
   }];
+  bool accept_terms_condition = 10 [(buf.validate.field).bool.const = true];
 }

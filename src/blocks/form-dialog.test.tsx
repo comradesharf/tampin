@@ -101,6 +101,7 @@ test("shows inline errors and unbound update errors on submit", async () => {
           lastName: "b".repeat(65),
           age: 151,
           email: "invalid",
+          acceptTermsCondition: true,
           role: Role.USER,
         },
       }),
@@ -150,7 +151,12 @@ test("blocks client-invalid submissions and sends the corrected email", async ()
   const transport = createRouterTransport((router) => {
     router.service(UserService, {
       getUser: ({ id }) => ({
-        user: { id, email: "invalid", role: Role.USER },
+        user: {
+          id,
+          email: "invalid",
+          acceptTermsCondition: true,
+          role: Role.USER,
+        },
       }),
       updateUser: ({ user }) => {
         emails.push(user!.email);
@@ -178,7 +184,12 @@ test("shows inline and unbound server violations and retries unchanged values", 
   const transport = createRouterTransport((router) => {
     router.service(UserService, {
       getUser: ({ id }) => ({
-        user: { id, email: "alex@example.com", role: Role.USER },
+        user: {
+          id,
+          email: "alex@example.com",
+          acceptTermsCondition: true,
+          role: Role.USER,
+        },
       }),
       updateUser: ({ user }) => {
         if (++attempts === 1) {
@@ -236,7 +247,12 @@ test("shows a form alert when the server returns no validation details", async (
   const transport = createRouterTransport((router) => {
     router.service(UserService, {
       getUser: ({ id }) => ({
-        user: { id, email: "alex@example.com", role: Role.USER },
+        user: {
+          id,
+          email: "alex@example.com",
+          acceptTermsCondition: true,
+          role: Role.USER,
+        },
       }),
       updateUser: () => {
         throw new ConnectError("Internal failure", Code.Internal);
@@ -256,7 +272,12 @@ test("selects a role and submits the updated role", async () => {
   const transport = createRouterTransport((router) => {
     router.service(UserService, {
       getUser: ({ id }) => ({
-        user: { id, email: "alex@example.com", role: Role.USER },
+        user: {
+          id,
+          email: "alex@example.com",
+          acceptTermsCondition: true,
+          role: Role.USER,
+        },
       }),
       updateUser: ({ user }) => {
         roles.push(user!.role);
@@ -279,7 +300,12 @@ test("shows and clears role validation errors when selecting a valid option", as
   const transport = createRouterTransport((router) => {
     router.service(UserService, {
       getUser: ({ id }) => ({
-        user: { id, email: "alex@example.com", role: Role.UNSPECIFIED },
+        user: {
+          id,
+          email: "alex@example.com",
+          acceptTermsCondition: true,
+          role: Role.UNSPECIFIED,
+        },
       }),
       updateUser: ({ user }) => {
         roles.push(user!.role);
