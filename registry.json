@@ -7,7 +7,7 @@
       "name": "form-base",
       "type": "registry:component",
       "title": "Base form",
-      "description": "TanStack Form hooks with a form submission wrapper, text and number inputs, field layout components, a submit button and localized validation errors.",
+      "description": "TanStack Form hooks with text and number inputs, input groups, checkboxes, selects, textareas, field layouts, submission controls and localized validation errors.",
       "dependencies": [
         "@bufbuild/protobuf",
         "@bufbuild/protovalidate",
@@ -27,18 +27,21 @@
         "checkbox",
         "field",
         "input",
-        "spinner"
+        "input-group",
+        "select",
+        "spinner",
+        "textarea"
       ],
       "files": [
-        {
-          "path": "src/components/tampin/ui/checkbox.tsx",
-          "type": "registry:component",
-          "target": "@components/tampin/ui/checkbox.tsx"
-        },
         {
           "path": "src/components/tampin/forms/base.tsx",
           "type": "registry:component",
           "target": "@components/tampin/forms/base.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/checkbox.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/checkbox.tsx"
         },
         {
           "path": "src/components/tampin/ui/context.tsx",
@@ -51,9 +54,19 @@
           "target": "@components/tampin/ui/field.tsx"
         },
         {
+          "path": "src/components/tampin/ui/form.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/form.tsx"
+        },
+        {
           "path": "src/components/tampin/ui/input.tsx",
           "type": "registry:component",
           "target": "@components/tampin/ui/input.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/input-group.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/input-group.tsx"
         },
         {
           "path": "src/components/tampin/ui/number-input.tsx",
@@ -61,9 +74,14 @@
           "target": "@components/tampin/ui/number-input.tsx"
         },
         {
-          "path": "src/components/tampin/ui/button.tsx",
+          "path": "src/components/tampin/ui/select.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/button.tsx"
+          "target": "@components/tampin/ui/select.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/textarea.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/textarea.tsx"
         }
       ]
     },
@@ -145,39 +163,39 @@
           "target": "blocks/toggle-dialog.tsx"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_service_pb.ts",
+          "path": "src/proto/acme/user/v1/user_service_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_service_pb.ts"
+          "target": "proto/acme/user/v1/user_service_pb.ts"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_service_lingui.ts",
+          "path": "src/proto/acme/user/v1/user_service_lingui.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_service_lingui.ts"
+          "target": "proto/acme/user/v1/user_service_lingui.ts"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_pb.ts",
+          "path": "src/proto/acme/user/v1/user_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_pb.ts"
+          "target": "proto/acme/user/v1/user_pb.ts"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_lingui.ts",
+          "path": "src/proto/acme/user/v1/user_lingui.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_lingui.ts"
+          "target": "proto/acme/user/v1/user_lingui.ts"
         },
         {
-          "path": "src/blocks/proto/buf/validate/validate_pb.ts",
+          "path": "src/proto/buf/validate/validate_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/buf/validate/validate_pb.ts"
+          "target": "proto/buf/validate/validate_pb.ts"
         },
         {
-          "path": "src/blocks/proto/protovalidate/lingui/v1/options_pb.ts",
+          "path": "src/proto/protovalidate/lingui/v1/options_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/protovalidate/lingui/v1/options_pb.ts"
+          "target": "proto/protovalidate/lingui/v1/options_pb.ts"
         },
         {
-          "path": "src/blocks/proto/google/api/field_behavior_pb.ts",
+          "path": "src/proto/google/api/field_behavior_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/google/api/field_behavior_pb.ts"
+          "target": "proto/google/api/field_behavior_pb.ts"
         }
       ]
     },
@@ -185,7 +203,7 @@
       "name": "update-user-dialog",
       "type": "registry:block",
       "title": "Update user dialog",
-      "description": "Edit a user’s name, email and age using Connect Query and the sample UserService.",
+      "description": "Edit a user’s profile and terms acceptance in a dialog using Connect Query and the sample UserService.",
       "dependencies": ["@connectrpc/connect-query", "@tanstack/react-query"],
       "registryDependencies": [
         "comradesharf/tampin/form-dialog",
@@ -198,39 +216,44 @@
           "target": "blocks/form-dialog.tsx"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_service_pb.ts",
-          "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_service_pb.ts"
+          "path": "src/hooks/use-suspense-update-user.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-suspense-update-user.ts"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_service_lingui.ts",
+          "path": "src/proto/acme/user/v1/user_service_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_service_lingui.ts"
+          "target": "proto/acme/user/v1/user_service_pb.ts"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_pb.ts",
+          "path": "src/proto/acme/user/v1/user_service_lingui.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_pb.ts"
+          "target": "proto/acme/user/v1/user_service_lingui.ts"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_lingui.ts",
+          "path": "src/proto/acme/user/v1/user_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_lingui.ts"
+          "target": "proto/acme/user/v1/user_pb.ts"
         },
         {
-          "path": "src/blocks/proto/buf/validate/validate_pb.ts",
+          "path": "src/proto/acme/user/v1/user_lingui.ts",
           "type": "registry:file",
-          "target": "blocks/proto/buf/validate/validate_pb.ts"
+          "target": "proto/acme/user/v1/user_lingui.ts"
         },
         {
-          "path": "src/blocks/proto/protovalidate/lingui/v1/options_pb.ts",
+          "path": "src/proto/buf/validate/validate_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/protovalidate/lingui/v1/options_pb.ts"
+          "target": "proto/buf/validate/validate_pb.ts"
         },
         {
-          "path": "src/blocks/proto/google/api/field_behavior_pb.ts",
+          "path": "src/proto/protovalidate/lingui/v1/options_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/google/api/field_behavior_pb.ts"
+          "target": "proto/protovalidate/lingui/v1/options_pb.ts"
+        },
+        {
+          "path": "src/proto/google/api/field_behavior_pb.ts",
+          "type": "registry:file",
+          "target": "proto/google/api/field_behavior_pb.ts"
         }
       ]
     },
@@ -238,10 +261,10 @@
       "name": "update-user",
       "type": "registry:block",
       "title": "Update user form",
-      "description": "Edit a user’s name, email and age in a card using Connect Query and the sample UserService.",
+      "description": "Edit a user’s profile and terms acceptance in a card using Connect Query and the sample UserService.",
       "dependencies": ["@connectrpc/connect-query", "@tanstack/react-query"],
       "registryDependencies": [
-        "comradesharf/tampin/form-base",
+        "comradesharf/tampin/form-dialog",
         "comradesharf/tampin/form-mutation",
         "card"
       ],
@@ -252,39 +275,44 @@
           "target": "blocks/form.tsx"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_service_pb.ts",
-          "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_service_pb.ts"
+          "path": "src/hooks/use-suspense-update-user.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-suspense-update-user.ts"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_service_lingui.ts",
+          "path": "src/proto/acme/user/v1/user_service_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_service_lingui.ts"
+          "target": "proto/acme/user/v1/user_service_pb.ts"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_pb.ts",
+          "path": "src/proto/acme/user/v1/user_service_lingui.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_pb.ts"
+          "target": "proto/acme/user/v1/user_service_lingui.ts"
         },
         {
-          "path": "src/blocks/proto/acme/user/v1/user_lingui.ts",
+          "path": "src/proto/acme/user/v1/user_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/acme/user/v1/user_lingui.ts"
+          "target": "proto/acme/user/v1/user_pb.ts"
         },
         {
-          "path": "src/blocks/proto/buf/validate/validate_pb.ts",
+          "path": "src/proto/acme/user/v1/user_lingui.ts",
           "type": "registry:file",
-          "target": "blocks/proto/buf/validate/validate_pb.ts"
+          "target": "proto/acme/user/v1/user_lingui.ts"
         },
         {
-          "path": "src/blocks/proto/protovalidate/lingui/v1/options_pb.ts",
+          "path": "src/proto/buf/validate/validate_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/protovalidate/lingui/v1/options_pb.ts"
+          "target": "proto/buf/validate/validate_pb.ts"
         },
         {
-          "path": "src/blocks/proto/google/api/field_behavior_pb.ts",
+          "path": "src/proto/protovalidate/lingui/v1/options_pb.ts",
           "type": "registry:file",
-          "target": "blocks/proto/google/api/field_behavior_pb.ts"
+          "target": "proto/protovalidate/lingui/v1/options_pb.ts"
+        },
+        {
+          "path": "src/proto/google/api/field_behavior_pb.ts",
+          "type": "registry:file",
+          "target": "proto/google/api/field_behavior_pb.ts"
         }
       ]
     }
