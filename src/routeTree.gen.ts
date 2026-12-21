@@ -13,9 +13,11 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as FormRouteImport } from './routes/form'
 import { Route as FormDialogRouteRouteImport } from './routes/form-dialog.route'
 import { Route as FormDrawerRouteRouteImport } from './routes/form-drawer.route'
+import { Route as FormSheetRouteRouteImport } from './routes/form-sheet.route'
 import { Route as ToggleDialogRouteRouteImport } from './routes/toggle-dialog.route'
 import { Route as FormDialogDialogRouteImport } from './routes/form-dialog.dialog'
 import { Route as FormDrawerDrawerRouteImport } from './routes/form-drawer.drawer'
+import { Route as FormSheetSheetRouteImport } from './routes/form-sheet.sheet'
 import { Route as ToggleDialogDialogRouteImport } from './routes/toggle-dialog.dialog'
 
 const IndexRoute = IndexRouteImport.update({
@@ -38,6 +40,11 @@ const FormDrawerRouteRoute = FormDrawerRouteRouteImport.update({
   path: '/form-drawer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FormSheetRouteRoute = FormSheetRouteRouteImport.update({
+  id: '/form-sheet',
+  path: '/form-sheet',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ToggleDialogRouteRoute = ToggleDialogRouteRouteImport.update({
   id: '/toggle-dialog',
   path: '/toggle-dialog',
@@ -53,6 +60,11 @@ const FormDrawerDrawerRoute = FormDrawerDrawerRouteImport.update({
   path: '/drawer',
   getParentRoute: () => FormDrawerRouteRoute,
 } as any)
+const FormSheetSheetRoute = FormSheetSheetRouteImport.update({
+  id: '/sheet',
+  path: '/sheet',
+  getParentRoute: () => FormSheetRouteRoute,
+} as any)
 const ToggleDialogDialogRoute = ToggleDialogDialogRouteImport.update({
   id: '/dialog',
   path: '/dialog',
@@ -63,20 +75,24 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/form-dialog': typeof FormDialogRouteRouteWithChildren
   '/form-drawer': typeof FormDrawerRouteRouteWithChildren
+  '/form-sheet': typeof FormSheetRouteRouteWithChildren
   '/toggle-dialog': typeof ToggleDialogRouteRouteWithChildren
   '/form': typeof FormRoute
   '/form-dialog/dialog': typeof FormDialogDialogRoute
   '/form-drawer/drawer': typeof FormDrawerDrawerRoute
+  '/form-sheet/sheet': typeof FormSheetSheetRoute
   '/toggle-dialog/dialog': typeof ToggleDialogDialogRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/form-dialog': typeof FormDialogRouteRouteWithChildren
   '/form-drawer': typeof FormDrawerRouteRouteWithChildren
+  '/form-sheet': typeof FormSheetRouteRouteWithChildren
   '/toggle-dialog': typeof ToggleDialogRouteRouteWithChildren
   '/form': typeof FormRoute
   '/form-dialog/dialog': typeof FormDialogDialogRoute
   '/form-drawer/drawer': typeof FormDrawerDrawerRoute
+  '/form-sheet/sheet': typeof FormSheetSheetRoute
   '/toggle-dialog/dialog': typeof ToggleDialogDialogRoute
 }
 export interface FileRoutesById {
@@ -84,10 +100,12 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/form-dialog': typeof FormDialogRouteRouteWithChildren
   '/form-drawer': typeof FormDrawerRouteRouteWithChildren
+  '/form-sheet': typeof FormSheetRouteRouteWithChildren
   '/toggle-dialog': typeof ToggleDialogRouteRouteWithChildren
   '/form': typeof FormRoute
   '/form-dialog/dialog': typeof FormDialogDialogRoute
   '/form-drawer/drawer': typeof FormDrawerDrawerRoute
+  '/form-sheet/sheet': typeof FormSheetSheetRoute
   '/toggle-dialog/dialog': typeof ToggleDialogDialogRoute
 }
 export interface FileRouteTypes {
@@ -96,30 +114,36 @@ export interface FileRouteTypes {
     | '/'
     | '/form-dialog'
     | '/form-drawer'
+    | '/form-sheet'
     | '/toggle-dialog'
     | '/form'
     | '/form-dialog/dialog'
     | '/form-drawer/drawer'
+    | '/form-sheet/sheet'
     | '/toggle-dialog/dialog'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/form-dialog'
     | '/form-drawer'
+    | '/form-sheet'
     | '/toggle-dialog'
     | '/form'
     | '/form-dialog/dialog'
     | '/form-drawer/drawer'
+    | '/form-sheet/sheet'
     | '/toggle-dialog/dialog'
   id:
     | '__root__'
     | '/'
     | '/form-dialog'
     | '/form-drawer'
+    | '/form-sheet'
     | '/toggle-dialog'
     | '/form'
     | '/form-dialog/dialog'
     | '/form-drawer/drawer'
+    | '/form-sheet/sheet'
     | '/toggle-dialog/dialog'
   fileRoutesById: FileRoutesById
 }
@@ -127,6 +151,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FormDialogRouteRoute: typeof FormDialogRouteRouteWithChildren
   FormDrawerRouteRoute: typeof FormDrawerRouteRouteWithChildren
+  FormSheetRouteRoute: typeof FormSheetRouteRouteWithChildren
   ToggleDialogRouteRoute: typeof ToggleDialogRouteRouteWithChildren
   FormRoute: typeof FormRoute
 }
@@ -161,6 +186,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormDrawerRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/form-sheet': {
+      id: '/form-sheet'
+      path: '/form-sheet'
+      fullPath: '/form-sheet'
+      preLoaderRoute: typeof FormSheetRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/toggle-dialog': {
       id: '/toggle-dialog'
       path: '/toggle-dialog'
@@ -181,6 +213,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/form-drawer/drawer'
       preLoaderRoute: typeof FormDrawerDrawerRouteImport
       parentRoute: typeof FormDrawerRouteRoute
+    }
+    '/form-sheet/sheet': {
+      id: '/form-sheet/sheet'
+      path: '/sheet'
+      fullPath: '/form-sheet/sheet'
+      preLoaderRoute: typeof FormSheetSheetRouteImport
+      parentRoute: typeof FormSheetRouteRoute
     }
     '/toggle-dialog/dialog': {
       id: '/toggle-dialog/dialog'
@@ -216,6 +255,18 @@ const FormDrawerRouteRouteWithChildren = FormDrawerRouteRoute._addFileChildren(
   FormDrawerRouteRouteChildren,
 )
 
+interface FormSheetRouteRouteChildren {
+  FormSheetSheetRoute: typeof FormSheetSheetRoute
+}
+
+const FormSheetRouteRouteChildren: FormSheetRouteRouteChildren = {
+  FormSheetSheetRoute: FormSheetSheetRoute,
+}
+
+const FormSheetRouteRouteWithChildren = FormSheetRouteRoute._addFileChildren(
+  FormSheetRouteRouteChildren,
+)
+
 interface ToggleDialogRouteRouteChildren {
   ToggleDialogDialogRoute: typeof ToggleDialogDialogRoute
 }
@@ -231,6 +282,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FormDialogRouteRoute: FormDialogRouteRouteWithChildren,
   FormDrawerRouteRoute: FormDrawerRouteRouteWithChildren,
+  FormSheetRouteRoute: FormSheetRouteRouteWithChildren,
   ToggleDialogRouteRoute: ToggleDialogRouteRouteWithChildren,
   FormRoute: FormRoute,
 }

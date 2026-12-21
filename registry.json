@@ -175,6 +175,30 @@
       ]
     },
     {
+      "name": "form-sheet",
+      "type": "registry:component",
+      "title": "Sheet form",
+      "description": "Extend the base form with a sheet that blocks dismissal and navigation during validation and submission.",
+      "dependencies": ["@tanstack/react-router", "lucide-react"],
+      "registryDependencies": [
+        "comradesharf/tampin/form-base",
+        "button",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "src/components/tampin/forms/sheet.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/forms/sheet.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/sheet.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/sheet.tsx"
+        }
+      ]
+    },
+    {
       "name": "toggle-dialog",
       "type": "registry:block",
       "title": "Toggle dialog",
@@ -330,6 +354,74 @@
           "path": "src/routes/form-drawer.drawer.tsx",
           "type": "registry:file",
           "target": "routes/form-drawer.drawer.tsx"
+        },
+        {
+          "path": "src/loader/loadUser.ts",
+          "type": "registry:lib",
+          "target": "loader/loadUser.ts"
+        },
+        {
+          "path": "src/hooks/use-suspense-update-user-form-options.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-suspense-update-user-form-options.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_service_pb.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_service_pb.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_service_lingui.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_service_lingui.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_pb.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_pb.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_lingui.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_lingui.ts"
+        },
+        {
+          "path": "src/proto/buf/validate/validate_pb.ts",
+          "type": "registry:file",
+          "target": "proto/buf/validate/validate_pb.ts"
+        },
+        {
+          "path": "src/proto/protovalidate/lingui/v1/options_pb.ts",
+          "type": "registry:file",
+          "target": "proto/protovalidate/lingui/v1/options_pb.ts"
+        },
+        {
+          "path": "src/proto/google/api/field_behavior_pb.ts",
+          "type": "registry:file",
+          "target": "proto/google/api/field_behavior_pb.ts"
+        }
+      ]
+    },
+    {
+      "name": "update-user-sheet",
+      "type": "registry:block",
+      "title": "Update user sheet",
+      "description": "Edit a user’s profile and terms acceptance in a sheet using Connect Query and the sample UserService.",
+      "dependencies": ["@connectrpc/connect-query", "@tanstack/react-query"],
+      "registryDependencies": [
+        "comradesharf/tampin/form-sheet",
+        "comradesharf/tampin/form-mutation"
+      ],
+      "files": [
+        {
+          "path": "src/routes/form-sheet.route.tsx",
+          "type": "registry:file",
+          "target": "routes/form-sheet.route.tsx"
+        },
+        {
+          "path": "src/routes/form-sheet.sheet.tsx",
+          "type": "registry:file",
+          "target": "routes/form-sheet.sheet.tsx"
         },
         {
           "path": "src/loader/loadUser.ts",

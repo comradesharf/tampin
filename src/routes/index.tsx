@@ -28,6 +28,10 @@ function RouteComponent() {
           src="/form-drawer"
         />
         <Preview
+          command="pnpm dlx shadcn add comradesharf/tampin/update-user-sheet"
+          src="/form-sheet"
+        />
+        <Preview
           command="pnpm dlx shadcn add comradesharf/tampin/toggle-dialog"
           src="/toggle-dialog"
         />

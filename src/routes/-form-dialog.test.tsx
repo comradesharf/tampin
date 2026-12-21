@@ -2,6 +2,7 @@ import type { Transport } from "@connectrpc/connect";
 import { renderOverlay } from "@/test/router-utils";
 import { Route as FormDialog } from "./form-dialog.dialog";
 import { Route as FormDrawer } from "./form-drawer.drawer";
+import { Route as FormSheet } from "./form-sheet.sheet";
 import { screen } from "@testing-library/react";
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
 import { Role } from "@/proto/acme/user/v1/user_pb";
@@ -13,6 +14,7 @@ import { describe, expect, test } from "@rstest/core";
 describe.each([
   { name: "FormDialog", route: FormDialog },
   { name: "FormDrawer", route: FormDrawer },
+  { name: "FormSheet", route: FormSheet },
 ])("$name", ({ route }) => {
   function renderDialog(transport?: Transport) {
     renderOverlay(route.options.component!, { transport });
