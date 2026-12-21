@@ -1,13 +1,11 @@
-import "@/styles.css";
 import { Input } from "@/components/ui/input";
 import { useAppForm } from "@/components/tampin/forms/base";
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { afterEach, expect, test } from "@rstest/core";
-import { cleanup, fireEvent, render } from "@testing-library/react";
+import { expect, test } from "@rstest/core";
+import { fireEvent, render } from "@testing-library/react";
 import { createAgent } from "@ui-sdk/react/agent";
 
-afterEach(cleanup);
 const agent = createAgent();
 
 function QuantityForm({

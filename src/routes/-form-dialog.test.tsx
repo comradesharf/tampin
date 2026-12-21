@@ -1,63 +1,21 @@
-import { I18nProvider } from "@lingui/react";
-import { createI18n } from "@/locales";
-import { TransportProvider } from "@connectrpc/connect-query";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type { Transport } from "@connectrpc/connect";
+import { renderOverlay } from "@/test/router-utils";
+import { Route as FormDialog } from "./form-dialog.dialog";
+import { Route as FormDrawer } from "./form-drawer.drawer";
+import { screen } from "@testing-library/react";
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
 import { Role } from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 import { ViolationsSchema } from "@/proto/buf/validate/validate_pb";
-import { createMockTransport } from "@/mock-transport";
 import { page } from "@rstest/browser";
-import { afterEach, describe, expect, test } from "@rstest/core";
-import {
-  createMemoryHistory,
-  createRootRoute,
-  createRoute,
-  createRouter,
-  RouterProvider,
-} from "@tanstack/react-router";
-import { cleanup, render, screen } from "@testing-library/react";
-import { FormDialog } from "../blocks/form-dialog";
-import { FormDrawer } from "../blocks/form-drawer";
-import "@/styles.css";
+import { describe, expect, test } from "@rstest/core";
 
 describe.each([
-  { name: "FormDialog", Component: FormDialog },
-  { name: "FormDrawer", Component: FormDrawer },
-])("$name", ({ Component }) => {
-  afterEach(cleanup);
-
-  function renderDialog(
-    transport = createMockTransport(),
-    client = new QueryClient(),
-  ) {
-    const root = createRootRoute();
-    const home = createRoute({
-      getParentRoute: () => root,
-      path: "/",
-      component: () => <h1>Home</h1>,
-    });
-    const edit = createRoute({
-      getParentRoute: () => root,
-      path: "edit",
-      component: Component,
-    });
-    const router = createRouter({
-      routeTree: root.addChildren([home, edit]),
-      history: createMemoryHistory({ initialEntries: ["/edit"] }),
-    });
-
-    const i18n = createI18n();
-    render(
-      <QueryClientProvider client={client}>
-        <TransportProvider transport={transport}>
-          <I18nProvider i18n={i18n}>
-            <RouterProvider router={router} />
-          </I18nProvider>
-        </TransportProvider>
-      </QueryClientProvider>,
-    );
-
+  { name: "FormDialog", route: FormDialog },
+  { name: "FormDrawer", route: FormDrawer },
+])("$name", ({ route }) => {
+  function renderDialog(transport?: Transport) {
+    renderOverlay(route.options.component!, { transport });
     return page.getByRole("dialog");
   }
 

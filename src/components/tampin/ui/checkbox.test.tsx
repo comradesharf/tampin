@@ -1,8 +1,6 @@
 import { useAppForm } from "@/components/tampin/forms/base";
-import { afterEach, expect, test } from "@rstest/core";
-import { cleanup, fireEvent, render, waitFor } from "@testing-library/react";
-
-afterEach(cleanup);
+import { expect, test } from "@rstest/core";
+import { fireEvent, render, waitFor } from "@testing-library/react";
 
 function CheckboxForm() {
   const form = useAppForm({ defaultValues: { accepted: false } });

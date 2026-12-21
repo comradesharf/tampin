@@ -14,7 +14,6 @@ import type { UpdateUserRequestMessages } from "@/proto/acme/user/v1/user_servic
 import { msg } from "@lingui/core/macro";
 import { create, type MessageInitShape } from "@bufbuild/protobuf";
 import { createMutationFormOptions } from "@/components/tampin/forms/mutation";
-import { Role } from "@/proto/acme/user/v1/user_pb";
 
 const messages: UpdateUserRequestMessages = {
   user: {
@@ -36,25 +35,18 @@ export function useSuspenseToggleUserVerificationFormOptions(
         defaultValues: {
           user: user && {
             id: user.id || undefined,
-            isVerified: user.isVerified,
-            allowDeletion: user.allowDeletion ?? false,
-            acceptTermsCondition: user.acceptTermsCondition ?? false,
-            lastName: user.lastName,
-            firstName: user.firstName,
-            email: user.email,
-            // SSR serialization drops inherited protobuf defaults.
-            role: user.role ?? Role.UNSPECIFIED,
-            age: user.age ?? 0,
-            savingsAmount: user.savingsAmount ?? 0,
-            description: user.description,
+            isVerified: !user.isVerified,
           },
-        } as MessageInitShape<typeof UpdateUserRequestSchema>,
+        } satisfies MessageInitShape<typeof UpdateUserRequestSchema>,
       };
     },
   });
   const transport = useTransport();
   const mutation = useMutation(UserService.method.updateUser, {
     async onSuccess({ user }, _request, _onMutateResult, { client }) {
+      if (!user) {
+        throw new Error("UpdateUser response is missing the user");
+      }
       const queryKey = createConnectQueryKey({
         cardinality: "finite",
         schema: UserService.method.getUser,

@@ -107,13 +107,58 @@ the generated JSON in `public/r/`.
 pnpm exec shadcn build
 ```
 
-Install Chromium once, then run the browser tests.
+After changing UI messages, run `pnpm run i18n:extract` and commit the
+updated PO catalogs. After changing Protobuf definitions, run
+`pnpm run generate-proto` with Docker running.
+
+## Browser tests
+
+Rstest runs tests in headless Chromium through Playwright. Install Chromium
+once, then run the full suite or pass a test file to run it alone.
 
 ```sh
 pnpm exec playwright install --only-shell chromium
 pnpm test
+pnpm test src/routes/-form-dialog.test.tsx
 ```
 
-After changing UI messages, run `pnpm run i18n:extract` and commit the
-updated PO catalogs. After changing Protobuf definitions, run
-`pnpm run generate-proto` with Docker running.
+Keep route tests beside their routes with a leading `-` so TanStack Router
+ignores them during route generation. Build routes inside the callback to
+give each render a fresh tree and memory history.
+
+```tsx
+import { page } from "@rstest/browser";
+import { expect, test } from "@rstest/core";
+import { createRoute } from "@tanstack/react-router";
+import { loadUser } from "@/loader/loadUser";
+import { createMockTransport, sampleLookupId } from "@/mock-transport";
+import { renderWithRouter } from "@/test/router-utils";
+
+test("loads the requested user", async () => {
+  const transport = createMockTransport();
+  renderWithRouter({
+    transport,
+    initialLocation: `/users/${sampleLookupId}`,
+    routes: (root) => {
+      const user = createRoute({
+        getParentRoute: () => root,
+        path: "users/$id",
+        async loader({ context, params }) {
+          await loadUser({ context, params });
+          return params.id;
+        },
+        component: () => <h1>{user.useLoaderData()}</h1>,
+      });
+      return [user];
+    },
+  });
+  await expect.element(page.getByRole("heading")).toHaveText(sampleLookupId);
+});
+```
+
+Pass a custom Connect `createRouterTransport` as `transport` to control RPC
+responses. Loaders receive the same `context.finalTransport` and
+`context.queryClient` as the React providers. The helper returns the render
+result, router, transport and query client. For dialogs that navigate up on
+close, `renderOverlay` supplies a Home route at `/`. The shared setup loads
+application styles and cleans up React after each test.

@@ -1,18 +1,11 @@
-import { Suspense } from "react";
-import { I18nProvider } from "@lingui/react";
-import { createI18n } from "@/locales";
-import { TransportProvider } from "@connectrpc/connect-query";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { createRoute } from "@tanstack/react-router";
+import { renderWithRouter } from "@/test/router-utils";
+import { Route } from "./form";
 import { createRouterTransport } from "@connectrpc/connect";
 import { Role } from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 import { page } from "@rstest/browser";
-import { afterEach, expect, test } from "@rstest/core";
-import { cleanup, render } from "@testing-library/react";
-import { Form } from "./form";
-import "@/styles.css";
-
-afterEach(cleanup);
+import { expect, test } from "@rstest/core";
 
 test("card form validates and submits the updated deletion permission", async () => {
   const values: boolean[] = [];
@@ -33,17 +26,17 @@ test("card form validates and submits the updated deletion permission", async ()
       },
     });
   });
-  render(
-    <QueryClientProvider client={new QueryClient()}>
-      <TransportProvider transport={transport}>
-        <I18nProvider i18n={createI18n()}>
-          <Suspense>
-            <Form />
-          </Suspense>
-        </I18nProvider>
-      </TransportProvider>
-    </QueryClientProvider>,
-  );
+  renderWithRouter({
+    transport,
+    initialLocation: "/form",
+    routes: (root) => [
+      createRoute({
+        getParentRoute: () => root,
+        path: "form",
+        component: Route.options.component,
+      }),
+    ],
+  });
 
   const update = page.getByRole("button", { name: "Update", exact: true });
   await update.click();

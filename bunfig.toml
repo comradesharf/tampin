@@ -8,7 +8,7 @@ ignorePatterns = [
 ]
 
 [lint]
-ignorePatterns = ["src/blocks/proto/**"]
+ignorePatterns = ["src/proto/**"]
 
 [fmt.sortTailwindcss]
 stylesheet = "src/styles.css"

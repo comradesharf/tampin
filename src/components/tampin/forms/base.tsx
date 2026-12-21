@@ -1,8 +1,10 @@
 import { createFormHook } from "@tanstack/react-form";
 import { fieldContext, formContext } from "@/components/tampin/ui/context";
-import { type ComponentType, lazy } from "react";
+import { lazy } from "react";
 
-function lazyComponents<T extends Record<string, ComponentType<any>>>(
+type LazyComponent = Awaited<ReturnType<Parameters<typeof lazy>[0]>>["default"];
+
+function lazyComponents<T extends Record<string, LazyComponent>>(
   load: () => Promise<T>,
 ) {
   return <K extends keyof T>(name: K) =>

@@ -4,6 +4,7 @@ import { pluginTailwindcss } from "@rsbuild/plugin-tailwindcss";
 import { defineConfig } from "@rstest/core";
 
 export default defineConfig({
+  setupFiles: ["./src/test/setup.ts"],
   plugins: [pluginTailwindcss(), pluginReact()],
   tools: linguiTools,
   browser: {
