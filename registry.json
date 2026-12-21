@@ -184,9 +184,19 @@
       ],
       "files": [
         {
-          "path": "src/blocks/toggle-dialog.tsx",
-          "type": "registry:component",
-          "target": "blocks/toggle-dialog.tsx"
+          "path": "src/routes/toggle-dialog.route.tsx",
+          "type": "registry:file",
+          "target": "routes/toggle-dialog.route.tsx"
+        },
+        {
+          "path": "src/routes/toggle-dialog.dialog.tsx",
+          "type": "registry:file",
+          "target": "routes/toggle-dialog.dialog.tsx"
+        },
+        {
+          "path": "src/loader/loadUser.ts",
+          "type": "registry:lib",
+          "target": "loader/loadUser.ts"
         },
         {
           "path": "src/hooks/use-suspense-toggle-user-verification-form-options.ts",
@@ -242,9 +252,19 @@
       ],
       "files": [
         {
-          "path": "src/blocks/form-dialog.tsx",
-          "type": "registry:component",
-          "target": "blocks/form-dialog.tsx"
+          "path": "src/routes/form-dialog.route.tsx",
+          "type": "registry:file",
+          "target": "routes/form-dialog.route.tsx"
+        },
+        {
+          "path": "src/routes/form-dialog.dialog.tsx",
+          "type": "registry:file",
+          "target": "routes/form-dialog.dialog.tsx"
+        },
+        {
+          "path": "src/loader/loadUser.ts",
+          "type": "registry:lib",
+          "target": "loader/loadUser.ts"
         },
         {
           "path": "src/hooks/use-suspense-update-user-form-options.ts",
@@ -300,9 +320,19 @@
       ],
       "files": [
         {
-          "path": "src/blocks/form-drawer.tsx",
-          "type": "registry:component",
-          "target": "blocks/form-drawer.tsx"
+          "path": "src/routes/form-drawer.route.tsx",
+          "type": "registry:file",
+          "target": "routes/form-drawer.route.tsx"
+        },
+        {
+          "path": "src/routes/form-drawer.drawer.tsx",
+          "type": "registry:file",
+          "target": "routes/form-drawer.drawer.tsx"
+        },
+        {
+          "path": "src/loader/loadUser.ts",
+          "type": "registry:lib",
+          "target": "loader/loadUser.ts"
         },
         {
           "path": "src/hooks/use-suspense-update-user-form-options.ts",
@@ -351,7 +381,11 @@
       "type": "registry:block",
       "title": "Update user form",
       "description": "Edit a user’s profile and terms acceptance in a card using Connect Query and the sample UserService.",
-      "dependencies": ["@connectrpc/connect-query", "@tanstack/react-query"],
+      "dependencies": [
+        "@connectrpc/connect-query",
+        "@tanstack/react-query",
+        "@tanstack/react-router"
+      ],
       "registryDependencies": [
         "comradesharf/tampin/form-base",
         "comradesharf/tampin/form-mutation",
@@ -359,9 +393,14 @@
       ],
       "files": [
         {
-          "path": "src/blocks/form.tsx",
-          "type": "registry:component",
-          "target": "blocks/form.tsx"
+          "path": "src/routes/form.tsx",
+          "type": "registry:file",
+          "target": "routes/form.tsx"
+        },
+        {
+          "path": "src/loader/loadUser.ts",
+          "type": "registry:lib",
+          "target": "loader/loadUser.ts"
         },
         {
           "path": "src/hooks/use-suspense-update-user-form-options.ts",

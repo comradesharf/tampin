@@ -5,7 +5,7 @@ description: Create Tampin dialog forms backed by ConnectRPC mutations, TanStack
 
 # Create a Tampin dialog form
 
-Fetch the matching example without installing it. Use `add` instead of `view` to install the block and its dependencies.
+Fetch the matching example without installing it. Use `add` instead of `view` to install the example routes, loader, and dependencies. Adapt the installed route paths, parent route, lookup ID, and router context to the target app. The loader expects `queryClient` and `finalTransport` in context; configure Lingui, a Query client, and a Connect Query transport in the app.
 
 ```sh
 npx shadcn@latest view comradesharf/tampin/update-user-dialog
@@ -13,7 +13,7 @@ npx shadcn@latest view comradesharf/tampin/update-user-dialog
 
 ## Form options
 
-Use `src/blocks/form-dialog.tsx` and `src/hooks/use-suspense-update-user-form-options.ts` as examples. Return `createMutationFormOptions(...)` from the hook. The component imports `useAppForm` from `@/components/tampin/forms/dialog` and owns the form instance.
+Use `src/routes/form-dialog.route.tsx` as the block entry point, `src/routes/form-dialog.dialog.tsx` for the child overlay, and `src/hooks/use-suspense-update-user-form-options.ts` as examples. Return the spread `createMutationFormOptions(...)` result with a `meta` object from the hook. Keep display metadata outside the submitted request. The component imports `useAppForm` from `@/components/tampin/forms/dialog` and owns the form instance.
 
 1. Reuse the same options hook across page, dialog and drawer variants. Type defaults as `MessageInitShape<typeof RequestSchema>`. Supply create defaults directly. For edits, accept the typed get request and map the response in `useSuspenseQuery`’s `select`. Preserve IDs and restore inherited protobuf defaults lost during SSR with `??` (e.g. `role ?? Role.UNSPECIFIED`, `age ?? 0`, `acceptTermsCondition ?? false`).
 2. Use Connect Query’s `useMutation`. When the RPC returns a saved resource, check that it exists in `onSuccess`. Build the finite get key with `createConnectQueryKey` using the same method, input and transport. Await `client.cancelQueries({ queryKey, exact: true })` before calling `client.setQueryData(queryKey, create(GetUserResponseSchema, { user }))` so an earlier refetch cannot overwrite the update.
@@ -21,7 +21,7 @@ Use `src/blocks/form-dialog.tsx` and `src/hooks/use-suspense-update-user-form-op
 
 ## Routed overlay
 
-Mount the block in a child route under the parent’s `Outlet`. Link to the child with `mask={{ to: parentPath }}` and `resetScroll={false}` to keep the parent URL and scroll position. For edits, preload the same get input in the child loader using the router’s query client and transport (see Tampin’s `src/loader/loadUser.ts`).
+Use the installed parent route (`src/routes/form-dialog.route.tsx`) as the example. Render the overlay in a child route under the parent’s `Outlet`. Link to the child with `mask={{ to: parentPath }}` and `resetScroll={false}` to keep the parent URL and scroll position. For edits, preload the same get input in the child loader using the router’s query client and transport (see Tampin’s `src/loader/loadUser.ts`).
 
 The wrapper blocks dismissal while pending and returns to the parent on close. Bypass the blocker only after submission resolves. A rejected submission leaves the overlay open with errors.
 
@@ -38,4 +38,6 @@ const form = useAppForm({
 
 Nest `form.Dialog` and `form.DialogContent` inside `form.AppForm`. The content renders the native form. Include a title and description in `form.DialogHeader`, then `form.FormErrors` and `form.FieldSet`. Place `form.DialogClose` and `form.SubmitButton` in `form.DialogFooter`.
 
-Bind `form.AppField` to request paths such as `user.firstName`. Inside `field.Field`, pair `field.FieldLabel` and `field.FieldError` with the matching control. Use `field.NumberInput` for numbers, `field.Select` with typed enum values and localized labels, and `field.Checkbox` for booleans.
+Bind `form.AppField` to request paths such as `user.firstName`. Inside `field.Field`, pair `field.FieldLabel` and `field.FieldError` with the matching control. Use `field.NumberInput` for numeric values (with `formatOptions` for currency), `field.InputGroupNumberInput` for numeric inputs with addons, `field.InputGroupInput` for text with addons, `field.Textarea` for multiline text, and `field.Select` with typed enum values and localized labels. Bind booleans with `field.Switch` or `field.Checkbox`; use `field.FieldContent` with horizontal field layouts. Preserve `0` and `false` defaults with `??`.
+
+The form controls are lazy loaded. Keep a Suspense boundary above the form, using the app’s route pending UI or an explicit `Suspense` fallback.
