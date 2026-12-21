@@ -18,7 +18,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { cleanup, render } from "@testing-library/react";
-import { ToggleDialog } from "./toggle-dialog";
+import { ToggleDialog } from "../blocks/toggle-dialog";
 import "@/styles.css";
 
 afterEach(cleanup);

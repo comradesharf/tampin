@@ -11,7 +11,7 @@ import { CodeBlockCopyButton } from "@/components/ui/code-block";
 
 export const Route = createFileRoute("/")({ component: RouteComponent });
 
-export function RouteComponent() {
+function RouteComponent() {
   return (
     <div className="px-2 py-10 md:px-10">
       <div className="mx-auto max-w-7xl space-y-10">

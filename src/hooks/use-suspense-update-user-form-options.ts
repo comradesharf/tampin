@@ -47,15 +47,14 @@ const fallbackMessage = msg`Could not update the user. Please try again.`;
 export function useSuspenseUpdateUserFormOptions(
   input: MessageInitShape<typeof GetUserRequestSchema>,
 ) {
-  const { data: defaultValues } = useSuspenseQuery(
-    UserService.method.getUser,
-    input,
-    {
-      select({ user }): MessageInitShape<typeof UpdateUserRequestSchema> {
-        return {
+  const { data } = useSuspenseQuery(UserService.method.getUser, input, {
+    select({ user }) {
+      return {
+        defaultValues: {
           user: user && {
             id: user.id || undefined,
             isVerified: user.isVerified,
+            allowDeletion: user.allowDeletion ?? false,
             acceptTermsCondition: user.acceptTermsCondition ?? false,
             lastName: user.lastName,
             firstName: user.firstName,
@@ -66,10 +65,10 @@ export function useSuspenseUpdateUserFormOptions(
             savingsAmount: user.savingsAmount ?? 0,
             description: user.description,
           },
-        };
-      },
+        } as MessageInitShape<typeof UpdateUserRequestSchema>,
+      };
     },
-  );
+  });
   const transport = useTransport();
   const mutation = useMutation(UserService.method.updateUser, {
     async onSuccess({ user }, _request, _onMutateResult, { client }) {
@@ -89,12 +88,15 @@ export function useSuspenseUpdateUserFormOptions(
       client.setQueryData(queryKey, create(GetUserResponseSchema, { user }));
     },
   });
-  return createMutationFormOptions({
-    schema: UpdateUserRequestSchema,
-    messages,
-    fallback: fallbackMessage,
-    validators: ["onSubmit", "onChange"],
-    defaultValues,
-    mutationFn: mutation.mutateAsync,
-  });
+  return {
+    ...createMutationFormOptions({
+      schema: UpdateUserRequestSchema,
+      messages,
+      fallback: fallbackMessage,
+      validators: ["onSubmit", "onChange"],
+      defaultValues: data.defaultValues,
+      mutationFn: mutation.mutateAsync,
+    }),
+    meta: {},
+  };
 }

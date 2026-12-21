@@ -68,6 +68,12 @@ msgstr "Age"
 msgid "Age must be 150 or younger."
 msgstr "Age must be 150 or younger."
 
+#: src/blocks/form-dialog.tsx:178
+#: src/blocks/form-drawer.tsx:180
+#: src/blocks/form.tsx:170
+msgid "Allow deletion"
+msgstr "Allow deletion"
+
 #: src/blocks/toggle-dialog.tsx:79
 #~ msgid "Are you absolutely sure?"
 #~ msgstr "Are you absolutely sure?"

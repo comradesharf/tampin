@@ -21,7 +21,7 @@ test("mock service looks up the sample user and echoes creations", async () => {
   expect((await client.createUser({ user })).user).toMatchObject(user);
 });
 
-test("verification, role, and savings updates stay local to each transport", async () => {
+test("verification, deletion permission, role, and savings updates stay local to each transport", async () => {
   const client = createClient(UserService, createMockTransport());
   const lookup = { id: sampleLookupId };
   const { user } = await client.getUser(lookup);
@@ -31,17 +31,24 @@ test("verification, role, and savings updates stay local to each transport", asy
       id: user?.id,
       role: Role.ADMIN,
       isVerified: true,
+      allowDeletion: true,
       savingsAmount: 1234.56,
     },
   });
   const updated = (await client.getUser(lookup)).user;
   expect(updated?.role).toBe(Role.ADMIN);
   expect(updated?.isVerified).toBe(true);
+  expect(updated?.allowDeletion).toBe(true);
+  await client.updateUser({
+    user: { id: sampleLookupId, allowDeletion: false },
+  });
+  expect((await client.getUser(lookup)).user?.allowDeletion).toBe(false);
   expect(updated?.savingsAmount).toBe(1234.56);
 
   const other = createClient(UserService, createMockTransport());
   const original = (await other.getUser(lookup)).user;
   expect(original?.role).toBe(Role.USER);
   expect(original?.isVerified).toBe(false);
+  expect(original?.allowDeletion).toBe(false);
   expect(original?.savingsAmount).toBe(0);
 });

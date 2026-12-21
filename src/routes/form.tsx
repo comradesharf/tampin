@@ -1,6 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Form } from "@/blocks/form";
 import { loadUser } from "@/loader/loadUser";
+import { Role } from "@/proto/acme/user/v1/user_pb";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { MailIcon } from "lucide-react";
+import { useSuspenseUpdateUserFormOptions } from "@/hooks/use-suspense-update-user-form-options";
+import { useAppForm } from "@/components/tampin/forms/base";
 
 export const Route = createFileRoute("/form")({
   component: RouteComponent,
@@ -15,9 +27,201 @@ export const Route = createFileRoute("/form")({
 });
 
 function RouteComponent() {
+  const { t } = useLingui();
+  const roleItems = [
+    { value: Role.ADMIN, label: t`Admin` },
+    { value: Role.USER, label: t`User` },
+  ];
+  const formOptions = useSuspenseUpdateUserFormOptions({
+    id: "user_00000000000000000000000000",
+  });
+  const form = useAppForm(formOptions);
+
   return (
     <div className="flex min-h-dvh w-full items-center justify-center bg-white bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] bg-size-[20px_20px] px-2">
-      <Form />
+      <form.AppForm>
+        <form.Form className="w-full max-w-2xl">
+          <Card className="w-full max-w-2xl">
+            <CardHeader>
+              <CardTitle>Update User</CardTitle>
+              <CardDescription>Update the user's information.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <form.FormErrors />
+              <form.FieldSet className="grid md:grid-cols-2">
+                <form.AppField name="user.firstName">
+                  {(field) => (
+                    <field.Field>
+                      <field.FieldLabel>
+                        <Trans>First Name</Trans>
+                      </field.FieldLabel>
+                      <field.Input autoFocus />
+                      <field.FieldDescription>
+                        <Trans>Use up to 64 characters.</Trans>
+                      </field.FieldDescription>
+                      <field.FieldError />
+                    </field.Field>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.lastName">
+                  {(field) => (
+                    <field.Field>
+                      <field.FieldLabel>
+                        <Trans>Last Name</Trans>
+                      </field.FieldLabel>
+                      <field.Input />
+                      <field.FieldDescription>
+                        <Trans>Use up to 64 characters.</Trans>
+                      </field.FieldDescription>
+                      <field.FieldError />
+                    </field.Field>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.email">
+                  {(field) => (
+                    <field.Field>
+                      <field.FieldLabel>
+                        <Trans>Email</Trans>
+                      </field.FieldLabel>
+                      <field.InputGroup>
+                        <field.InputGroupInput
+                          autoComplete="email"
+                          inputMode="email"
+                        />
+                        <field.InputGroupAddon>
+                          <MailIcon aria-hidden="true" />
+                        </field.InputGroupAddon>
+                      </field.InputGroup>
+                      <field.FieldError />
+                    </field.Field>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.role">
+                  {(field) => (
+                    <field.Field>
+                      <field.FieldLabel>
+                        <Trans>Role</Trans>
+                      </field.FieldLabel>
+                      <field.Select items={roleItems}>
+                        <field.SelectTrigger className="w-full">
+                          <field.SelectValue placeholder={t`Select a role`} />
+                        </field.SelectTrigger>
+                        <field.SelectContent>
+                          {roleItems.map(({ value, label }) => (
+                            <field.SelectItem key={value} value={value}>
+                              {label}
+                            </field.SelectItem>
+                          ))}
+                        </field.SelectContent>
+                      </field.Select>
+                      <field.FieldError />
+                    </field.Field>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.age">
+                  {(field) => (
+                    <field.Field>
+                      <field.FieldLabel>
+                        <Trans>Age</Trans>
+                      </field.FieldLabel>
+                      <field.InputGroup>
+                        <field.InputGroupNumberInput min={0} step={1} />
+                        <field.InputGroupAddon align="inline-end">
+                          <field.InputGroupText>
+                            <Trans>years old</Trans>
+                          </field.InputGroupText>
+                        </field.InputGroupAddon>
+                      </field.InputGroup>
+                      <field.FieldDescription>
+                        <Trans>Enter a whole number from 0 to 150.</Trans>
+                      </field.FieldDescription>
+                      <field.FieldError />
+                    </field.Field>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.savingsAmount">
+                  {(field) => (
+                    <field.Field>
+                      <field.FieldLabel>
+                        <Trans>Savings Amount</Trans>
+                      </field.FieldLabel>
+                      <field.NumberInput
+                        min={0}
+                        step={1}
+                        formatOptions={{
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                          currency: "USD",
+                          currencyDisplay: "symbol",
+                          style: "currency",
+                        }}
+                      />
+                      <field.FieldDescription>
+                        <Trans>Enter an amount of zero or greater.</Trans>
+                      </field.FieldDescription>
+                      <field.FieldError />
+                    </field.Field>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.description">
+                  {(field) => (
+                    <field.Field className="col-span-full">
+                      <field.FieldLabel>
+                        <Trans>Description</Trans>
+                      </field.FieldLabel>
+                      <field.Textarea />
+                      <field.FieldDescription>
+                        <Trans>Enter a description.</Trans>
+                      </field.FieldDescription>
+                      <field.FieldError />
+                    </field.Field>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.allowDeletion">
+                  {(field) => (
+                    <field.Field
+                      className="col-span-full"
+                      orientation="horizontal"
+                    >
+                      <field.Switch />
+                      <field.FieldContent>
+                        <field.FieldLabel>
+                          <Trans>Allow deletion</Trans>
+                        </field.FieldLabel>
+                        <field.FieldError />
+                      </field.FieldContent>
+                    </field.Field>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.acceptTermsCondition">
+                  {(field) => (
+                    <field.Field
+                      className="col-span-full"
+                      orientation="horizontal"
+                    >
+                      <field.Checkbox />
+                      <field.FieldContent>
+                        <field.FieldLabel>
+                          <Trans>I accept the terms and conditions</Trans>
+                        </field.FieldLabel>
+                        <field.FieldError />
+                      </field.FieldContent>
+                    </field.Field>
+                  )}
+                </form.AppField>
+              </form.FieldSet>
+            </CardContent>
+            <CardFooter className="flex justify-end gap-2 border-t">
+              <form.ResetButton variant="outline">
+                <Trans>Reset</Trans>
+              </form.ResetButton>
+              <form.SubmitButton>
+                <Trans>Update</Trans>
+              </form.SubmitButton>
+            </CardFooter>
+          </Card>
+        </form.Form>
+      </form.AppForm>
     </div>
   );
 }

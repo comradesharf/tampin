@@ -17,8 +17,8 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { cleanup, render, screen } from "@testing-library/react";
-import { FormDialog } from "./form-dialog";
-import { FormDrawer } from "./form-drawer";
+import { FormDialog } from "../blocks/form-dialog";
+import { FormDrawer } from "../blocks/form-drawer";
 import "@/styles.css";
 
 describe.each([
@@ -349,6 +349,41 @@ describe.each([
     await update.click();
     await expect.poll(() => roles).toEqual([Role.ADMIN]);
   });
+
+  test.each([false, true])(
+    "toggles allow deletion from %s and submits the boolean",
+    async (allowDeletion) => {
+      const values: boolean[] = [];
+      const transport = createRouterTransport((router) => {
+        router.service(UserService, {
+          getUser: ({ id }) => ({
+            user: {
+              id,
+              email: "alex@example.com",
+              acceptTermsCondition: true,
+              role: Role.USER,
+              allowDeletion,
+            },
+          }),
+          updateUser: ({ user }) => {
+            values.push(user!.allowDeletion);
+            return { user };
+          },
+        });
+      });
+      const dialog = renderDialog(transport);
+      const toggle = dialog.getByRole("switch", { name: "Allow deletion" });
+      await expect
+        .element(toggle)
+        .toHaveAttribute("aria-checked", String(allowDeletion));
+      await toggle.click();
+      await expect
+        .element(toggle)
+        .toHaveAttribute("aria-checked", String(!allowDeletion));
+      await dialog.getByRole("button", { name: "Update" }).click();
+      await expect.poll(() => values).toEqual([!allowDeletion]);
+    },
+  );
 
   test("returns home on cancel", async () => {
     const dialog = renderDialog();
