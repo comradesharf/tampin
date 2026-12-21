@@ -40,4 +40,6 @@ Nest `form.Dialog` and `form.DialogContent` inside `form.AppForm`. The content r
 
 Bind `form.AppField` to request paths such as `user.firstName`. Inside `field.Field`, pair `field.FieldLabel` and `field.FieldError` with the matching control. Use `field.NumberInput` for numeric values (with `formatOptions` for currency), `field.InputGroupNumberInput` for numeric inputs with addons, `field.InputGroupInput` for text with addons, `field.Textarea` for multiline text, and `field.Select` with typed enum values and localized labels. Bind booleans with `field.Switch` or `field.Checkbox`; use `field.FieldContent` with horizontal field layouts. Preserve `0` and `false` defaults with `??`.
 
+Both numeric controls default to `number`. For `bigint` fields, set `type="bigint"` and supply bigint bounds and steps. In bigint mode, `formatOptions.maximumFractionDigits` sets the stored scale; currency uses its default fraction digits when omitted (for a scale of 2, `12345n` displays as `123.45` before currency formatting). Clearing either numeric control stores `undefined`.
+
 The form controls are lazy loaded. Keep a Suspense boundary above the form, using the app’s route pending UI or an explicit `Suspense` fallback.

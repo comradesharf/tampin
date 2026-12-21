@@ -17,8 +17,10 @@
         "@lingui/react",
         "@tanstack/form-core@^1.33.6",
         "@tanstack/react-form@^1.33.6",
+        "@ui-sdk/core@0.1.0-beta.25",
         "@ui-sdk/react@0.1.0-beta.25",
         "lucide-react",
+        "react-number-format@^5.4.5",
         "cn@^0.5.2"
       ],
       "registryDependencies": [

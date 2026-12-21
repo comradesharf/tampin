@@ -210,3 +210,113 @@ test("InputGroupNumberInput steps beside an addon without duplicate registration
   fireEvent.click(view.getByRole("button", { name: "Increase" }));
   await view.findByText("1234568");
 });
+
+function BigIntForm({
+  initialValue,
+  formatOptions,
+  min,
+  max,
+  step,
+}: {
+  initialValue?: bigint;
+  formatOptions?: Intl.NumberFormatOptions;
+  min?: bigint;
+  max?: bigint;
+  step?: bigint;
+}) {
+  const form = useAppForm({
+    defaultValues: { amount: initialValue as bigint | undefined },
+  });
+  return (
+    <form.AppField name="amount">
+      {(field) => (
+        <>
+          <field.FieldLabel>Amount</field.FieldLabel>
+          <field.NumberInput
+            type="bigint"
+            min={min}
+            max={max}
+            step={step}
+            formatOptions={formatOptions}
+          />
+          <output>
+            {field.state.value === undefined
+              ? "empty"
+              : `${field.state.value.toString()}n`}
+          </output>
+        </>
+      )}
+    </form.AppField>
+  );
+}
+
+test.each([
+  ["en-US", "9,007,199,254,740,993,123,456", "9007199254740993999999"],
+  ["de-DE", "9.007.199.254.740.993.123.456", "9007199254740993999999"],
+])(
+  "NumberInput bigint mode formats %s and preserves exact integers",
+  async (locale, display, edit) => {
+    const i18n = setupI18n({ locale, messages: { [locale]: {} } });
+    const view = render(
+      <I18nProvider i18n={i18n}>
+        <BigIntForm initialValue={9007199254740993123456n} />
+      </I18nProvider>,
+    );
+    const input = (await view.findByRole("textbox", {
+      name: "Amount",
+    })) as HTMLInputElement;
+    expect(input.value).toBe(display);
+    fireEvent.focus(input);
+    fireEvent.input(input, { target: { value: edit } });
+    await view.findByText(`${edit}n`);
+    fireEvent.input(input, { target: { value: "" } });
+    fireEvent.blur(input);
+    expect(input.value).toBe("");
+    await view.findByText("empty");
+  },
+);
+
+test("NumberInput bigint mode supports scaled minor units, clamping, and stepping", async () => {
+  const i18n = setupI18n({ locale: "en-US", messages: { "en-US": {} } });
+  const formatOptions = {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  } as const;
+  const view = render(
+    <I18nProvider i18n={i18n}>
+      <BigIntForm
+        initialValue={123456750n}
+        min={0n}
+        max={123456950n}
+        step={100n}
+        formatOptions={formatOptions}
+      />
+    </I18nProvider>,
+  );
+  const input = (await view.findByRole("textbox", {
+    name: "Amount",
+  })) as HTMLInputElement;
+  expect(input.value).toBe("$1,234,567.50");
+
+  fireEvent.focus(input);
+  fireEvent.input(input, { target: { value: "123.4599" } });
+  await view.findByText("12345n");
+  fireEvent.blur(input);
+  expect(input.value).toBe("$123.45");
+
+  const increase = view.getByRole("button", { name: "Increase" });
+  const decrease = view.getByRole("button", { name: "Decrease" });
+  fireEvent.click(increase);
+  await view.findByText("12445n");
+  fireEvent.click(decrease);
+  await view.findByText("12345n");
+
+  const result = await agent.act({
+    steps: [{ ref: "Amount", action: "setValue", args: ["1234569.50"] }],
+  });
+  expect(result.ok).toBe(true);
+  await view.findByText("123456950n");
+  expect(increase.hasAttribute("data-disabled")).toBe(true);
+});
