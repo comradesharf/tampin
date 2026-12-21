@@ -1,6 +1,7 @@
 import * as UIField from "@/components/ui/field";
 import {
   htmlInputId,
+  isPending,
   useFieldContext,
   useFormContext,
 } from "@/components/tampin/ui/context";
@@ -9,7 +10,16 @@ import { useLingui } from "@lingui/react/macro";
 import * as UIAlert from "@/components/ui/alert";
 import { type AnyFormApi, useSelector } from "@tanstack/react-form";
 
-const FieldSet = UIField.FieldSet;
+function FieldSet(props: React.ComponentProps<typeof UIField.FieldSet>) {
+  const form = useFormContext();
+  return (
+    <form.Subscribe selector={isPending}>
+      {(pending) => (
+        <UIField.FieldSet {...props} disabled={props.disabled || pending} />
+      )}
+    </form.Subscribe>
+  );
+}
 
 const FieldLegend = UIField.FieldLegend;
 
