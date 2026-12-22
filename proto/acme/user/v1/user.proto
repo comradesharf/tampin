@@ -10,6 +10,19 @@ enum Role {
   ROLE_USER = 2;
 }
 
+enum ContactMethod {
+  CONTACT_METHOD_UNSPECIFIED = 0;
+  CONTACT_METHOD_EMAIL = 1;
+  CONTACT_METHOD_SMS = 2;
+}
+
+enum NotificationTopic {
+  NOTIFICATION_TOPIC_UNSPECIFIED = 0;
+  NOTIFICATION_TOPIC_PRODUCT_UPDATES = 1;
+  NOTIFICATION_TOPIC_SECURITY_ALERTS = 2;
+  NOTIFICATION_TOPIC_WEEKLY_DIGEST = 3;
+}
+
 message User {
   string id = 1;
   uint32 age = 2 [(buf.validate.field).uint32.lte = 150];
@@ -25,4 +38,17 @@ message User {
   }];
   bool allow_deletion = 11;
   bool accept_terms_condition = 10 [(buf.validate.field).bool.const = true];
+  ContactMethod contact_method = 12 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  repeated NotificationTopic notification_topics = 13 [(buf.validate.field).repeated = {
+    unique: true
+    items: {
+      enum: {
+        defined_only: true
+        not_in: [0]
+      }
+    }
+  }];
 }

@@ -5,7 +5,11 @@ import { Route as FormDrawer } from "./form-drawer.drawer";
 import { Route as FormSheet } from "./form-sheet.sheet";
 import { screen } from "@testing-library/react";
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
-import { Role } from "@/proto/acme/user/v1/user_pb";
+import {
+  ContactMethod,
+  NotificationTopic,
+  Role,
+} from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 import { ViolationsSchema } from "@/proto/buf/validate/validate_pb";
 import { page } from "@rstest/browser";
@@ -47,7 +51,7 @@ describe.each([
       await expect.element(input).toHaveAttribute("aria-invalid", "true");
       expect(
         screen
-          .getByLabelText(label)
+          .getByRole("textbox", { name: label })
           .closest('[data-slot="field"]')
           ?.contains(screen.getByText(message)),
       ).toBe(true);
@@ -68,6 +72,8 @@ describe.each([
             email: "invalid",
             acceptTermsCondition: true,
             role: Role.USER,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
           },
         }),
       });
@@ -84,7 +90,7 @@ describe.each([
       await expect.element(input).toHaveAttribute("aria-invalid", "true");
       expect(
         screen
-          .getByLabelText(label)
+          .getByRole("textbox", { name: label })
           .closest('[data-slot="field"]')
           ?.contains(screen.getByText(message)),
       ).toBe(true);
@@ -123,6 +129,8 @@ describe.each([
             email: "invalid",
             acceptTermsCondition: true,
             role: Role.USER,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
           },
         }),
         updateUser: ({ user }) => {
@@ -156,6 +164,8 @@ describe.each([
             email: "alex@example.com",
             acceptTermsCondition: true,
             role: Role.USER,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
           },
         }),
         updateUser: ({ user }) => {
@@ -205,7 +215,7 @@ describe.each([
     ).toBeTruthy();
     expect(
       screen
-        .getByLabelText("Email")
+        .getByRole("textbox", { name: "Email" })
         .closest('[data-slot="field"]')
         ?.contains(screen.getByText(message)),
     ).toBe(true);
@@ -226,6 +236,8 @@ describe.each([
             email: "alex@example.com",
             acceptTermsCondition: true,
             role: Role.USER,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
           },
         }),
         updateUser: () => {
@@ -251,6 +263,8 @@ describe.each([
             email: "alex@example.com",
             acceptTermsCondition: true,
             role: Role.USER,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
           },
         }),
         updateUser: ({ user }) => {
@@ -279,6 +293,8 @@ describe.each([
             email: "alex@example.com",
             acceptTermsCondition: true,
             role: Role.UNSPECIFIED,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
           },
         }),
         updateUser: ({ user }) => {
@@ -310,6 +326,145 @@ describe.each([
     await expect.poll(() => roles).toEqual([Role.ADMIN]);
   });
 
+  test("selects a preferred contact method and submits it", async () => {
+    const contactMethods: ContactMethod[] = [];
+    const transport = createRouterTransport((router) => {
+      router.service(UserService, {
+        getUser: ({ id }) => ({
+          user: {
+            id,
+            email: "alex@example.com",
+            acceptTermsCondition: true,
+            role: Role.USER,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
+          },
+        }),
+        updateUser: ({ user }) => {
+          contactMethods.push(user!.contactMethod);
+          return { user };
+        },
+      });
+    });
+    const dialog = renderDialog(transport);
+    const emailOption = dialog.getByRole("radio", { name: "Email" });
+    const smsOption = dialog.getByRole("radio", { name: "SMS" });
+    await expect.element(emailOption).toHaveAttribute("aria-checked", "true");
+    await smsOption.click();
+    await expect.element(smsOption).toHaveAttribute("aria-checked", "true");
+    await dialog.getByRole("button", { name: "Update" }).click();
+    await expect.poll(() => contactMethods).toEqual([ContactMethod.SMS]);
+  });
+
+  test("shows and clears contact method validation errors when selecting a valid option", async () => {
+    const contactMethods: ContactMethod[] = [];
+    const transport = createRouterTransport((router) => {
+      router.service(UserService, {
+        getUser: ({ id }) => ({
+          user: {
+            id,
+            email: "alex@example.com",
+            acceptTermsCondition: true,
+            role: Role.USER,
+            contactMethod: ContactMethod.UNSPECIFIED,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
+          },
+        }),
+        updateUser: ({ user }) => {
+          contactMethods.push(user!.contactMethod);
+          return { user };
+        },
+      });
+    });
+    const dialog = renderDialog(transport);
+    const smsOption = dialog.getByRole("radio", { name: "SMS" });
+    const message = "Select a valid contact method.";
+    const update = dialog.getByRole("button", { name: "Update" });
+
+    await update.click();
+    await expect.element(dialog).toContainText(message);
+    expect(contactMethods).toEqual([]);
+
+    await smsOption.click();
+    await expect.element(dialog).not.toContainText(message);
+    await update.click();
+    await expect.poll(() => contactMethods).toEqual([ContactMethod.SMS]);
+  });
+
+  test("selects notification topics and submits them", async () => {
+    const notificationTopics: NotificationTopic[][] = [];
+    const transport = createRouterTransport((router) => {
+      router.service(UserService, {
+        getUser: ({ id }) => ({
+          user: {
+            id,
+            email: "alex@example.com",
+            acceptTermsCondition: true,
+            role: Role.USER,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
+          },
+        }),
+        updateUser: ({ user }) => {
+          notificationTopics.push(user!.notificationTopics);
+          return { user };
+        },
+      });
+    });
+    const dialog = renderDialog(transport);
+    const securityAlerts = dialog.getByRole("checkbox", {
+      name: "Security alerts",
+    });
+    const productUpdates = dialog.getByRole("checkbox", {
+      name: "Product updates",
+    });
+    await expect
+      .element(securityAlerts)
+      .toHaveAttribute("aria-checked", "true");
+    await productUpdates.click();
+    await expect
+      .element(productUpdates)
+      .toHaveAttribute("aria-checked", "true");
+    await dialog.getByRole("button", { name: "Update" }).click();
+    await expect
+      .poll(() => notificationTopics)
+      .toEqual([
+        [NotificationTopic.PRODUCT_UPDATES, NotificationTopic.SECURITY_ALERTS],
+      ]);
+  });
+
+  test("unchecks all notification topics and submits an empty list", async () => {
+    const notificationTopics: NotificationTopic[][] = [];
+    const transport = createRouterTransport((router) => {
+      router.service(UserService, {
+        getUser: ({ id }) => ({
+          user: {
+            id,
+            email: "alex@example.com",
+            acceptTermsCondition: true,
+            role: Role.USER,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
+          },
+        }),
+        updateUser: ({ user }) => {
+          notificationTopics.push(user!.notificationTopics);
+          return { user };
+        },
+      });
+    });
+    const dialog = renderDialog(transport);
+    const securityAlerts = dialog.getByRole("checkbox", {
+      name: "Security alerts",
+    });
+    await securityAlerts.click();
+    await expect
+      .element(securityAlerts)
+      .toHaveAttribute("aria-checked", "false");
+    await dialog.getByRole("button", { name: "Update" }).click();
+    await expect.poll(() => notificationTopics).toEqual([[]]);
+  });
+
   test.each([false, true])(
     "toggles allow deletion from %s and submits the boolean",
     async (allowDeletion) => {
@@ -322,6 +477,8 @@ describe.each([
               email: "alex@example.com",
               acceptTermsCondition: true,
               role: Role.USER,
+              contactMethod: ContactMethod.EMAIL,
+              notificationTopics: [NotificationTopic.SECURITY_ALERTS],
               allowDeletion,
             },
           }),

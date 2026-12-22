@@ -37,40 +37,40 @@ msgstr ""
 #~ msgid "update_user_last_name_length"
 #~ msgstr "Last name must be 64 characters or fewer."
 
-#: src/blocks/toggle-dialog.tsx:23
+#: src/hooks/use-suspense-toggle-user-verification-form-options.ts:21
 msgid "A user ID is required to change verification."
 msgstr "A user ID is required to change verification."
 
-#: src/blocks/form-dialog.tsx:25
-#: src/blocks/form.tsx:32
+#: src/hooks/use-suspense-update-user-form-options.ts:22
 msgid "A user ID is required to update the user."
 msgstr "A user ID is required to update the user."
 
-#: src/blocks/form-dialog.tsx:31
-#: src/blocks/form.tsx:38
+#: src/hooks/use-suspense-update-user-form-options.ts:28
 msgid "Accept the terms and conditions to continue."
 msgstr "Accept the terms and conditions to continue."
 
-#: src/blocks/form-dialog.tsx:55
-#: src/blocks/form.tsx:63
-#: src/blocks/form-drawer.tsx:14
+#: src/routes/form-dialog.dialog.tsx:28
+#: src/routes/form-drawer.drawer.tsx:29
+#: src/routes/form-sheet.sheet.tsx:29
+#: src/routes/form.tsx:36
 msgid "Admin"
 msgstr "Admin"
 
-#: src/blocks/form-dialog.tsx:202
-#: src/blocks/form.tsx:201
-#: src/blocks/form-drawer.tsx:120
+#: src/routes/form-dialog.dialog.tsx:143
+#: src/routes/form-drawer.drawer.tsx:145
+#: src/routes/form-sheet.sheet.tsx:145
+#: src/routes/form.tsx:138
 msgid "Age"
 msgstr "Age"
 
-#: src/blocks/form-dialog.tsx:33
-#: src/blocks/form.tsx:43
+#: src/hooks/use-suspense-update-user-form-options.ts:30
 msgid "Age must be 150 or younger."
 msgstr "Age must be 150 or younger."
 
-#: src/blocks/form-dialog.tsx:178
-#: src/blocks/form-drawer.tsx:180
-#: src/blocks/form.tsx:170
+#: src/routes/form-dialog.dialog.tsx:204
+#: src/routes/form-drawer.drawer.tsx:209
+#: src/routes/form-sheet.sheet.tsx:209
+#: src/routes/form.tsx:202
 msgid "Allow deletion"
 msgstr "Allow deletion"
 
@@ -78,9 +78,10 @@ msgstr "Allow deletion"
 #~ msgid "Are you absolutely sure?"
 #~ msgstr "Are you absolutely sure?"
 
-#: src/blocks/form-dialog.tsx:273
-#: src/blocks/toggle-dialog.tsx:108
-#: src/blocks/form-drawer.tsx:195
+#: src/routes/form-dialog.dialog.tsx:267
+#: src/routes/form-drawer.drawer.tsx:276
+#: src/routes/form-sheet.sheet.tsx:276
+#: src/routes/toggle-dialog.dialog.tsx:59
 msgid "Cancel"
 msgstr "Cancel"
 
@@ -96,9 +97,8 @@ msgstr "Cancel"
 #~ msgid "Could not retrieve the user."
 #~ msgstr "Could not retrieve the user."
 
-#: src/blocks/form-dialog.tsx:48
-#: src/blocks/form.tsx:58
-#: src/blocks/toggle-dialog.tsx:28
+#: src/hooks/use-suspense-toggle-user-verification-form-options.ts:26
+#: src/hooks/use-suspense-update-user-form-options.ts:54
 msgid "Could not update the user. Please try again."
 msgstr "Could not update the user. Please try again."
 
@@ -116,71 +116,79 @@ msgstr "Could not update the user. Please try again."
 #~ msgid "Created {0}."
 #~ msgstr "Created {0}."
 
-#: src/components/tampin/ui/number-input.tsx:118
+#: src/components/tampin/ui/number-input.tsx:712
 msgid "Decrease"
 msgstr "Decrease"
 
-#: src/blocks/form-dialog.tsx:247
-#: src/blocks/form.tsx:246
-#: src/blocks/form-drawer.tsx:165
+#: src/routes/form-dialog.dialog.tsx:188
+#: src/routes/form-drawer.drawer.tsx:190
+#: src/routes/form-sheet.sheet.tsx:190
+#: src/routes/form.tsx:183
 msgid "Description"
 msgstr "Description"
 
 #: src/routes/form-dialog.route.tsx:27
 #: src/routes/form-drawer.route.tsx:27
+#: src/routes/form-sheet.route.tsx:27
 msgid "Edit"
 msgstr "Edit"
 
-#: src/blocks/form-dialog.tsx:161
-#: src/blocks/form.tsx:160
-#: src/blocks/form-drawer.tsx:79
+#: src/routes/form-dialog.dialog.tsx:32
+#: src/routes/form-dialog.dialog.tsx:102
+#: src/routes/form-drawer.drawer.tsx:33
+#: src/routes/form-drawer.drawer.tsx:104
+#: src/routes/form-sheet.sheet.tsx:33
+#: src/routes/form-sheet.sheet.tsx:104
+#: src/routes/form.tsx:40
+#: src/routes/form.tsx:97
 msgid "Email"
 msgstr "Email"
 
-#: src/blocks/form-dialog.tsx:251
-#: src/blocks/form.tsx:250
-#: src/blocks/form-drawer.tsx:169
+#: src/routes/form-dialog.dialog.tsx:192
+#: src/routes/form-drawer.drawer.tsx:194
+#: src/routes/form-sheet.sheet.tsx:194
+#: src/routes/form.tsx:187
 msgid "Enter a description."
 msgstr "Enter a description."
 
-#: src/blocks/form-dialog.tsx:28
-#: src/blocks/form.tsx:35
-msgid "Enter a last name when you provide a first name."
+#. js-lingui-explicit-id
+#: src/proto/acme/user/v1/user_service_lingui.ts:9
+msgid "first_name_requires_last_name"
 msgstr "Enter a last name when you provide a first name."
 
-#. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:9
-msgid "first_name_requires_last_name"
+#: src/hooks/use-suspense-update-user-form-options.ts:25
+msgid "Enter a last name when you provide a first name."
 msgstr "Enter a last name when you provide a first name."
 
 #: src/blocks/create-user-form.tsx:52
 #~ msgid "Enter a user ID."
 #~ msgstr "Enter a user ID."
 
-#: src/blocks/form-dialog.tsx:27
-#: src/blocks/form.tsx:34
-msgid "Enter a valid email address."
-msgstr "Enter a valid email address."
-
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:7
+#: src/proto/acme/user/v1/user_service_lingui.ts:7
 msgid "create_user_email"
 msgstr "Enter a valid email address."
 
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:10
+#: src/proto/acme/user/v1/user_service_lingui.ts:10
 msgid "update_user_email"
 msgstr "Enter a valid email address."
 
-#: src/blocks/form-dialog.tsx:213
-#: src/blocks/form.tsx:212
-#: src/blocks/form-drawer.tsx:131
+#: src/hooks/use-suspense-update-user-form-options.ts:24
+msgid "Enter a valid email address."
+msgstr "Enter a valid email address."
+
+#: src/routes/form-dialog.dialog.tsx:154
+#: src/routes/form-drawer.drawer.tsx:156
+#: src/routes/form-sheet.sheet.tsx:156
+#: src/routes/form.tsx:149
 msgid "Enter a whole number from 0 to 150."
 msgstr "Enter a whole number from 0 to 150."
 
-#: src/blocks/form-dialog.tsx:237
-#: src/blocks/form.tsx:236
-#: src/blocks/form-drawer.tsx:155
+#: src/routes/form-dialog.dialog.tsx:178
+#: src/routes/form-drawer.drawer.tsx:180
+#: src/routes/form-sheet.sheet.tsx:180
+#: src/routes/form.tsx:173
 msgid "Enter an amount of zero or greater."
 msgstr "Enter an amount of zero or greater."
 
@@ -188,9 +196,8 @@ msgstr "Enter an amount of zero or greater."
 #~ msgid "Enter an email address."
 #~ msgstr "Enter an email address."
 
-#: src/blocks/form-dialog.tsx:24
-#: src/blocks/form.tsx:31
-#: src/blocks/toggle-dialog.tsx:22
+#: src/hooks/use-suspense-toggle-user-verification-form-options.ts:20
+#: src/hooks/use-suspense-update-user-form-options.ts:21
 msgid "Enter the user’s details."
 msgstr "Enter the user’s details."
 
@@ -202,24 +209,25 @@ msgstr "Enter the user’s details."
 #~ msgid "First name"
 #~ msgstr "First name"
 
-#: src/blocks/form-dialog.tsx:133
-#: src/blocks/form.tsx:132
-#: src/blocks/form-drawer.tsx:51
+#: src/routes/form-dialog.dialog.tsx:74
+#: src/routes/form-drawer.drawer.tsx:76
+#: src/routes/form-sheet.sheet.tsx:76
+#: src/routes/form.tsx:69
 msgid "First Name"
 msgstr "First Name"
 
-#: src/blocks/form-dialog.tsx:35
-#: src/blocks/form.tsx:45
+#: src/hooks/use-suspense-update-user-form-options.ts:32
 msgid "First name must be 64 characters or fewer."
 msgstr "First name must be 64 characters or fewer."
 
-#: src/blocks/form-dialog.tsx:263
-#: src/blocks/form.tsx:262
-#: src/blocks/form-drawer.tsx:184
+#: src/routes/form-dialog.dialog.tsx:257
+#: src/routes/form-drawer.drawer.tsx:265
+#: src/routes/form-sheet.sheet.tsx:265
+#: src/routes/form.tsx:258
 msgid "I accept the terms and conditions"
 msgstr "I accept the terms and conditions"
 
-#: src/components/tampin/ui/number-input.tsx:112
+#: src/components/tampin/ui/number-input.tsx:697
 msgid "Increase"
 msgstr "Increase"
 
@@ -227,14 +235,14 @@ msgstr "Increase"
 #~ msgid "Last name"
 #~ msgstr "Last name"
 
-#: src/blocks/form-dialog.tsx:147
-#: src/blocks/form.tsx:146
-#: src/blocks/form-drawer.tsx:65
+#: src/routes/form-dialog.dialog.tsx:88
+#: src/routes/form-drawer.drawer.tsx:90
+#: src/routes/form-sheet.sheet.tsx:90
+#: src/routes/form.tsx:83
 msgid "Last Name"
 msgstr "Last Name"
 
-#: src/blocks/form-dialog.tsx:38
-#: src/blocks/form.tsx:48
+#: src/hooks/use-suspense-update-user-form-options.ts:35
 msgid "Last name must be 64 characters or fewer."
 msgstr "Last name must be 64 characters or fewer."
 
@@ -242,73 +250,126 @@ msgstr "Last name must be 64 characters or fewer."
 #~ msgid "Lookup ID"
 #~ msgstr "Lookup ID"
 
+#: src/routes/form-dialog.dialog.tsx:235
+#: src/routes/form-drawer.drawer.tsx:240
+#: src/routes/form-sheet.sheet.tsx:240
+#: src/routes/form.tsx:233
+msgid "Notification topics"
+msgstr "Notification topics"
+
+#: src/hooks/use-suspense-update-user-form-options.ts:48
+msgid "Notification topics must be unique."
+msgstr "Notification topics must be unique."
+
 #. js-lingui-explicit-id
 #: node_modules/.pnpm/@protovalidate-extensions+protovalidate-lingui@1.3.0_@bufbuild+protobuf@2.17.0_@bufbuil_7560779c38aedac9a9b7ab36124fefd7/node_modules/@protovalidate-extensions/protovalidate-lingui/dist/messages.js:3
 msgid "protovalidate.expected_object"
 msgstr "Please provide a valid value."
 
-#: src/blocks/toggle-dialog.tsx:114
+#: src/routes/form-dialog.dialog.tsx:215
+#: src/routes/form-drawer.drawer.tsx:220
+#: src/routes/form-sheet.sheet.tsx:220
+#: src/routes/form.tsx:213
+msgid "Preferred contact method"
+msgstr "Preferred contact method"
+
+#: src/routes/form-dialog.dialog.tsx:36
+#: src/routes/form-drawer.drawer.tsx:37
+#: src/routes/form-sheet.sheet.tsx:37
+#: src/routes/form.tsx:44
+msgid "Product updates"
+msgstr "Product updates"
+
+#: src/routes/toggle-dialog.dialog.tsx:65
 msgid "Remove verification"
 msgstr "Remove verification"
 
-#: src/blocks/toggle-dialog.tsx:94
+#: src/routes/toggle-dialog.dialog.tsx:45
 msgid "Remove verification?"
 msgstr "Remove verification?"
 
-#: src/blocks/form.tsx:273
+#: src/routes/form.tsx:269
 msgid "Reset"
 msgstr "Reset"
 
-#: src/blocks/form-dialog.tsx:180
-#: src/blocks/form.tsx:179
-#: src/blocks/form-drawer.tsx:98
+#: src/routes/form-dialog.dialog.tsx:121
+#: src/routes/form-drawer.drawer.tsx:123
+#: src/routes/form-sheet.sheet.tsx:123
+#: src/routes/form.tsx:116
 msgid "Role"
 msgstr "Role"
 
-#: src/blocks/form-dialog.tsx:223
-#: src/blocks/form.tsx:222
-#: src/blocks/form-drawer.tsx:141
+#: src/routes/form-dialog.dialog.tsx:164
+#: src/routes/form-drawer.drawer.tsx:166
+#: src/routes/form-sheet.sheet.tsx:166
+#: src/routes/form.tsx:159
 msgid "Savings Amount"
 msgstr "Savings Amount"
 
 #: src/blocks/form.tsx:41
-msgid "Savings amount must be zero or greater."
-msgstr "Savings amount must be zero or greater."
+#~ msgid "Savings amount must be zero or greater."
+#~ msgstr "Savings amount must be zero or greater."
 
 #: src/routes/index.tsx:42
 #~ msgid "Searching…"
 #~ msgstr "Searching…"
 
-#: src/blocks/form-dialog.tsx:184
-#: src/blocks/form.tsx:183
-#: src/blocks/form-drawer.tsx:102
+#: src/routes/form-dialog.dialog.tsx:37
+#: src/routes/form-drawer.drawer.tsx:38
+#: src/routes/form-sheet.sheet.tsx:38
+#: src/routes/form.tsx:45
+msgid "Security alerts"
+msgstr "Security alerts"
+
+#: src/routes/form-dialog.dialog.tsx:125
+#: src/routes/form-drawer.drawer.tsx:127
+#: src/routes/form-sheet.sheet.tsx:127
+#: src/routes/form.tsx:120
 msgid "Select a role"
 msgstr "Select a role"
 
-#: src/blocks/form-dialog.tsx:41
-#: src/blocks/form-dialog.tsx:42
-#: src/blocks/form.tsx:51
-#: src/blocks/form.tsx:52
+#: src/hooks/use-suspense-update-user-form-options.ts:42
+#: src/hooks/use-suspense-update-user-form-options.ts:43
+msgid "Select a valid contact method."
+msgstr "Select a valid contact method."
+
+#: src/hooks/use-suspense-update-user-form-options.ts:38
+#: src/hooks/use-suspense-update-user-form-options.ts:39
 msgid "Select a valid role."
 msgstr "Select a valid role."
+
+#: src/hooks/use-suspense-update-user-form-options.ts:48
+#~ msgid "Select at least one notification topic."
+#~ msgstr "Select at least one notification topic."
+
+#: src/hooks/use-suspense-update-user-form-options.ts:46
+#: src/hooks/use-suspense-update-user-form-options.ts:47
+msgid "Select valid notification topics."
+msgstr "Select valid notification topics."
+
+#: src/routes/form-dialog.dialog.tsx:33
+#: src/routes/form-drawer.drawer.tsx:34
+#: src/routes/form-sheet.sheet.tsx:34
+#: src/routes/form.tsx:41
+msgid "SMS"
+msgstr "SMS"
 
 #: src/routes/__root.tsx:41
 msgid "The requested page could not be found."
 msgstr "The requested page could not be found."
 
-#: src/blocks/form-dialog.tsx:26
-#: src/blocks/form.tsx:33
-#: src/blocks/toggle-dialog.tsx:24
+#. js-lingui-explicit-id
+#: src/proto/acme/user/v1/user_service_lingui.ts:11
+msgid "update_user_id_pattern"
+msgstr "The user ID must be a valid lookup ID."
+
+#: src/hooks/use-suspense-toggle-user-verification-form-options.ts:22
+#: src/hooks/use-suspense-update-user-form-options.ts:23
 msgid "The user ID must be a valid lookup ID."
 msgstr "The user ID must be a valid lookup ID."
 
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:11
-msgid "update_user_id_pattern"
-msgstr "The user ID must be a valid lookup ID."
-
-#. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:8
+#: src/proto/acme/user/v1/user_service_lingui.ts:8
 msgid "create_user_id_uuid"
 msgstr "The user ID must be a valid UUID."
 
@@ -320,16 +381,17 @@ msgstr "The user ID must be a valid UUID."
 #~ msgid "This action cannot be undone. This will permanently delete your account and remove your data from our servers."
 #~ msgstr "This action cannot be undone. This will permanently delete your account and remove your data from our servers."
 
-#: src/blocks/toggle-dialog.tsx:101
+#: src/routes/toggle-dialog.dialog.tsx:52
 msgid "This will mark the user as unverified."
 msgstr "This will mark the user as unverified."
 
-#: src/blocks/toggle-dialog.tsx:99
+#: src/routes/toggle-dialog.dialog.tsx:50
 msgid "This will mark the user as verified."
 msgstr "This will mark the user as verified."
 
-#: src/blocks/form-dialog.tsx:124
-#: src/blocks/form-drawer.tsx:41
+#: src/routes/form-dialog.dialog.tsx:65
+#: src/routes/form-drawer.drawer.tsx:66
+#: src/routes/form-sheet.sheet.tsx:66
 msgid "This will update the user's information."
 msgstr "This will update the user's information."
 
@@ -337,29 +399,34 @@ msgstr "This will update the user's information."
 msgid "Toggle"
 msgstr "Toggle"
 
-#: src/blocks/form-dialog.tsx:276
-#: src/blocks/form.tsx:276
-#: src/blocks/form-drawer.tsx:198
+#: src/routes/form-dialog.dialog.tsx:270
+#: src/routes/form-drawer.drawer.tsx:279
+#: src/routes/form-sheet.sheet.tsx:279
+#: src/routes/form.tsx:272
 msgid "Update"
 msgstr "Update"
 
-#: src/blocks/form-dialog.tsx:121
-#: src/blocks/form-drawer.tsx:38
+#: src/routes/form-dialog.dialog.tsx:62
+#: src/routes/form-drawer.drawer.tsx:63
+#: src/routes/form-sheet.sheet.tsx:63
 msgid "Update user"
 msgstr "Update user"
 
-#: src/blocks/form-dialog.tsx:137
-#: src/blocks/form-dialog.tsx:151
-#: src/blocks/form.tsx:136
-#: src/blocks/form.tsx:150
-#: src/blocks/form-drawer.tsx:55
-#: src/blocks/form-drawer.tsx:69
+#: src/routes/form-dialog.dialog.tsx:78
+#: src/routes/form-dialog.dialog.tsx:92
+#: src/routes/form-drawer.drawer.tsx:80
+#: src/routes/form-drawer.drawer.tsx:94
+#: src/routes/form-sheet.sheet.tsx:80
+#: src/routes/form-sheet.sheet.tsx:94
+#: src/routes/form.tsx:73
+#: src/routes/form.tsx:87
 msgid "Use up to 64 characters."
 msgstr "Use up to 64 characters."
 
-#: src/blocks/form-dialog.tsx:56
-#: src/blocks/form.tsx:64
-#: src/blocks/form-drawer.tsx:15
+#: src/routes/form-dialog.dialog.tsx:29
+#: src/routes/form-drawer.drawer.tsx:30
+#: src/routes/form-sheet.sheet.tsx:30
+#: src/routes/form.tsx:37
 msgid "User"
 msgstr "User"
 
@@ -368,7 +435,7 @@ msgstr "User"
 #~ msgstr "User ID (UUID)"
 
 #. js-lingui-explicit-id
-#: src/blocks/proto/acme/user/v1/user_service_lingui.ts:12
+#: src/proto/acme/user/v1/user_service_lingui.ts:12
 msgid "update_user_id_required"
 msgstr "User ID is required for updates"
 
@@ -381,11 +448,11 @@ msgstr "User ID is required for updates"
 msgid "protovalidate.compilation_error"
 msgstr "Validation is unavailable. Please try again later."
 
-#: src/blocks/toggle-dialog.tsx:112
+#: src/routes/toggle-dialog.dialog.tsx:63
 msgid "Verify"
 msgstr "Verify"
 
-#: src/blocks/toggle-dialog.tsx:92
+#: src/routes/toggle-dialog.dialog.tsx:43
 msgid "Verify user?"
 msgstr "Verify user?"
 
@@ -394,8 +461,16 @@ msgstr "Verify user?"
 msgid "protovalidate.runtime_error"
 msgstr "We couldn't validate this value. Please try again."
 
-#: src/blocks/form-dialog.tsx:208
-#: src/blocks/form.tsx:207
-#: src/blocks/form-drawer.tsx:126
+#: src/routes/form-dialog.dialog.tsx:38
+#: src/routes/form-drawer.drawer.tsx:39
+#: src/routes/form-sheet.sheet.tsx:39
+#: src/routes/form.tsx:46
+msgid "Weekly digest"
+msgstr "Weekly digest"
+
+#: src/routes/form-dialog.dialog.tsx:149
+#: src/routes/form-drawer.drawer.tsx:151
+#: src/routes/form-sheet.sheet.tsx:151
+#: src/routes/form.tsx:144
 msgid "years old"
 msgstr "years old"

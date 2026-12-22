@@ -19,6 +19,14 @@ const lazyCheckbox = lazyComponents(
   () => import("@/components/tampin/ui/checkbox"),
 );
 
+const lazyCheckboxGroup = lazyComponents(
+  () => import("@/components/tampin/ui/checkbox-group"),
+);
+
+const lazyRadioGroup = lazyComponents(
+  () => import("@/components/tampin/ui/radio-group"),
+);
+
 const lazySwitch = lazyComponents(
   () => import("@/components/tampin/ui/switch"),
 );
@@ -47,6 +55,12 @@ export const {
   formContext,
   fieldComponents: {
     Checkbox: lazyCheckbox("Checkbox"),
+    CheckboxGroup: lazyCheckboxGroup("CheckboxGroup"),
+    CheckboxGroupItem: lazyCheckboxGroup("CheckboxGroupItem"),
+    CheckboxGroupLabel: lazyCheckboxGroup("CheckboxGroupLabel"),
+    RadioGroup: lazyRadioGroup("RadioGroup"),
+    RadioGroupItem: lazyRadioGroup("RadioGroupItem"),
+    RadioGroupLabel: lazyRadioGroup("RadioGroupLabel"),
     Switch: lazySwitch("Switch"),
     Select: lazySelect("Select"),
     SelectContent: lazySelect("SelectContent"),

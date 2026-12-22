@@ -84,6 +84,15 @@ export type ValidationMessagesByType = {
     "acceptTermsCondition"?: {
       "bool.const"?: MessageDescriptor;
     };
+    "contactMethod"?: {
+      "enum.defined_only"?: MessageDescriptor;
+      "enum.not_in"?: MessageDescriptor;
+    };
+    "notificationTopics"?: {
+      "enum.defined_only"?: MessageDescriptor;
+      "enum.not_in"?: MessageDescriptor;
+      "repeated.unique"?: MessageDescriptor;
+    };
   };
 };
 

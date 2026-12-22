@@ -7,7 +7,7 @@
       "name": "form-base",
       "type": "registry:component",
       "title": "Base form",
-      "description": "TanStack Form hooks with text and number inputs, input groups, checkboxes, switches, selects, textareas, field layouts, submission controls and localized validation errors.",
+      "description": "TanStack Form hooks with text and number inputs, input groups, checkboxes, radio groups, switches, selects, textareas, field layouts, submission controls and localized validation errors.",
       "dependencies": [
         "@bufbuild/protobuf",
         "@bufbuild/protovalidate",
@@ -30,6 +30,7 @@
         "field",
         "input",
         "input-group",
+        "radio-group",
         "select",
         "spinner",
         "switch",
@@ -45,6 +46,11 @@
           "path": "src/components/tampin/ui/checkbox.tsx",
           "type": "registry:component",
           "target": "@components/tampin/ui/checkbox.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/checkbox-group.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/checkbox-group.tsx"
         },
         {
           "path": "src/components/tampin/ui/context.tsx",
@@ -75,6 +81,11 @@
           "path": "src/components/tampin/ui/number-input.tsx",
           "type": "registry:component",
           "target": "@components/tampin/ui/number-input.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/radio-group.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/radio-group.tsx"
         },
         {
           "path": "src/components/tampin/ui/select.tsx",

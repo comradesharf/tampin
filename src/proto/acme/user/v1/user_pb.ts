@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file acme/user/v1/user.proto.
  */
 export const file_acme_user_v1_user: GenFile = /*@__PURE__*/
-  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxIrwCCgRVc2VyEgoKAmlkGAEgASgJEhUKA2FnZRgCIAEoDUIIukgFKgMYlgESDQoFZW1haWwYAyABKAkSGwoKZmlyc3RfbmFtZRgEIAEoCUIHukgEcgIYQBIaCglsYXN0X25hbWUYBSABKAlCB7pIBHICGEASEwoLaXNfdmVyaWZpZWQYBiABKAgSHQoLZGVzY3JpcHRpb24YByABKAlCCLpIBXIDGOgHEiYKDnNhdmluZ3NfYW1vdW50GAggASgBQg66SAsSCSkAAAAAAAAAABIsCgRyb2xlGAkgASgOMhIuYWNtZS51c2VyLnYxLlJvbGVCCrpIB4IBBBABIAASFgoOYWxsb3dfZGVsZXRpb24YCyABKAgSJwoWYWNjZXB0X3Rlcm1zX2NvbmRpdGlvbhgKIAEoCEIHukgEagIIASo7CgRSb2xlEhQKEFJPTEVfVU5TUEVDSUZJRUQQABIOCgpST0xFX0FETUlOEAESDQoJUk9MRV9VU0VSEAJiCGVkaXRpb25zcOkH", [file_buf_validate_validate]);
+  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxIs4DCgRVc2VyEgoKAmlkGAEgASgJEhUKA2FnZRgCIAEoDUIIukgFKgMYlgESDQoFZW1haWwYAyABKAkSGwoKZmlyc3RfbmFtZRgEIAEoCUIHukgEcgIYQBIaCglsYXN0X25hbWUYBSABKAlCB7pIBHICGEASEwoLaXNfdmVyaWZpZWQYBiABKAgSHQoLZGVzY3JpcHRpb24YByABKAlCCLpIBXIDGOgHEiYKDnNhdmluZ3NfYW1vdW50GAggASgBQg66SAsSCSkAAAAAAAAAABIsCgRyb2xlGAkgASgOMhIuYWNtZS51c2VyLnYxLlJvbGVCCrpIB4IBBBABIAASFgoOYWxsb3dfZGVsZXRpb24YCyABKAgSJwoWYWNjZXB0X3Rlcm1zX2NvbmRpdGlvbhgKIAEoCEIHukgEagIIARI/Cg5jb250YWN0X21ldGhvZBgMIAEoDjIbLmFjbWUudXNlci52MS5Db250YWN0TWV0aG9kQgq6SAeCAQQQASAAEk8KE25vdGlmaWNhdGlvbl90b3BpY3MYDSADKA4yHy5hY21lLnVzZXIudjEuTm90aWZpY2F0aW9uVG9waWNCEbpIDpIBCxgBIgeCAQQQASAAKjsKBFJvbGUSFAoQUk9MRV9VTlNQRUNJRklFRBAAEg4KClJPTEVfQURNSU4QARINCglST0xFX1VTRVIQAiphCg1Db250YWN0TWV0aG9kEh4KGkNPTlRBQ1RfTUVUSE9EX1VOU1BFQ0lGSUVEEAASGAoUQ09OVEFDVF9NRVRIT0RfRU1BSUwQARIWChJDT05UQUNUX01FVEhPRF9TTVMQAiqtAQoRTm90aWZpY2F0aW9uVG9waWMSIgoeTk9USUZJQ0FUSU9OX1RPUElDX1VOU1BFQ0lGSUVEEAASJgoiTk9USUZJQ0FUSU9OX1RPUElDX1BST0RVQ1RfVVBEQVRFUxABEiYKIk5PVElGSUNBVElPTl9UT1BJQ19TRUNVUklUWV9BTEVSVFMQAhIkCiBOT1RJRklDQVRJT05fVE9QSUNfV0VFS0xZX0RJR0VTVBADYghlZGl0aW9uc3DpBw", [file_buf_validate_validate]);
 
 /**
  * @generated from message acme.user.v1.User
@@ -71,6 +71,16 @@ export type User = Message<"acme.user.v1.User"> & {
    * @generated from field: bool accept_terms_condition = 10;
    */
   acceptTermsCondition: boolean;
+
+  /**
+   * @generated from field: acme.user.v1.ContactMethod contact_method = 12;
+   */
+  contactMethod: ContactMethod;
+
+  /**
+   * @generated from field: repeated acme.user.v1.NotificationTopic notification_topics = 13;
+   */
+  notificationTopics: NotificationTopic[];
 };
 
 /**
@@ -105,4 +115,61 @@ export enum Role {
  */
 export const RoleSchema: GenEnum<Role> = /*@__PURE__*/
   enumDesc(file_acme_user_v1_user, 0);
+
+/**
+ * @generated from enum acme.user.v1.ContactMethod
+ */
+export enum ContactMethod {
+  /**
+   * @generated from enum value: CONTACT_METHOD_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: CONTACT_METHOD_EMAIL = 1;
+   */
+  EMAIL = 1,
+
+  /**
+   * @generated from enum value: CONTACT_METHOD_SMS = 2;
+   */
+  SMS = 2,
+}
+
+/**
+ * Describes the enum acme.user.v1.ContactMethod.
+ */
+export const ContactMethodSchema: GenEnum<ContactMethod> = /*@__PURE__*/
+  enumDesc(file_acme_user_v1_user, 1);
+
+/**
+ * @generated from enum acme.user.v1.NotificationTopic
+ */
+export enum NotificationTopic {
+  /**
+   * @generated from enum value: NOTIFICATION_TOPIC_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: NOTIFICATION_TOPIC_PRODUCT_UPDATES = 1;
+   */
+  PRODUCT_UPDATES = 1,
+
+  /**
+   * @generated from enum value: NOTIFICATION_TOPIC_SECURITY_ALERTS = 2;
+   */
+  SECURITY_ALERTS = 2,
+
+  /**
+   * @generated from enum value: NOTIFICATION_TOPIC_WEEKLY_DIGEST = 3;
+   */
+  WEEKLY_DIGEST = 3,
+}
+
+/**
+ * Describes the enum acme.user.v1.NotificationTopic.
+ */
+export const NotificationTopicSchema: GenEnum<NotificationTopic> = /*@__PURE__*/
+  enumDesc(file_acme_user_v1_user, 2);
 

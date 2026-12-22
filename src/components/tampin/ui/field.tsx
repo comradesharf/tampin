@@ -74,14 +74,12 @@ function FieldError() {
 
   return (
     <UIField.FieldError
-      errors={errors.map((error) =>
-        error
-          ? {
-              ...error,
-              message: error.message ? i18n._(error.message) : undefined,
-            }
-          : error,
-      )}
+      errors={errors.map((error) => {
+        if (typeof error === "string") {
+          return { message: error };
+        }
+        return error?.message ? { message: i18n._(error.message) } : undefined;
+      })}
     />
   );
 }

@@ -4,7 +4,7 @@ import {
   UpdateUserRequestSchema,
   UserService,
 } from "@/proto/acme/user/v1/user_service_pb";
-import { Role } from "@/proto/acme/user/v1/user_pb";
+import { ContactMethod, Role } from "@/proto/acme/user/v1/user_pb";
 import { createMutationFormOptions } from "@/components/tampin/forms/mutation";
 import type { UpdateUserRequestMessages } from "@/proto/acme/user/v1/user_service_lingui";
 import { msg } from "@lingui/core/macro";
@@ -38,6 +38,15 @@ const messages: UpdateUserRequestMessages = {
         "enum.defined_only": msg`Select a valid role.`,
         "enum.not_in": msg`Select a valid role.`,
       },
+      contactMethod: {
+        "enum.defined_only": msg`Select a valid contact method.`,
+        "enum.not_in": msg`Select a valid contact method.`,
+      },
+      notificationTopics: {
+        "enum.defined_only": msg`Select valid notification topics.`,
+        "enum.not_in": msg`Select valid notification topics.`,
+        "repeated.unique": msg`Notification topics must be unique.`,
+      },
     },
   },
 };
@@ -61,6 +70,8 @@ export function useSuspenseUpdateUserFormOptions(
             email: user.email,
             // SSR serialization drops inherited protobuf defaults.
             role: user.role ?? Role.UNSPECIFIED,
+            contactMethod: user.contactMethod ?? ContactMethod.UNSPECIFIED,
+            notificationTopics: user.notificationTopics ?? [],
             age: user.age ?? 0,
             savingsAmount: user.savingsAmount ?? 0,
             description: user.description,

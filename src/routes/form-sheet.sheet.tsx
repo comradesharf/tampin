@@ -1,7 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { loadUser } from "@/loader/loadUser";
 import { Button } from "@/components/ui/button";
-import { Role } from "@/proto/acme/user/v1/user_pb";
+import {
+  ContactMethod,
+  NotificationTopic,
+  Role,
+} from "@/proto/acme/user/v1/user_pb";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { MailIcon } from "lucide-react";
 import { useSuspenseUpdateUserFormOptions } from "@/hooks/use-suspense-update-user-form-options";
@@ -24,6 +28,15 @@ function RouteComponent() {
   const roleItems = [
     { value: Role.ADMIN, label: t`Admin` },
     { value: Role.USER, label: t`User` },
+  ];
+  const contactMethodItems = [
+    { value: ContactMethod.EMAIL, label: t`Email` },
+    { value: ContactMethod.SMS, label: t`SMS` },
+  ];
+  const notificationTopicItems = [
+    { value: NotificationTopic.PRODUCT_UPDATES, label: t`Product updates` },
+    { value: NotificationTopic.SECURITY_ALERTS, label: t`Security alerts` },
+    { value: NotificationTopic.WEEKLY_DIGEST, label: t`Weekly digest` },
   ];
   const formOptions = useSuspenseUpdateUserFormOptions({
     id: "user_00000000000000000000000000",
@@ -198,6 +211,46 @@ function RouteComponent() {
                       <field.FieldError />
                     </field.FieldContent>
                   </field.Field>
+                )}
+              </form.AppField>
+              <form.AppField name="user.contactMethod">
+                {(field) => (
+                  <form.FieldSet className="col-span-full">
+                    <form.FieldLegend variant="label">
+                      <Trans>Preferred contact method</Trans>
+                    </form.FieldLegend>
+                    <field.RadioGroup>
+                      {contactMethodItems.map(({ value, label }) => (
+                        <field.Field key={value} orientation="horizontal">
+                          <field.RadioGroupItem value={value} />
+                          <field.RadioGroupLabel value={value}>
+                            {label}
+                          </field.RadioGroupLabel>
+                        </field.Field>
+                      ))}
+                    </field.RadioGroup>
+                    <field.FieldError />
+                  </form.FieldSet>
+                )}
+              </form.AppField>
+              <form.AppField name="user.notificationTopics">
+                {(field) => (
+                  <form.FieldSet className="col-span-full">
+                    <form.FieldLegend variant="label">
+                      <Trans>Notification topics</Trans>
+                    </form.FieldLegend>
+                    <field.CheckboxGroup>
+                      {notificationTopicItems.map(({ value, label }) => (
+                        <field.Field key={value} orientation="horizontal">
+                          <field.CheckboxGroupItem value={value} />
+                          <field.CheckboxGroupLabel value={value}>
+                            {label}
+                          </field.CheckboxGroupLabel>
+                        </field.Field>
+                      ))}
+                    </field.CheckboxGroup>
+                    <field.FieldError />
+                  </form.FieldSet>
                 )}
               </form.AppField>
               <form.AppField name="user.acceptTermsCondition">

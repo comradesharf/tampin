@@ -1,5 +1,9 @@
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
-import { Role } from "@/proto/acme/user/v1/user_pb";
+import {
+  ContactMethod,
+  NotificationTopic,
+  Role,
+} from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 
 export const sampleLookupId = "user_00000000000000000000000000";
@@ -11,6 +15,8 @@ export function createMockTransport() {
     lastName: "Lee",
     email: "alex@example.com",
     role: Role.USER,
+    contactMethod: ContactMethod.EMAIL,
+    notificationTopics: [NotificationTopic.SECURITY_ALERTS],
     isVerified: false,
     allowDeletion: false,
     acceptTermsCondition: false,
@@ -41,6 +47,15 @@ export function createMockTransport() {
         }
         if (changes.role !== undefined && changes.role !== Role.UNSPECIFIED) {
           user.role = changes.role;
+        }
+        if (
+          changes.contactMethod !== undefined &&
+          changes.contactMethod !== ContactMethod.UNSPECIFIED
+        ) {
+          user.contactMethod = changes.contactMethod;
+        }
+        if (changes.notificationTopics !== undefined) {
+          user.notificationTopics = changes.notificationTopics;
         }
         if (changes.savingsAmount !== undefined) {
           user.savingsAmount = changes.savingsAmount;

@@ -1,6 +1,10 @@
 import { Code, createClient } from "@connectrpc/connect";
 import { expect, test } from "@rstest/core";
-import { Role } from "@/proto/acme/user/v1/user_pb";
+import {
+  ContactMethod,
+  NotificationTopic,
+  Role,
+} from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 import { createMockTransport, sampleLookupId } from "./mock-transport";
 
@@ -26,10 +30,17 @@ test("verification, deletion permission, role, and savings updates stay local to
   const lookup = { id: sampleLookupId };
   const { user } = await client.getUser(lookup);
   expect(user?.role).toBe(Role.USER);
+  expect(user?.contactMethod).toBe(ContactMethod.EMAIL);
+  expect(user?.notificationTopics).toEqual([NotificationTopic.SECURITY_ALERTS]);
   await client.updateUser({
     user: {
       id: user?.id,
       role: Role.ADMIN,
+      contactMethod: ContactMethod.SMS,
+      notificationTopics: [
+        NotificationTopic.PRODUCT_UPDATES,
+        NotificationTopic.WEEKLY_DIGEST,
+      ],
       isVerified: true,
       allowDeletion: true,
       savingsAmount: 1234.56,
@@ -37,6 +48,11 @@ test("verification, deletion permission, role, and savings updates stay local to
   });
   const updated = (await client.getUser(lookup)).user;
   expect(updated?.role).toBe(Role.ADMIN);
+  expect(updated?.contactMethod).toBe(ContactMethod.SMS);
+  expect(updated?.notificationTopics).toEqual([
+    NotificationTopic.PRODUCT_UPDATES,
+    NotificationTopic.WEEKLY_DIGEST,
+  ]);
   expect(updated?.isVerified).toBe(true);
   expect(updated?.allowDeletion).toBe(true);
   await client.updateUser({
@@ -48,6 +64,10 @@ test("verification, deletion permission, role, and savings updates stay local to
   const other = createClient(UserService, createMockTransport());
   const original = (await other.getUser(lookup)).user;
   expect(original?.role).toBe(Role.USER);
+  expect(original?.contactMethod).toBe(ContactMethod.EMAIL);
+  expect(original?.notificationTopics).toEqual([
+    NotificationTopic.SECURITY_ALERTS,
+  ]);
   expect(original?.isVerified).toBe(false);
   expect(original?.allowDeletion).toBe(false);
   expect(original?.savingsAmount).toBe(0);
