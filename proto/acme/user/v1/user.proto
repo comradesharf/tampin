@@ -23,6 +23,13 @@ enum NotificationTopic {
   NOTIFICATION_TOPIC_WEEKLY_DIGEST = 3;
 }
 
+enum NotificationChannel {
+  NOTIFICATION_CHANNEL_UNSPECIFIED = 0;
+  NOTIFICATION_CHANNEL_EMAIL = 1;
+  NOTIFICATION_CHANNEL_SMS = 2;
+  NOTIFICATION_CHANNEL_PUSH = 3;
+}
+
 message User {
   string id = 1;
   uint32 age = 2 [(buf.validate.field).uint32.lte = 150];
@@ -43,6 +50,16 @@ message User {
     not_in: [0]
   }];
   repeated NotificationTopic notification_topics = 13 [(buf.validate.field).repeated = {
+    unique: true
+    items: {
+      enum: {
+        defined_only: true
+        not_in: [0]
+      }
+    }
+  }];
+  bool is_pinned = 14;
+  repeated NotificationChannel notification_channels = 15 [(buf.validate.field).repeated = {
     unique: true
     items: {
       enum: {

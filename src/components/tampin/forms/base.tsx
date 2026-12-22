@@ -31,6 +31,14 @@ const lazySwitch = lazyComponents(
   () => import("@/components/tampin/ui/switch"),
 );
 
+const lazyToggle = lazyComponents(
+  () => import("@/components/tampin/ui/toggle"),
+);
+
+const lazyToggleGroup = lazyComponents(
+  () => import("@/components/tampin/ui/toggle-group"),
+);
+
 const lazyField = lazyComponents(() => import("@/components/tampin/ui/field"));
 const lazyForm = lazyComponents(() => import("@/components/tampin/ui/form"));
 const lazyInputGroup = lazyComponents(
@@ -62,6 +70,9 @@ export const {
     RadioGroupItem: lazyRadioGroup("RadioGroupItem"),
     RadioGroupLabel: lazyRadioGroup("RadioGroupLabel"),
     Switch: lazySwitch("Switch"),
+    Toggle: lazyToggle("Toggle"),
+    ToggleGroup: lazyToggleGroup("ToggleGroup"),
+    ToggleGroupItem: lazyToggleGroup("ToggleGroupItem"),
     Select: lazySelect("Select"),
     SelectContent: lazySelect("SelectContent"),
     SelectGroup: lazySelect("SelectGroup"),

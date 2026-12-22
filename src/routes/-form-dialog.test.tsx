@@ -7,6 +7,7 @@ import { screen } from "@testing-library/react";
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
 import {
   ContactMethod,
+  NotificationChannel,
   NotificationTopic,
   Role,
 } from "@/proto/acme/user/v1/user_pb";
@@ -501,6 +502,44 @@ describe.each([
       await expect.poll(() => values).toEqual([!allowDeletion]);
     },
   );
+
+  test("toggles notification channels and pin user and submits them", async () => {
+    const channels: NotificationChannel[][] = [];
+    const pinned: boolean[] = [];
+    const transport = createRouterTransport((router) => {
+      router.service(UserService, {
+        getUser: ({ id }) => ({
+          user: {
+            id,
+            email: "alex@example.com",
+            acceptTermsCondition: true,
+            role: Role.USER,
+            contactMethod: ContactMethod.EMAIL,
+            notificationTopics: [NotificationTopic.SECURITY_ALERTS],
+            notificationChannels: [NotificationChannel.EMAIL],
+            isPinned: false,
+          },
+        }),
+        updateUser: ({ user }) => {
+          channels.push(user!.notificationChannels);
+          pinned.push(user!.isPinned);
+          return { user };
+        },
+      });
+    });
+    const dialog = renderDialog(transport);
+    const pushChannel = dialog.getByRole("button", { name: "Push" });
+    const pinUser = dialog.getByRole("button", { name: "Pin user" });
+    await pushChannel.click();
+    await expect.element(pushChannel).toHaveAttribute("aria-pressed", "true");
+    await pinUser.click();
+    await expect.element(pinUser).toHaveAttribute("aria-pressed", "true");
+    await dialog.getByRole("button", { name: "Update" }).click();
+    await expect
+      .poll(() => channels)
+      .toEqual([[NotificationChannel.EMAIL, NotificationChannel.PUSH]]);
+    await expect.poll(() => pinned).toEqual([true]);
+  });
 
   test("returns home on cancel", async () => {
     const dialog = renderDialog();

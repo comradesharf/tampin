@@ -1,6 +1,7 @@
 import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
 import {
   ContactMethod,
+  NotificationChannel,
   NotificationTopic,
   Role,
 } from "@/proto/acme/user/v1/user_pb";
@@ -17,7 +18,9 @@ export function createMockTransport() {
     role: Role.USER,
     contactMethod: ContactMethod.EMAIL,
     notificationTopics: [NotificationTopic.SECURITY_ALERTS],
+    notificationChannels: [NotificationChannel.EMAIL],
     isVerified: false,
+    isPinned: false,
     allowDeletion: false,
     acceptTermsCondition: false,
     savingsAmount: 0,
@@ -39,6 +42,9 @@ export function createMockTransport() {
           throw new ConnectError("User not found", Code.NotFound);
         }
         user.isVerified = changes.isVerified;
+        if (changes.isPinned !== undefined) {
+          user.isPinned = changes.isPinned;
+        }
         if (changes.allowDeletion !== undefined) {
           user.allowDeletion = changes.allowDeletion;
         }
@@ -56,6 +62,9 @@ export function createMockTransport() {
         }
         if (changes.notificationTopics !== undefined) {
           user.notificationTopics = changes.notificationTopics;
+        }
+        if (changes.notificationChannels !== undefined) {
+          user.notificationChannels = changes.notificationChannels;
         }
         if (changes.savingsAmount !== undefined) {
           user.savingsAmount = changes.savingsAmount;

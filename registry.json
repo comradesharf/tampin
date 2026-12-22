@@ -7,7 +7,7 @@
       "name": "form-base",
       "type": "registry:component",
       "title": "Base form",
-      "description": "TanStack Form hooks with text and number inputs, input groups, checkboxes, radio groups, switches, selects, textareas, field layouts, submission controls and localized validation errors.",
+      "description": "TanStack Form hooks with text and number inputs, input groups, checkboxes, radio groups, switches, toggles, toggle groups, selects, textareas, field layouts, submission controls and localized validation errors.",
       "dependencies": [
         "@bufbuild/protobuf",
         "@bufbuild/protovalidate",
@@ -34,7 +34,9 @@
         "select",
         "spinner",
         "switch",
-        "textarea"
+        "textarea",
+        "toggle",
+        "toggle-group"
       ],
       "files": [
         {
@@ -101,6 +103,16 @@
           "path": "src/components/tampin/ui/textarea.tsx",
           "type": "registry:component",
           "target": "@components/tampin/ui/textarea.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/toggle.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/toggle.tsx"
+        },
+        {
+          "path": "src/components/tampin/ui/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/toggle-group.tsx"
         }
       ]
     },

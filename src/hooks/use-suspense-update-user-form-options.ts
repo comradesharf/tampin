@@ -47,6 +47,11 @@ const messages: UpdateUserRequestMessages = {
         "enum.not_in": msg`Select valid notification topics.`,
         "repeated.unique": msg`Notification topics must be unique.`,
       },
+      notificationChannels: {
+        "enum.defined_only": msg`Select valid notification channels.`,
+        "enum.not_in": msg`Select valid notification channels.`,
+        "repeated.unique": msg`Notification channels must be unique.`,
+      },
     },
   },
 };
@@ -63,6 +68,7 @@ export function useSuspenseUpdateUserFormOptions(
           user: user && {
             id: user.id || undefined,
             isVerified: user.isVerified,
+            isPinned: user.isPinned ?? false,
             allowDeletion: user.allowDeletion ?? false,
             acceptTermsCondition: user.acceptTermsCondition ?? false,
             lastName: user.lastName,
@@ -72,6 +78,7 @@ export function useSuspenseUpdateUserFormOptions(
             role: user.role ?? Role.UNSPECIFIED,
             contactMethod: user.contactMethod ?? ContactMethod.UNSPECIFIED,
             notificationTopics: user.notificationTopics ?? [],
+            notificationChannels: user.notificationChannels ?? [],
             age: user.age ?? 0,
             savingsAmount: user.savingsAmount ?? 0,
             description: user.description,

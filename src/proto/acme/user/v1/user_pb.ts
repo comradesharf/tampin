@@ -11,7 +11,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file acme/user/v1/user.proto.
  */
 export const file_acme_user_v1_user: GenFile = /*@__PURE__*/
-  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxIs4DCgRVc2VyEgoKAmlkGAEgASgJEhUKA2FnZRgCIAEoDUIIukgFKgMYlgESDQoFZW1haWwYAyABKAkSGwoKZmlyc3RfbmFtZRgEIAEoCUIHukgEcgIYQBIaCglsYXN0X25hbWUYBSABKAlCB7pIBHICGEASEwoLaXNfdmVyaWZpZWQYBiABKAgSHQoLZGVzY3JpcHRpb24YByABKAlCCLpIBXIDGOgHEiYKDnNhdmluZ3NfYW1vdW50GAggASgBQg66SAsSCSkAAAAAAAAAABIsCgRyb2xlGAkgASgOMhIuYWNtZS51c2VyLnYxLlJvbGVCCrpIB4IBBBABIAASFgoOYWxsb3dfZGVsZXRpb24YCyABKAgSJwoWYWNjZXB0X3Rlcm1zX2NvbmRpdGlvbhgKIAEoCEIHukgEagIIARI/Cg5jb250YWN0X21ldGhvZBgMIAEoDjIbLmFjbWUudXNlci52MS5Db250YWN0TWV0aG9kQgq6SAeCAQQQASAAEk8KE25vdGlmaWNhdGlvbl90b3BpY3MYDSADKA4yHy5hY21lLnVzZXIudjEuTm90aWZpY2F0aW9uVG9waWNCEbpIDpIBCxgBIgeCAQQQASAAKjsKBFJvbGUSFAoQUk9MRV9VTlNQRUNJRklFRBAAEg4KClJPTEVfQURNSU4QARINCglST0xFX1VTRVIQAiphCg1Db250YWN0TWV0aG9kEh4KGkNPTlRBQ1RfTUVUSE9EX1VOU1BFQ0lGSUVEEAASGAoUQ09OVEFDVF9NRVRIT0RfRU1BSUwQARIWChJDT05UQUNUX01FVEhPRF9TTVMQAiqtAQoRTm90aWZpY2F0aW9uVG9waWMSIgoeTk9USUZJQ0FUSU9OX1RPUElDX1VOU1BFQ0lGSUVEEAASJgoiTk9USUZJQ0FUSU9OX1RPUElDX1BST0RVQ1RfVVBEQVRFUxABEiYKIk5PVElGSUNBVElPTl9UT1BJQ19TRUNVUklUWV9BTEVSVFMQAhIkCiBOT1RJRklDQVRJT05fVE9QSUNfV0VFS0xZX0RJR0VTVBADYghlZGl0aW9uc3DpBw", [file_buf_validate_validate]);
+  fileDesc("ChdhY21lL3VzZXIvdjEvdXNlci5wcm90bxIMYWNtZS51c2VyLnYxIrYECgRVc2VyEgoKAmlkGAEgASgJEhUKA2FnZRgCIAEoDUIIukgFKgMYlgESDQoFZW1haWwYAyABKAkSGwoKZmlyc3RfbmFtZRgEIAEoCUIHukgEcgIYQBIaCglsYXN0X25hbWUYBSABKAlCB7pIBHICGEASEwoLaXNfdmVyaWZpZWQYBiABKAgSHQoLZGVzY3JpcHRpb24YByABKAlCCLpIBXIDGOgHEiYKDnNhdmluZ3NfYW1vdW50GAggASgBQg66SAsSCSkAAAAAAAAAABIsCgRyb2xlGAkgASgOMhIuYWNtZS51c2VyLnYxLlJvbGVCCrpIB4IBBBABIAASFgoOYWxsb3dfZGVsZXRpb24YCyABKAgSJwoWYWNjZXB0X3Rlcm1zX2NvbmRpdGlvbhgKIAEoCEIHukgEagIIARI/Cg5jb250YWN0X21ldGhvZBgMIAEoDjIbLmFjbWUudXNlci52MS5Db250YWN0TWV0aG9kQgq6SAeCAQQQASAAEk8KE25vdGlmaWNhdGlvbl90b3BpY3MYDSADKA4yHy5hY21lLnVzZXIudjEuTm90aWZpY2F0aW9uVG9waWNCEbpIDpIBCxgBIgeCAQQQASAAEhEKCWlzX3Bpbm5lZBgOIAEoCBJTChVub3RpZmljYXRpb25fY2hhbm5lbHMYDyADKA4yIS5hY21lLnVzZXIudjEuTm90aWZpY2F0aW9uQ2hhbm5lbEIRukgOkgELGAEiB4IBBBABIAAqOwoEUm9sZRIUChBST0xFX1VOU1BFQ0lGSUVEEAASDgoKUk9MRV9BRE1JThABEg0KCVJPTEVfVVNFUhACKmEKDUNvbnRhY3RNZXRob2QSHgoaQ09OVEFDVF9NRVRIT0RfVU5TUEVDSUZJRUQQABIYChRDT05UQUNUX01FVEhPRF9FTUFJTBABEhYKEkNPTlRBQ1RfTUVUSE9EX1NNUxACKq0BChFOb3RpZmljYXRpb25Ub3BpYxIiCh5OT1RJRklDQVRJT05fVE9QSUNfVU5TUEVDSUZJRUQQABImCiJOT1RJRklDQVRJT05fVE9QSUNfUFJPRFVDVF9VUERBVEVTEAESJgoiTk9USUZJQ0FUSU9OX1RPUElDX1NFQ1VSSVRZX0FMRVJUUxACEiQKIE5PVElGSUNBVElPTl9UT1BJQ19XRUVLTFlfRElHRVNUEAMqmAEKE05vdGlmaWNhdGlvbkNoYW5uZWwSJAogTk9USUZJQ0FUSU9OX0NIQU5ORUxfVU5TUEVDSUZJRUQQABIeChpOT1RJRklDQVRJT05fQ0hBTk5FTF9FTUFJTBABEhwKGE5PVElGSUNBVElPTl9DSEFOTkVMX1NNUxACEh0KGU5PVElGSUNBVElPTl9DSEFOTkVMX1BVU0gQA2IIZWRpdGlvbnNw6Qc", [file_buf_validate_validate]);
 
 /**
  * @generated from message acme.user.v1.User
@@ -81,6 +81,16 @@ export type User = Message<"acme.user.v1.User"> & {
    * @generated from field: repeated acme.user.v1.NotificationTopic notification_topics = 13;
    */
   notificationTopics: NotificationTopic[];
+
+  /**
+   * @generated from field: bool is_pinned = 14;
+   */
+  isPinned: boolean;
+
+  /**
+   * @generated from field: repeated acme.user.v1.NotificationChannel notification_channels = 15;
+   */
+  notificationChannels: NotificationChannel[];
 };
 
 /**
@@ -172,4 +182,35 @@ export enum NotificationTopic {
  */
 export const NotificationTopicSchema: GenEnum<NotificationTopic> = /*@__PURE__*/
   enumDesc(file_acme_user_v1_user, 2);
+
+/**
+ * @generated from enum acme.user.v1.NotificationChannel
+ */
+export enum NotificationChannel {
+  /**
+   * @generated from enum value: NOTIFICATION_CHANNEL_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: NOTIFICATION_CHANNEL_EMAIL = 1;
+   */
+  EMAIL = 1,
+
+  /**
+   * @generated from enum value: NOTIFICATION_CHANNEL_SMS = 2;
+   */
+  SMS = 2,
+
+  /**
+   * @generated from enum value: NOTIFICATION_CHANNEL_PUSH = 3;
+   */
+  PUSH = 3,
+}
+
+/**
+ * Describes the enum acme.user.v1.NotificationChannel.
+ */
+export const NotificationChannelSchema: GenEnum<NotificationChannel> = /*@__PURE__*/
+  enumDesc(file_acme_user_v1_user, 3);
 

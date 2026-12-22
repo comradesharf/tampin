@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { loadUser } from "@/loader/loadUser";
 import {
   ContactMethod,
+  NotificationChannel,
   NotificationTopic,
   Role,
 } from "@/proto/acme/user/v1/user_pb";
@@ -14,7 +15,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { MailIcon } from "lucide-react";
+import { MailIcon, PinIcon } from "lucide-react";
 import { useSuspenseUpdateUserFormOptions } from "@/hooks/use-suspense-update-user-form-options";
 import { useAppForm } from "@/components/tampin/forms/base";
 
@@ -45,13 +46,18 @@ function RouteComponent() {
     { value: NotificationTopic.SECURITY_ALERTS, label: t`Security alerts` },
     { value: NotificationTopic.WEEKLY_DIGEST, label: t`Weekly digest` },
   ];
+  const notificationChannelItems = [
+    { value: NotificationChannel.EMAIL, label: t`Email` },
+    { value: NotificationChannel.SMS, label: t`SMS` },
+    { value: NotificationChannel.PUSH, label: t`Push` },
+  ];
   const formOptions = useSuspenseUpdateUserFormOptions({
     id: "user_00000000000000000000000000",
   });
   const form = useAppForm(formOptions);
 
   return (
-    <div className="flex min-h-dvh w-full items-center justify-center bg-white bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] bg-size-[20px_20px] px-2">
+    <div className="flex min-h-dvh w-full items-center justify-center bg-white bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] bg-size-[20px_20px] px-2 py-6">
       <form.AppForm>
         <form.Form className="w-full max-w-2xl">
           <Card className="w-full max-w-2xl">
@@ -61,7 +67,7 @@ function RouteComponent() {
             </CardHeader>
             <CardContent>
               <form.FormErrors />
-              <form.FieldSet className="grid md:grid-cols-2">
+              <form.FieldSet className="grid gap-4 md:grid-cols-2">
                 <form.AppField name="user.firstName">
                   {(field) => (
                     <field.Field>
@@ -69,9 +75,6 @@ function RouteComponent() {
                         <Trans>First Name</Trans>
                       </field.FieldLabel>
                       <field.Input autoFocus />
-                      <field.FieldDescription>
-                        <Trans>Use up to 64 characters.</Trans>
-                      </field.FieldDescription>
                       <field.FieldError />
                     </field.Field>
                   )}
@@ -83,9 +86,6 @@ function RouteComponent() {
                         <Trans>Last Name</Trans>
                       </field.FieldLabel>
                       <field.Input />
-                      <field.FieldDescription>
-                        <Trans>Use up to 64 characters.</Trans>
-                      </field.FieldDescription>
                       <field.FieldError />
                     </field.Field>
                   )}
@@ -145,9 +145,6 @@ function RouteComponent() {
                           </field.InputGroupText>
                         </field.InputGroupAddon>
                       </field.InputGroup>
-                      <field.FieldDescription>
-                        <Trans>Enter a whole number from 0 to 150.</Trans>
-                      </field.FieldDescription>
                       <field.FieldError />
                     </field.Field>
                   )}
@@ -169,9 +166,6 @@ function RouteComponent() {
                           style: "currency",
                         }}
                       />
-                      <field.FieldDescription>
-                        <Trans>Enter an amount of zero or greater.</Trans>
-                      </field.FieldDescription>
                       <field.FieldError />
                     </field.Field>
                   )}
@@ -183,32 +177,13 @@ function RouteComponent() {
                         <Trans>Description</Trans>
                       </field.FieldLabel>
                       <field.Textarea />
-                      <field.FieldDescription>
-                        <Trans>Enter a description.</Trans>
-                      </field.FieldDescription>
                       <field.FieldError />
-                    </field.Field>
-                  )}
-                </form.AppField>
-                <form.AppField name="user.allowDeletion">
-                  {(field) => (
-                    <field.Field
-                      className="col-span-full"
-                      orientation="horizontal"
-                    >
-                      <field.Switch />
-                      <field.FieldContent>
-                        <field.FieldLabel>
-                          <Trans>Allow deletion</Trans>
-                        </field.FieldLabel>
-                        <field.FieldError />
-                      </field.FieldContent>
                     </field.Field>
                   )}
                 </form.AppField>
                 <form.AppField name="user.contactMethod">
                   {(field) => (
-                    <form.FieldSet className="col-span-full">
+                    <form.FieldSet>
                       <form.FieldLegend variant="label">
                         <Trans>Preferred contact method</Trans>
                       </form.FieldLegend>
@@ -228,7 +203,7 @@ function RouteComponent() {
                 </form.AppField>
                 <form.AppField name="user.notificationTopics">
                   {(field) => (
-                    <form.FieldSet className="col-span-full">
+                    <form.FieldSet>
                       <form.FieldLegend variant="label">
                         <Trans>Notification topics</Trans>
                       </form.FieldLegend>
@@ -244,6 +219,48 @@ function RouteComponent() {
                       </field.CheckboxGroup>
                       <field.FieldError />
                     </form.FieldSet>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.notificationChannels">
+                  {(field) => (
+                    <form.FieldSet>
+                      <form.FieldLegend variant="label">
+                        <Trans>Notification channels</Trans>
+                      </form.FieldLegend>
+                      <field.ToggleGroup multiple variant="outline">
+                        {notificationChannelItems.map(({ value, label }) => (
+                          <field.ToggleGroupItem key={value} value={value}>
+                            {label}
+                          </field.ToggleGroupItem>
+                        ))}
+                      </field.ToggleGroup>
+                      <field.FieldError />
+                    </form.FieldSet>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.isPinned">
+                  {(field) => (
+                    <field.Field className="justify-end">
+                      <field.Toggle variant="outline" className="w-fit">
+                        <PinIcon aria-hidden="true" />
+                        <Trans>Pin user</Trans>
+                      </field.Toggle>
+                      <field.FieldError />
+                    </field.Field>
+                  )}
+                </form.AppField>
+                <form.AppField name="user.allowDeletion">
+                  {(field) => (
+                    <field.Field
+                      className="col-span-full"
+                      orientation="horizontal"
+                    >
+                      <field.Switch />
+                      <field.FieldLabel>
+                        <Trans>Allow deletion</Trans>
+                      </field.FieldLabel>
+                      <field.FieldError />
+                    </field.Field>
                   )}
                 </form.AppField>
                 <form.AppField name="user.acceptTermsCondition">

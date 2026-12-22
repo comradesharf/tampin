@@ -44,6 +44,11 @@ export type ValidationMessagesByType = {
       "enum.not_in"?: MessageDescriptor;
       "repeated.unique"?: MessageDescriptor;
     };
+    "notificationChannels"?: {
+      "enum.defined_only"?: MessageDescriptor;
+      "enum.not_in"?: MessageDescriptor;
+      "repeated.unique"?: MessageDescriptor;
+    };
   };
 };
 
