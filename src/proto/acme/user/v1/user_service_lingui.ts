@@ -45,6 +45,22 @@ export type ValidationMessagesByType = {
       "$fields"?: ValidationMessagesByType["acme.user.v1.User"];
     };
   };
+  "acme.user.v1.ListUsersRequest": {
+    "pageSize"?: {
+      "int32.gte"?: MessageDescriptor;
+    };
+    "pageToken"?: {
+      "string.max_len"?: MessageDescriptor;
+    };
+    "filter"?: {
+      "string.max_len"?: MessageDescriptor;
+    };
+  };
+  "acme.user.v1.ListUsersResponse": {
+    "users"?: {
+      "$fields"?: ValidationMessagesByType["acme.user.v1.User"];
+    };
+  };
   "acme.user.v1.UpdateUserRequest": {
     "user"?: {
       "first_name_requires_last_name"?: MessageDescriptor;
@@ -108,6 +124,10 @@ export type CreateUserResponseMessages = ValidationMessagesByType["acme.user.v1.
 export type GetUserRequestMessages = ValidationMessagesByType["acme.user.v1.GetUserRequest"];
 
 export type GetUserResponseMessages = ValidationMessagesByType["acme.user.v1.GetUserResponse"];
+
+export type ListUsersRequestMessages = ValidationMessagesByType["acme.user.v1.ListUsersRequest"];
+
+export type ListUsersResponseMessages = ValidationMessagesByType["acme.user.v1.ListUsersResponse"];
 
 export type UpdateUserRequestMessages = ValidationMessagesByType["acme.user.v1.UpdateUserRequest"];
 

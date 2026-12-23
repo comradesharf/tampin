@@ -9,6 +9,86 @@ import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 
 export const sampleLookupId = "user_00000000000000000000000000";
 
+const mockUsers = Array.from({ length: 25 }, (_, index) => {
+  const firstNames = [
+    "Alex",
+    "Maya",
+    "Liam",
+    "Sofia",
+    "Noah",
+    "Priya",
+    "Ethan",
+    "Hana",
+    "Lucas",
+    "Amir",
+  ];
+  const lastNames = [
+    "Lee",
+    "Patel",
+    "Tan",
+    "Kim",
+    "Garcia",
+    "Wong",
+    "Smith",
+    "Sato",
+    "Chen",
+    "Ramos",
+  ];
+  const firstName = firstNames[index % firstNames.length];
+  const lastName = lastNames[Math.floor(index / 2) % lastNames.length];
+  const suffix = String(index).padStart(26, "0");
+
+  return {
+    id: index === 0 ? sampleLookupId : `user_${suffix}`,
+    firstName,
+    lastName,
+    email:
+      index === 0
+        ? "alex@example.com"
+        : `${firstName.toLowerCase()}.${lastName.toLowerCase()}${index}@example.com`,
+    role: index % 4 === 0 ? Role.ADMIN : Role.USER,
+    contactMethod: index % 2 === 0 ? ContactMethod.EMAIL : ContactMethod.SMS,
+    notificationTopics: [NotificationTopic.SECURITY_ALERTS],
+    notificationChannels: [NotificationChannel.EMAIL],
+    isVerified: index % 3 !== 0,
+    isPinned: index % 5 === 0,
+    allowDeletion: false,
+    acceptTermsCondition: true,
+    savingsAmount: index === 0 ? 0 : (index + 1) * 125.5,
+    description:
+      index === 0
+        ? "This is a description."
+        : `Sample user account #${index + 1}.`,
+  };
+});
+
+function matchesFilter(
+  candidate: (typeof mockUsers)[number],
+  filter: string,
+): boolean {
+  const trimmed = filter.trim();
+  if (!trimmed) {
+    return true;
+  }
+
+  return trimmed.split(/\s+AND\s+/i).every((clause) => {
+    const normalized = clause.trim();
+    if (/^role\s*=\s*ROLE_ADMIN$/i.test(normalized)) {
+      return candidate.role === Role.ADMIN;
+    }
+    if (/^role\s*=\s*ROLE_USER$/i.test(normalized)) {
+      return candidate.role === Role.USER;
+    }
+    if (/^is_verified\s*=\s*true$/i.test(normalized)) {
+      return candidate.isVerified;
+    }
+    if (/^is_verified\s*=\s*false$/i.test(normalized)) {
+      return !candidate.isVerified;
+    }
+    return true;
+  });
+}
+
 export function createMockTransport() {
   const user = {
     id: sampleLookupId,
@@ -34,6 +114,26 @@ export function createMockTransport() {
           throw new ConnectError("User not found", Code.NotFound);
         }
         return { user };
+      },
+      async listUsers({ pageSize, pageToken, filter }) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+
+        const limit = pageSize > 0 ? pageSize : 5;
+        const offset = pageToken ? Number.parseInt(pageToken, 10) || 0 : 0;
+
+        const filtered = mockUsers
+          .filter((item) => matchesFilter(item, filter))
+          .sort(
+            (a, b) =>
+              a.email.localeCompare(b.email) || a.id.localeCompare(b.id),
+          );
+
+        const users = filtered.slice(offset, offset + limit);
+        const nextOffset = offset + limit;
+        const nextPageToken =
+          nextOffset < filtered.length ? String(nextOffset) : "";
+
+        return { users, nextPageToken };
       },
       async updateUser({ user: changes }) {
         await new Promise((resolve) => setTimeout(resolve, 5000));

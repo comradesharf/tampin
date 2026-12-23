@@ -15,7 +15,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file acme/user/v1/user_service.proto.
  */
 export const file_acme_user_v1_user_service: GenFile = /*@__PURE__*/
-  fileDesc("Ch9hY21lL3VzZXIvdjEvdXNlcl9zZXJ2aWNlLnByb3RvEgxhY21lLnVzZXIudjEiuwQKEUNyZWF0ZVVzZXJSZXF1ZXN0EqUECgR1c2VyGAEgASgLMhIuYWNtZS51c2VyLnYxLlVzZXJCggTgQQK6SJIDugGqAQoTY3JlYXRlX3VzZXJfaWRfdXVpZBIhVGhlIHVzZXIgSUQgbXVzdCBiZSBhIHZhbGlkIFVVSUQuGnBoYXModGhpcy5pZCkgJiYgdGhpcy5pZC5tYXRjaGVzKCdeWzAtOWEtZkEtRl17OH0tWzAtOWEtZkEtRl17NH0tWzAtOWEtZkEtRl17NH0tWzAtOWEtZkEtRl17NH0tWzAtOWEtZkEtRl17MTJ9JCcpugFaChFjcmVhdGVfdXNlcl9lbWFpbBIcRW50ZXIgYSB2YWxpZCBlbWFpbCBhZGRyZXNzLhonaGFzKHRoaXMuZW1haWwpICYmIHRoaXMuZW1haWwuaXNFbWFpbCgpugGAAQodZmlyc3RfbmFtZV9yZXF1aXJlc19sYXN0X25hbWUSMEVudGVyIGEgbGFzdCBuYW1lIHdoZW4geW91IHByb3ZpZGUgYSBmaXJzdCBuYW1lLhotdGhpcy5maXJzdF9uYW1lID09ICcnIHx8IHRoaXMubGFzdF9uYW1lICE9ICcnyAEBqv64wwFjChkKE2NyZWF0ZV91c2VyX2lkX3V1aWQSAmlkChoKEWNyZWF0ZV91c2VyX2VtYWlsEgVlbWFpbAoqCh1maXJzdF9uYW1lX3JlcXVpcmVzX2xhc3RfbmFtZRIJbGFzdF9uYW1lIj4KEkNyZWF0ZVVzZXJSZXNwb25zZRIoCgR1c2VyGAEgASgLMhIuYWNtZS51c2VyLnYxLlVzZXJCBrpIA8gBASJNCg5HZXRVc2VyUmVxdWVzdBI7CgJpZBgBIAEoCUIv4EECukgpyAEBciQyIl51c2VyX1swLTddWzAtOWEtaGprbW5wLXR2LXpdezI1fSQiOwoPR2V0VXNlclJlc3BvbnNlEigKBHVzZXIYASABKAsyEi5hY21lLnVzZXIudjEuVXNlckIGukgDyAEBIogFChFVcGRhdGVVc2VyUmVxdWVzdBLyBAoEdXNlchgBIAEoCzISLmFjbWUudXNlci52MS5Vc2VyQs8E4EECuki8A7oBSAoXdXBkYXRlX3VzZXJfaWRfcmVxdWlyZWQSH1VzZXIgSUQgaXMgcmVxdWlyZWQgZm9yIHVwZGF0ZXMaDGhhcyh0aGlzLmlkKboBiAEKFnVwZGF0ZV91c2VyX2lkX3BhdHRlcm4SJlRoZSB1c2VyIElEIG11c3QgYmUgYSB2YWxpZCBsb29rdXAgSUQuGkYhaGFzKHRoaXMuaWQpIHx8IHRoaXMuaWQubWF0Y2hlcygnXnVzZXJfWzAtN11bMC05YS1oamttbnAtdHYtel17MjV9JCcpugFbChF1cGRhdGVfdXNlcl9lbWFpbBIcRW50ZXIgYSB2YWxpZCBlbWFpbCBhZGRyZXNzLhooIWhhcyh0aGlzLmVtYWlsKSB8fCB0aGlzLmVtYWlsLmlzRW1haWwoKboBgAEKHWZpcnN0X25hbWVfcmVxdWlyZXNfbGFzdF9uYW1lEjBFbnRlciBhIGxhc3QgbmFtZSB3aGVuIHlvdSBwcm92aWRlIGEgZmlyc3QgbmFtZS4aLXRoaXMuZmlyc3RfbmFtZSA9PSAnJyB8fCB0aGlzLmxhc3RfbmFtZSAhPSAnJ8gBAar+uMMBhQEKHQoXdXBkYXRlX3VzZXJfaWRfcmVxdWlyZWQSAmlkChwKFnVwZGF0ZV91c2VyX2lkX3BhdHRlcm4SAmlkChoKEXVwZGF0ZV91c2VyX2VtYWlsEgVlbWFpbAoqCh1maXJzdF9uYW1lX3JlcXVpcmVzX2xhc3RfbmFtZRIJbGFzdF9uYW1lIj4KElVwZGF0ZVVzZXJSZXNwb25zZRIoCgR1c2VyGAEgASgLMhIuYWNtZS51c2VyLnYxLlVzZXJCBrpIA8gBATKBAgoLVXNlclNlcnZpY2USTwoKQ3JlYXRlVXNlchIfLmFjbWUudXNlci52MS5DcmVhdGVVc2VyUmVxdWVzdBogLmFjbWUudXNlci52MS5DcmVhdGVVc2VyUmVzcG9uc2USSwoHR2V0VXNlchIcLmFjbWUudXNlci52MS5HZXRVc2VyUmVxdWVzdBodLmFjbWUudXNlci52MS5HZXRVc2VyUmVzcG9uc2UiA5ACARJUCgpVcGRhdGVVc2VyEh8uYWNtZS51c2VyLnYxLlVwZGF0ZVVzZXJSZXF1ZXN0GiAuYWNtZS51c2VyLnYxLlVwZGF0ZVVzZXJSZXNwb25zZSIDkAICYghlZGl0aW9uc3DpBw", [file_acme_user_v1_user, file_buf_validate_validate, file_google_api_field_behavior, file_protovalidate_lingui_v1_options]);
+  fileDesc("Ch9hY21lL3VzZXIvdjEvdXNlcl9zZXJ2aWNlLnByb3RvEgxhY21lLnVzZXIudjEiuwQKEUNyZWF0ZVVzZXJSZXF1ZXN0EqUECgR1c2VyGAEgASgLMhIuYWNtZS51c2VyLnYxLlVzZXJCggTgQQK6SJIDugGqAQoTY3JlYXRlX3VzZXJfaWRfdXVpZBIhVGhlIHVzZXIgSUQgbXVzdCBiZSBhIHZhbGlkIFVVSUQuGnBoYXModGhpcy5pZCkgJiYgdGhpcy5pZC5tYXRjaGVzKCdeWzAtOWEtZkEtRl17OH0tWzAtOWEtZkEtRl17NH0tWzAtOWEtZkEtRl17NH0tWzAtOWEtZkEtRl17NH0tWzAtOWEtZkEtRl17MTJ9JCcpugFaChFjcmVhdGVfdXNlcl9lbWFpbBIcRW50ZXIgYSB2YWxpZCBlbWFpbCBhZGRyZXNzLhonaGFzKHRoaXMuZW1haWwpICYmIHRoaXMuZW1haWwuaXNFbWFpbCgpugGAAQodZmlyc3RfbmFtZV9yZXF1aXJlc19sYXN0X25hbWUSMEVudGVyIGEgbGFzdCBuYW1lIHdoZW4geW91IHByb3ZpZGUgYSBmaXJzdCBuYW1lLhotdGhpcy5maXJzdF9uYW1lID09ICcnIHx8IHRoaXMubGFzdF9uYW1lICE9ICcnyAEBqv64wwFjChkKE2NyZWF0ZV91c2VyX2lkX3V1aWQSAmlkChoKEWNyZWF0ZV91c2VyX2VtYWlsEgVlbWFpbAoqCh1maXJzdF9uYW1lX3JlcXVpcmVzX2xhc3RfbmFtZRIJbGFzdF9uYW1lIj4KEkNyZWF0ZVVzZXJSZXNwb25zZRIoCgR1c2VyGAEgASgLMhIuYWNtZS51c2VyLnYxLlVzZXJCBrpIA8gBASJNCg5HZXRVc2VyUmVxdWVzdBI7CgJpZBgBIAEoCUIv4EECukgpyAEBciQyIl51c2VyX1swLTddWzAtOWEtaGprbW5wLXR2LXpdezI1fSQiOwoPR2V0VXNlclJlc3BvbnNlEigKBHVzZXIYASABKAsyEi5hY21lLnVzZXIudjEuVXNlckIGukgDyAEBImYKEExpc3RVc2Vyc1JlcXVlc3QSGgoJcGFnZV9zaXplGAEgASgFQge6SAQaAigAEhwKCnBhZ2VfdG9rZW4YAiABKAlCCLpIBXIDGIAQEhgKBmZpbHRlchgDIAEoCUIIukgFcgMYgAIiTwoRTGlzdFVzZXJzUmVzcG9uc2USIQoFdXNlcnMYASADKAsyEi5hY21lLnVzZXIudjEuVXNlchIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiiAUKEVVwZGF0ZVVzZXJSZXF1ZXN0EvIECgR1c2VyGAEgASgLMhIuYWNtZS51c2VyLnYxLlVzZXJCzwTgQQK6SLwDugFIChd1cGRhdGVfdXNlcl9pZF9yZXF1aXJlZBIfVXNlciBJRCBpcyByZXF1aXJlZCBmb3IgdXBkYXRlcxoMaGFzKHRoaXMuaWQpugGIAQoWdXBkYXRlX3VzZXJfaWRfcGF0dGVybhImVGhlIHVzZXIgSUQgbXVzdCBiZSBhIHZhbGlkIGxvb2t1cCBJRC4aRiFoYXModGhpcy5pZCkgfHwgdGhpcy5pZC5tYXRjaGVzKCdedXNlcl9bMC03XVswLTlhLWhqa21ucC10di16XXsyNX0kJym6AVsKEXVwZGF0ZV91c2VyX2VtYWlsEhxFbnRlciBhIHZhbGlkIGVtYWlsIGFkZHJlc3MuGighaGFzKHRoaXMuZW1haWwpIHx8IHRoaXMuZW1haWwuaXNFbWFpbCgpugGAAQodZmlyc3RfbmFtZV9yZXF1aXJlc19sYXN0X25hbWUSMEVudGVyIGEgbGFzdCBuYW1lIHdoZW4geW91IHByb3ZpZGUgYSBmaXJzdCBuYW1lLhotdGhpcy5maXJzdF9uYW1lID09ICcnIHx8IHRoaXMubGFzdF9uYW1lICE9ICcnyAEBqv64wwGFAQodChd1cGRhdGVfdXNlcl9pZF9yZXF1aXJlZBICaWQKHAoWdXBkYXRlX3VzZXJfaWRfcGF0dGVybhICaWQKGgoRdXBkYXRlX3VzZXJfZW1haWwSBWVtYWlsCioKHWZpcnN0X25hbWVfcmVxdWlyZXNfbGFzdF9uYW1lEglsYXN0X25hbWUiPgoSVXBkYXRlVXNlclJlc3BvbnNlEigKBHVzZXIYASABKAsyEi5hY21lLnVzZXIudjEuVXNlckIGukgDyAEBMtQCCgtVc2VyU2VydmljZRJPCgpDcmVhdGVVc2VyEh8uYWNtZS51c2VyLnYxLkNyZWF0ZVVzZXJSZXF1ZXN0GiAuYWNtZS51c2VyLnYxLkNyZWF0ZVVzZXJSZXNwb25zZRJLCgdHZXRVc2VyEhwuYWNtZS51c2VyLnYxLkdldFVzZXJSZXF1ZXN0Gh0uYWNtZS51c2VyLnYxLkdldFVzZXJSZXNwb25zZSIDkAIBElEKCUxpc3RVc2VycxIeLmFjbWUudXNlci52MS5MaXN0VXNlcnNSZXF1ZXN0Gh8uYWNtZS51c2VyLnYxLkxpc3RVc2Vyc1Jlc3BvbnNlIgOQAgESVAoKVXBkYXRlVXNlchIfLmFjbWUudXNlci52MS5VcGRhdGVVc2VyUmVxdWVzdBogLmFjbWUudXNlci52MS5VcGRhdGVVc2VyUmVzcG9uc2UiA5ACAmIIZWRpdGlvbnNw6Qc", [file_acme_user_v1_user, file_buf_validate_validate, file_google_api_field_behavior, file_protovalidate_lingui_v1_options]);
 
 /**
  * @generated from message acme.user.v1.CreateUserRequest
@@ -86,6 +86,60 @@ export const GetUserResponseSchema: GenMessage<GetUserResponse> = /*@__PURE__*/
   messageDesc(file_acme_user_v1_user_service, 3);
 
 /**
+ * @generated from message acme.user.v1.ListUsersRequest
+ */
+export type ListUsersRequest = Message<"acme.user.v1.ListUsersRequest"> & {
+  /**
+   * @generated from field: int32 page_size = 1;
+   */
+  pageSize: number;
+
+  /**
+   * Opaque cursor bound to filter. Ordered by email, then ID.
+   *
+   * @generated from field: string page_token = 2;
+   */
+  pageToken: string;
+
+  /**
+   * AIP-160 over id, first_name, last_name, email, is_verified and role.
+   * Example: role = ROLE_ADMIN AND is_verified = true
+   *
+   * @generated from field: string filter = 3;
+   */
+  filter: string;
+};
+
+/**
+ * Describes the message acme.user.v1.ListUsersRequest.
+ * Use `create(ListUsersRequestSchema)` to create a new message.
+ */
+export const ListUsersRequestSchema: GenMessage<ListUsersRequest> = /*@__PURE__*/
+  messageDesc(file_acme_user_v1_user_service, 4);
+
+/**
+ * @generated from message acme.user.v1.ListUsersResponse
+ */
+export type ListUsersResponse = Message<"acme.user.v1.ListUsersResponse"> & {
+  /**
+   * @generated from field: repeated acme.user.v1.User users = 1;
+   */
+  users: User[];
+
+  /**
+   * @generated from field: string next_page_token = 2;
+   */
+  nextPageToken: string;
+};
+
+/**
+ * Describes the message acme.user.v1.ListUsersResponse.
+ * Use `create(ListUsersResponseSchema)` to create a new message.
+ */
+export const ListUsersResponseSchema: GenMessage<ListUsersResponse> = /*@__PURE__*/
+  messageDesc(file_acme_user_v1_user_service, 5);
+
+/**
  * @generated from message acme.user.v1.UpdateUserRequest
  */
 export type UpdateUserRequest = Message<"acme.user.v1.UpdateUserRequest"> & {
@@ -100,7 +154,7 @@ export type UpdateUserRequest = Message<"acme.user.v1.UpdateUserRequest"> & {
  * Use `create(UpdateUserRequestSchema)` to create a new message.
  */
 export const UpdateUserRequestSchema: GenMessage<UpdateUserRequest> = /*@__PURE__*/
-  messageDesc(file_acme_user_v1_user_service, 4);
+  messageDesc(file_acme_user_v1_user_service, 6);
 
 /**
  * @generated from message acme.user.v1.UpdateUserResponse
@@ -117,7 +171,7 @@ export type UpdateUserResponse = Message<"acme.user.v1.UpdateUserResponse"> & {
  * Use `create(UpdateUserResponseSchema)` to create a new message.
  */
 export const UpdateUserResponseSchema: GenMessage<UpdateUserResponse> = /*@__PURE__*/
-  messageDesc(file_acme_user_v1_user_service, 5);
+  messageDesc(file_acme_user_v1_user_service, 7);
 
 /**
  * @generated from service acme.user.v1.UserService
@@ -138,6 +192,14 @@ export const UserService: GenService<{
     methodKind: "unary";
     input: typeof GetUserRequestSchema;
     output: typeof GetUserResponseSchema;
+  },
+  /**
+   * @generated from rpc acme.user.v1.UserService.ListUsers
+   */
+  listUsers: {
+    methodKind: "unary";
+    input: typeof ListUsersRequestSchema;
+    output: typeof ListUsersResponseSchema;
   },
   /**
    * @generated from rpc acme.user.v1.UserService.UpdateUser

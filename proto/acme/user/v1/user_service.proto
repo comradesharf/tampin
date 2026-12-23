@@ -12,6 +12,9 @@ service UserService {
   rpc GetUser(GetUserRequest) returns (GetUserResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
   rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
     option idempotency_level = IDEMPOTENT;
   }
@@ -65,6 +68,20 @@ message GetUserRequest {
 
 message GetUserResponse {
   User user = 1 [(buf.validate.field).required = true];
+}
+
+message ListUsersRequest {
+  int32 page_size = 1 [(buf.validate.field).int32.gte = 0];
+  // Opaque cursor bound to filter. Ordered by email, then ID.
+  string page_token = 2 [(buf.validate.field).string.max_len = 2048];
+  // AIP-160 over id, first_name, last_name, email, is_verified and role.
+  // Example: role = ROLE_ADMIN AND is_verified = true
+  string filter = 3 [(buf.validate.field).string.max_len = 256];
+}
+
+message ListUsersResponse {
+  repeated User users = 1;
+  string next_page_token = 2;
 }
 
 message UpdateUserRequest {
