@@ -55,6 +55,7 @@ test("data table loads paginated users and toggles empty and error states", asyn
       createRoute({
         getParentRoute: () => root,
         path: "data-table",
+        validateSearch: Route.options.validateSearch,
         component: Route.options.component,
       }),
     ],
@@ -91,4 +92,62 @@ test("data table loads paginated users and toggles empty and error states", asyn
   await emptySwitch.click();
   await expect.element(page.getByText("No results found.")).toBeVisible();
   await expect.element(page.getByText("Ada Lovelace")).not.toBeVisible();
+});
+
+test("data table updates AIP-132 order_by and aria-sort from column headers", async () => {
+  const requestedOrders: string[] = [];
+  const transport = createRouterTransport((router) => {
+    router.service(UserService, {
+      listUsers: ({ orderBy }) => {
+        requestedOrders.push(orderBy);
+        const users = [...testUsers].sort((a, b) => {
+          if (orderBy === "savings_amount desc") {
+            return b.savingsAmount - a.savingsAmount;
+          }
+          if (orderBy === "first_name") {
+            return a.firstName.localeCompare(b.firstName);
+          }
+          return a.email.localeCompare(b.email);
+        });
+        return { users, nextPageToken: "" };
+      },
+    });
+  });
+
+  renderWithRouter({
+    transport,
+    initialLocation: "/data-table",
+    routes: (root) => [
+      createRoute({
+        getParentRoute: () => root,
+        path: "data-table",
+        validateSearch: Route.options.validateSearch,
+        component: Route.options.component,
+      }),
+    ],
+  });
+
+  await expect.element(page.getByText("Ada Lovelace")).toBeVisible();
+
+  const savingsHeader = page.getByRole("columnheader", { name: "Savings" });
+  await page.getByRole("button", { name: "Savings" }).click();
+  await page.getByRole("menuitem", { name: "Desc" }).click();
+
+  await expect
+    .element(savingsHeader)
+    .toHaveAttribute("aria-sort", "descending");
+  expect(requestedOrders).toContain("savings_amount desc");
+
+  await page.getByRole("button", { name: "Savings" }).click();
+  await page.getByRole("menuitem", { name: "Clear" }).click();
+
+  await expect.element(savingsHeader).not.toHaveAttribute("aria-sort");
+  expect(requestedOrders.at(-1)).toBe("");
+
+  const nameHeader = page.getByRole("columnheader", { name: "Name" });
+  await page.getByRole("button", { name: "Name" }).click();
+  await page.getByRole("menuitem", { name: "Asc" }).click();
+
+  await expect.element(nameHeader).toHaveAttribute("aria-sort", "ascending");
+  expect(requestedOrders).toContain("first_name");
 });

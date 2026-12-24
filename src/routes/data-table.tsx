@@ -16,10 +16,27 @@ import {
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import {
+  type SortFieldMap,
+  orderByToSortingState,
+  readOrder,
+  sortingStateToOrderBy,
+} from "@/lib/table-sorting";
 import { Role, type User } from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 
+const sortFields = {
+  name: "first_name",
+  email: "email",
+  role: "role",
+  isVerified: "is_verified",
+  savingsAmount: "savings_amount",
+} as const satisfies SortFieldMap;
+
 export const Route = createFileRoute("/data-table")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    order_by: readOrder(search.order_by, sortFields),
+  }),
   component: RouteComponent,
 });
 
@@ -32,12 +49,19 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
 
 function RouteComponent() {
   const { t } = useLingui();
+  const { order_by } = Route.useSearch();
+  const navigate = Route.useNavigate();
   const [simulateEmpty, setSimulateEmpty] = useState(false);
   const [simulateError, setSimulateError] = useState(false);
 
+  const sorting = useMemo(
+    () => orderByToSortingState(order_by, sortFields),
+    [order_by],
+  );
+
   const query = useInfiniteQuery(
     UserService.method.listUsers,
-    { pageSize: 5, pageToken: "", filter: "" },
+    { pageSize: 5, pageToken: "", filter: "", orderBy: order_by ?? "" },
     {
       pageParamKey: "pageToken",
       getNextPageParam: (lastPage) => lastPage.nextPageToken || undefined,
@@ -56,16 +80,23 @@ function RouteComponent() {
       columnHelper.columns([
         columnHelper.display({
           id: "name",
-          header: () => <Trans>Name</Trans>,
+          enableSorting: true,
+          header: ({ header }) => (
+            <header.ColumnHeader title={<Trans>Name</Trans>} />
+          ),
           cell: ({ row }) =>
             `${row.original.firstName} ${row.original.lastName}`.trim(),
         }),
         columnHelper.accessor("email", {
-          header: () => <Trans>Email</Trans>,
+          header: ({ header }) => (
+            <header.ColumnHeader title={<Trans>Email</Trans>} />
+          ),
           cell: (info) => info.getValue(),
         }),
         columnHelper.accessor("role", {
-          header: () => <Trans>Role</Trans>,
+          header: ({ header }) => (
+            <header.ColumnHeader title={<Trans>Role</Trans>} />
+          ),
           cell: (info) =>
             info.getValue() === Role.ADMIN ? (
               <Trans>Admin</Trans>
@@ -74,12 +105,16 @@ function RouteComponent() {
             ),
         }),
         columnHelper.accessor("isVerified", {
-          header: () => <Trans>Verified</Trans>,
+          header: ({ header }) => (
+            <header.ColumnHeader title={<Trans>Verified</Trans>} />
+          ),
           cell: (info) =>
             info.getValue() ? <Trans>Yes</Trans> : <Trans>No</Trans>,
         }),
         columnHelper.accessor("savingsAmount", {
-          header: () => <Trans>Savings</Trans>,
+          header: ({ header }) => (
+            <header.ColumnHeader title={<Trans>Savings</Trans>} />
+          ),
           cell: (info) => currencyFormatter.format(info.getValue()),
         }),
       ]),
@@ -89,6 +124,16 @@ function RouteComponent() {
   const table = useAppTable({
     data: rows,
     columns,
+    state: {
+      sorting,
+    },
+    onSortingChange: (updater) => {
+      const nextOrderBy = sortingStateToOrderBy(updater, sorting, sortFields);
+      void navigate({
+        search: (prev) => ({ ...prev, order_by: nextOrderBy }),
+        replace: true,
+      });
+    },
     meta: {
       query: {
         hasNextPage: simulateEmpty ? false : query.hasNextPage,
@@ -112,7 +157,8 @@ function RouteComponent() {
             </CardTitle>
             <CardDescription>
               <Trans>
-                Paginated list of users powered by DataTable and Connect Query.
+                Paginated, sortable list of users powered by DataTable, AIP-132
+                order_by, and Connect Query.
               </Trans>
             </CardDescription>
           </div>

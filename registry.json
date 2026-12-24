@@ -565,14 +565,24 @@
       "name": "data-table",
       "type": "registry:component",
       "title": "Data table",
-      "description": "TanStack Table v9 DataTable component with infinite pagination loader, fetch-next error alert, and customizable empty state.",
-      "dependencies": ["@lingui/react", "@tanstack/react-table@^9.3.5"],
-      "registryDependencies": ["alert", "button", "table"],
+      "description": "TanStack Table v9 DataTable component with manual server-side sorting (ColumnHeader, aria-sort), AIP-132 order_by helpers, infinite pagination loader, fetch-next error alert, and customizable empty state.",
+      "dependencies": [
+        "@lingui/react",
+        "@tanstack/react-table@^9.3.5",
+        "cn@^0.5.2",
+        "lucide-react"
+      ],
+      "registryDependencies": ["alert", "button", "dropdown-menu", "table"],
       "files": [
         {
           "path": "src/components/tampin/ui/data-table.tsx",
           "type": "registry:component",
           "target": "@components/tampin/ui/data-table.tsx"
+        },
+        {
+          "path": "src/lib/table-sorting.ts",
+          "type": "registry:lib",
+          "target": "@lib/table-sorting.ts"
         }
       ]
     },
@@ -580,7 +590,7 @@
       "name": "list-users",
       "type": "registry:block",
       "title": "List users table",
-      "description": "Paginated list of users powered by DataTable and Connect Query using the sample UserService.",
+      "description": "Paginated, sortable list of users powered by DataTable, AIP-132 order_by, and Connect Query using the sample UserService.",
       "dependencies": [
         "@bufbuild/protobuf",
         "@connectrpc/connect-query",

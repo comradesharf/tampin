@@ -72,11 +72,14 @@ message GetUserResponse {
 
 message ListUsersRequest {
   int32 page_size = 1 [(buf.validate.field).int32.gte = 0];
-  // Opaque cursor bound to filter. Ordered by email, then ID.
+  // Opaque cursor bound to filter and order_by.
   string page_token = 2 [(buf.validate.field).string.max_len = 2048];
   // AIP-160 over id, first_name, last_name, email, is_verified and role.
   // Example: role = ROLE_ADMIN AND is_verified = true
   string filter = 3 [(buf.validate.field).string.max_len = 256];
+  // AIP-132 order by over first_name, email, role, is_verified, and savings_amount.
+  // Example: savings_amount desc
+  string order_by = 4 [(buf.validate.field).string.max_len = 256];
 }
 
 message ListUsersResponse {

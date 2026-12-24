@@ -49,6 +49,7 @@ msgstr "A user ID is required to update the user."
 msgid "Accept the terms and conditions to continue."
 msgstr "Accept the terms and conditions to continue."
 
+#: src/routes/data-table.tsx:102
 #: src/routes/form-dialog.dialog.tsx:29
 #: src/routes/form-drawer.drawer.tsx:30
 #: src/routes/form-sheet.sheet.tsx:30
@@ -78,12 +79,20 @@ msgstr "Allow deletion"
 #~ msgid "Are you absolutely sure?"
 #~ msgstr "Are you absolutely sure?"
 
+#: src/components/tampin/ui/data-table.tsx:142
+msgid "Asc"
+msgstr "Asc"
+
 #: src/routes/form-dialog.dialog.tsx:284
 #: src/routes/form-drawer.drawer.tsx:293
 #: src/routes/form-sheet.sheet.tsx:293
 #: src/routes/toggle-dialog.dialog.tsx:59
 msgid "Cancel"
 msgstr "Cancel"
+
+#: src/components/tampin/ui/data-table.tsx:154
+msgid "Clear"
+msgstr "Clear"
 
 #: src/blocks/toggle-dialog.tsx:88
 #~ msgid "Continue"
@@ -120,6 +129,10 @@ msgstr "Could not update the user. Please try again."
 msgid "Decrease"
 msgstr "Decrease"
 
+#: src/components/tampin/ui/data-table.tsx:146
+msgid "Desc"
+msgstr "Desc"
+
 #: src/routes/form-dialog.dialog.tsx:182
 #: src/routes/form-drawer.drawer.tsx:184
 #: src/routes/form-sheet.sheet.tsx:184
@@ -133,6 +146,7 @@ msgstr "Description"
 msgid "Edit"
 msgstr "Edit"
 
+#: src/routes/data-table.tsx:92
 #: src/routes/form-dialog.dialog.tsx:33
 #: src/routes/form-dialog.dialog.tsx:42
 #: src/routes/form-dialog.dialog.tsx:102
@@ -205,6 +219,10 @@ msgstr "Enter a valid email address."
 msgid "Enter the user’s details."
 msgstr "Enter the user’s details."
 
+#: src/routes/data-table.tsx:144
+msgid "Failed to load the next page of users."
+msgstr "Failed to load the next page of users."
+
 #: src/routes/index.tsx:42
 #~ msgid "Find user"
 #~ msgstr "Find user"
@@ -250,9 +268,29 @@ msgstr "Last Name"
 msgid "Last name must be 64 characters or fewer."
 msgstr "Last name must be 64 characters or fewer."
 
+#: src/components/tampin/ui/data-table.tsx:81
+msgid "Load more"
+msgstr "Load more"
+
+#: src/components/tampin/ui/data-table.tsx:81
+msgid "Loading…"
+msgstr "Loading…"
+
 #: src/routes/index.tsx:33
 #~ msgid "Lookup ID"
 #~ msgstr "Lookup ID"
+
+#: src/routes/data-table.tsx:85
+msgid "Name"
+msgstr "Name"
+
+#: src/routes/data-table.tsx:112
+msgid "No"
+msgstr "No"
+
+#: src/components/tampin/ui/data-table.tsx:241
+msgid "No results found."
+msgstr "No results found."
 
 #: src/routes/form-dialog.dialog.tsx:233
 #: src/routes/form-drawer.drawer.tsx:235
@@ -275,6 +313,10 @@ msgstr "Notification topics"
 #: src/hooks/use-suspense-update-user-form-options.ts:48
 msgid "Notification topics must be unique."
 msgstr "Notification topics must be unique."
+
+#: src/routes/data-table.tsx:159
+msgid "Paginated, sortable list of users powered by DataTable, AIP-132 order_by, and Connect Query."
+msgstr "Paginated, sortable list of users powered by DataTable, AIP-132 order_by, and Connect Query."
 
 #: src/routes/form-dialog.dialog.tsx:251
 #: src/routes/form-drawer.drawer.tsx:253
@@ -321,12 +363,17 @@ msgstr "Remove verification?"
 msgid "Reset"
 msgstr "Reset"
 
+#: src/routes/data-table.tsx:98
 #: src/routes/form-dialog.dialog.tsx:121
 #: src/routes/form-drawer.drawer.tsx:123
 #: src/routes/form-sheet.sheet.tsx:123
 #: src/routes/form.tsx:116
 msgid "Role"
 msgstr "Role"
+
+#: src/routes/data-table.tsx:116
+msgid "Savings"
+msgstr "Savings"
 
 #: src/routes/form-dialog.dialog.tsx:161
 #: src/routes/form-drawer.drawer.tsx:163
@@ -380,6 +427,14 @@ msgstr "Select valid notification channels."
 #: src/hooks/use-suspense-update-user-form-options.ts:47
 msgid "Select valid notification topics."
 msgstr "Select valid notification topics."
+
+#: src/routes/data-table.tsx:173
+msgid "Simulate empty"
+msgstr "Simulate empty"
+
+#: src/routes/data-table.tsx:183
+msgid "Simulate next-page error"
+msgstr "Simulate next-page error"
 
 #: src/routes/form-dialog.dialog.tsx:34
 #: src/routes/form-dialog.dialog.tsx:43
@@ -468,6 +523,7 @@ msgstr "Update user"
 #~ msgid "Use up to 64 characters."
 #~ msgstr "Use up to 64 characters."
 
+#: src/routes/data-table.tsx:104
 #: src/routes/form-dialog.dialog.tsx:30
 #: src/routes/form-drawer.drawer.tsx:31
 #: src/routes/form-sheet.sheet.tsx:31
@@ -484,14 +540,18 @@ msgstr "User"
 msgid "update_user_id_required"
 msgstr "User ID is required for updates"
 
-#: src/routes/index.tsx:22
-#~ msgid "Users"
-#~ msgstr "Users"
+#: src/routes/data-table.tsx:156
+msgid "Users"
+msgstr "Users"
 
 #. js-lingui-explicit-id
 #: node_modules/.pnpm/@protovalidate-extensions+protovalidate-lingui@1.3.0_@bufbuild+protobuf@2.17.0_@bufbuil_7560779c38aedac9a9b7ab36124fefd7/node_modules/@protovalidate-extensions/protovalidate-lingui/dist/messages.js:7
 msgid "protovalidate.compilation_error"
 msgstr "Validation is unavailable. Please try again later."
+
+#: src/routes/data-table.tsx:109
+msgid "Verified"
+msgstr "Verified"
 
 #: src/routes/toggle-dialog.dialog.tsx:63
 msgid "Verify"
@@ -519,3 +579,7 @@ msgstr "Weekly digest"
 #: src/routes/form.tsx:144
 msgid "years old"
 msgstr "years old"
+
+#: src/routes/data-table.tsx:112
+msgid "Yes"
+msgstr "Yes"

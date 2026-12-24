@@ -89,6 +89,44 @@ function matchesFilter(
   });
 }
 
+function compareByOrder(
+  a: (typeof mockUsers)[number],
+  b: (typeof mockUsers)[number],
+  orderBy: string,
+): number {
+  const trimmed = orderBy.trim();
+  const isDesc = trimmed.endsWith(" desc");
+  const field = isDesc ? trimmed.slice(0, -" desc".length) : trimmed;
+  const direction = isDesc ? -1 : 1;
+
+  let result = 0;
+  switch (field) {
+    case "first_name":
+      result = a.firstName.localeCompare(b.firstName);
+      break;
+    case "email":
+      result = a.email.localeCompare(b.email);
+      break;
+    case "role":
+      result = a.role - b.role;
+      break;
+    case "is_verified":
+      result = Number(a.isVerified) - Number(b.isVerified);
+      break;
+    case "savings_amount":
+      result = a.savingsAmount - b.savingsAmount;
+      break;
+    default:
+      break;
+  }
+
+  if (result !== 0) {
+    return result * direction;
+  }
+
+  return a.email.localeCompare(b.email) || a.id.localeCompare(b.id);
+}
+
 export function createMockTransport() {
   const user = {
     id: sampleLookupId,
@@ -115,7 +153,7 @@ export function createMockTransport() {
         }
         return { user };
       },
-      async listUsers({ pageSize, pageToken, filter }) {
+      async listUsers({ pageSize, pageToken, filter, orderBy }) {
         await new Promise((resolve) => setTimeout(resolve, 500));
 
         const limit = pageSize > 0 ? pageSize : 5;
@@ -123,10 +161,7 @@ export function createMockTransport() {
 
         const filtered = mockUsers
           .filter((item) => matchesFilter(item, filter))
-          .sort(
-            (a, b) =>
-              a.email.localeCompare(b.email) || a.id.localeCompare(b.id),
-          );
+          .sort((a, b) => compareByOrder(a, b, orderBy));
 
         const users = filtered.slice(offset, offset + limit);
         const nextOffset = offset + limit;

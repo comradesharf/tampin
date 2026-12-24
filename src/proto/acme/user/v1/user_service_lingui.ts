@@ -55,6 +55,9 @@ export type ValidationMessagesByType = {
     "filter"?: {
       "string.max_len"?: MessageDescriptor;
     };
+    "orderBy"?: {
+      "string.max_len"?: MessageDescriptor;
+    };
   };
   "acme.user.v1.ListUsersResponse": {
     "users"?: {
