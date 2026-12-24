@@ -153,9 +153,15 @@ test("NumberInput matches Input with stacked controls on the right", async () =>
   expect(up.bottom).toBeLessThanOrEqual(down.top);
   expect(down.bottom).toBeLessThan(field.bottom);
 
-  for (const button of [up, down]) {
-    const edge = button === up ? button.top + 2 : button.bottom - 2;
-    expect(document.elementFromPoint(button.right - 3, edge)).toBe(inputEl);
+  const upEl = container.querySelector('button[aria-label="Increase"]')!;
+  const downEl = container.querySelector('button[aria-label="Decrease"]')!;
+  for (const [el, rect] of [
+    [upEl, up],
+    [downEl, down],
+  ] as const) {
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    expect(document.elementFromPoint(cx, cy)?.closest("button")).toBe(el);
   }
 });
 

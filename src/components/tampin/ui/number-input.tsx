@@ -6,9 +6,12 @@ import { cn } from "cn";
 import { useLingui } from "@lingui/react/macro";
 import { definePrimitive } from "@ui-sdk/core";
 import { usePart, usePrimitive } from "@ui-sdk/react/primitive";
+import { buttonVariants } from "@/components/ui/button";
 
-const stepButtonClass =
-  "grid place-items-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-disabled:pointer-events-none data-disabled:opacity-40";
+const stepButtonClass = cn(
+  buttonVariants({ variant: "ghost", size: "icon-xs" }),
+  "grid h-full w-full place-items-center rounded-sm p-0 text-muted-foreground hover:text-foreground focus-visible:ring-0 focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-disabled:pointer-events-none data-disabled:opacity-40",
+);
 
 type StepModifier = "default" | "small" | "large";
 
@@ -706,7 +709,7 @@ function NumberInputBase(props: NumberInputProps & { grouped: boolean }) {
                 },
                 "input",
               )}
-              <div className="absolute inset-y-0.5 right-1 grid w-6 grid-rows-2 overflow-hidden rounded-r-full">
+              <div className="absolute inset-y-0.5 right-1 grid w-6 grid-rows-2 overflow-hidden rounded-r-md">
                 {usePart(
                   primitive,
                   "increment",
