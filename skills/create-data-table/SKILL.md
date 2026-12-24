@@ -19,6 +19,13 @@ npx shadcn@latest view comradesharf/tampin/list-roles
 
 Import `DataTable`, `createAppColumnHelper`, and `useAppTable` from `@/components/tampin/ui/data-table`, and sorting helpers from `@/lib/table-sorting` (see `src/routes/data-table.tsx` for paginated and `src/routes/data-table-sorted.tsx` for unpaginated).
 
+### React Compiler
+
+Check whether the project has React Compiler enabled (for example, `reactCompiler: true` in `rsbuild.config.ts`, `babel-plugin-react-compiler`, or the framework's React Compiler option):
+
+- **Enabled**: do not add explicit `useMemo` or `useCallback` when writing new data table code, and remove existing `useMemo` and `useCallback` wrappers (plus any unused `react` imports) from copied or installed `data-table`, `list-users`, and `list-roles` files.
+- **Not enabled**: keep explicit `useMemo` and `useCallback` as in the registry examples (for example, memoizing component-scoped `columns`, derived `rows`, and sorting callbacks).
+
 1. Define a `SortFieldMap` mapping TanStack Table column IDs to AIP-132 snake_case proto field names:
 
 ```ts
@@ -42,12 +49,12 @@ export const Route = createFileRoute("/data-table")({
 });
 ```
 
-3. Define columns at module scope or in `useMemo` with `createAppColumnHelper<Row>()`. Write plain headers such as `header: () => <Trans>…</Trans>` (or strings); `routerSortingFeature` automatically wraps sortable leaf column headers with `ColumnHeader`.
+3. Define columns at module scope (or inline if React Compiler is enabled; otherwise wrap in `useMemo`) with `createAppColumnHelper<Row>()`. Write plain headers such as `header: () => <Trans>…</Trans>` (or strings); `routerSortingFeature` automatically wraps sortable leaf column headers with `ColumnHeader`.
    - Set `enableSorting: true` explicitly on `columnHelper.display` columns (TanStack Table disables sorting on display columns by default).
    - Set `enableSorting: false` on `columnHelper.accessor` columns that should not be sortable (they render plain header content without a dropdown menu).
    - Group columns are not wrapped. `ColumnHeader` remains registered on `headerComponents` for custom layouts.
 4. Pass `orderBy: order_by ?? ""` from `Route.useSearch()` to Connect Query:
-   - **Paginated**: use `useInfiniteQuery` with `pageParamKey` and `getNextPageParam`, and flatten `query.data?.pages` in `useMemo`.
+   - **Paginated**: use `useInfiniteQuery` with `pageParamKey` and `getNextPageParam`, and flatten `query.data?.pages` directly if React Compiler is enabled (or in `useMemo` otherwise).
    - **Unpaginated**: use `useQuery` and read the list directly from `query.data`.
 5. Create the table with `useAppTable({ data, columns, routerSorting: { fields }, ... })`. `useAppTable` reads the sorting search param via `useSearch` and updates it via `useNavigate` automatically (defaults to `searchParam: "order_by"` and `replace: true`, with optional `resetScroll`):
 
