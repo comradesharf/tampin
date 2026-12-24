@@ -25,7 +25,6 @@ import {
   useAppTable,
   useRouterSorting,
 } from "@/components/tampin/ui/data-table";
-import type { SortFieldMap } from "@/lib/table-sorting";
 
 const i18n = setupI18n({ locale: "en", messages: { en: {} } });
 
@@ -124,19 +123,14 @@ interface SortRow {
   role: string;
 }
 
-const sortFields = {
-  name: "first_name",
-  role: "role",
-} as const satisfies SortFieldMap;
-
 const sortFeatures = tableFeatures({
   rowSortingFeature,
   routerSortingFeature,
 });
 
 const sortColumns: ColumnDef<typeof sortFeatures, SortRow, unknown>[] = [
-  { accessorKey: "name", header: "Name" },
-  { accessorKey: "role", header: "Role" },
+  { accessorKey: "name", header: "Name", meta: { sortField: "first_name" } },
+  { accessorKey: "role", header: "Role", meta: { sortField: "role" } },
 ];
 
 const sortData: SortRow[] = [{ id: "1", name: "Ada", role: "admin" }];
@@ -156,20 +150,23 @@ function createTestRouter(initialEntry: string, component: () => ReactNode) {
 }
 
 function RouterSortingHarness({
+  columns = sortColumns,
   config,
   onReady,
 }: {
+  columns?: ColumnDef<typeof sortFeatures, SortRow, unknown>[];
   config: RouterSortingOptions | undefined;
   onReady: (
     table: ReturnType<typeof useTable<typeof sortFeatures, SortRow>>,
   ) => void;
 }) {
-  const { sorting, onSortingChange } = useRouterSorting(config);
+  const { sorting, onSortingChange } = useRouterSorting(columns, config);
   const table = useTable({
     features: sortFeatures,
     data: sortData,
-    columns: sortColumns,
+    columns,
     manualSorting: true,
+    routerSorting: config,
     state: sorting !== undefined ? { sorting } : undefined,
     onSortingChange,
   });
@@ -188,7 +185,7 @@ test("useRouterSorting reads search param, updates multi-column order_by, and pr
     "/?page=2&filter=active&order_by=role",
     () => (
       <RouterSortingHarness
-        config={{ fields: sortFields }}
+        config={{ syncSearchParams: true }}
         onReady={(table) => {
           latestTable = table;
         }}
@@ -229,7 +226,6 @@ test("useRouterSorting supports custom searchParam and drops invalid or duplicat
     () => (
       <RouterSortingHarness
         config={{
-          fields: sortFields,
           searchParam: "sort",
           replace: false,
           resetScroll: true,
@@ -262,6 +258,172 @@ test("useRouterSorting supports custom searchParam and drops invalid or duplicat
   });
 });
 
+test("useRouterSorting ignores search params and leaves URL unchanged when syncSearchParams is false", async () => {
+  let latestTable:
+    ReturnType<typeof useTable<typeof sortFeatures, SortRow>> | undefined;
+  let latestHookResult:
+    | ReturnType<typeof useRouterSorting<typeof sortFeatures, SortRow>>
+    | undefined;
+
+  function Harness() {
+    const hookResult = useRouterSorting(sortColumns, {
+      syncSearchParams: false,
+    });
+    const table = useTable({
+      features: sortFeatures,
+      data: sortData,
+      columns: sortColumns,
+      manualSorting: true,
+      state:
+        hookResult.sorting !== undefined
+          ? { sorting: hookResult.sorting }
+          : undefined,
+      onSortingChange: hookResult.onSortingChange,
+    });
+
+    useEffect(() => {
+      latestHookResult = hookResult;
+      latestTable = table;
+    });
+
+    return null;
+  }
+
+  const router = createTestRouter("/?page=2&order_by=role", () => <Harness />);
+
+  render(<RouterProvider router={router} />);
+
+  await waitFor(() => {
+    expect(latestHookResult?.sorting).toBeUndefined();
+    expect(latestHookResult?.onSortingChange).toBeUndefined();
+    expect(latestTable?.store.state.sorting).toEqual([]);
+  });
+
+  await act(async () => {
+    latestTable?.getColumn("name")?.toggleSorting(true, true);
+  });
+
+  await waitFor(() => {
+    expect(latestTable?.store.state.sorting).toEqual([
+      { id: "name", desc: true },
+    ]);
+    expect(router.state.location.search).toEqual({
+      page: 2,
+      order_by: "role",
+    });
+  });
+});
+
+test("useRouterSorting ignores columns without meta.sortField and discovers nested group leaf columns", async () => {
+  const mixedColumns: ColumnDef<typeof sortFeatures, SortRow, unknown>[] = [
+    { accessorKey: "id", header: "ID" },
+    {
+      id: "identity",
+      header: "Identity",
+      columns: [
+        {
+          accessorKey: "name",
+          header: "Name",
+          meta: { sortField: "first_name" },
+        },
+        {
+          accessorKey: "role",
+          header: "Role",
+        },
+      ],
+    },
+  ];
+  let latestTable:
+    ReturnType<typeof useTable<typeof sortFeatures, SortRow>> | undefined;
+  const router = createTestRouter(
+    "/?order_by=first_name%20desc,id,role",
+    () => (
+      <RouterSortingHarness
+        columns={mixedColumns}
+        config={{ syncSearchParams: true }}
+        onReady={(table) => {
+          latestTable = table;
+        }}
+      />
+    ),
+  );
+
+  render(<RouterProvider router={router} />);
+
+  await waitFor(() => {
+    expect(latestTable?.store.state.sorting).toEqual([
+      { id: "name", desc: true },
+    ]);
+  });
+
+  await act(async () => {
+    latestTable?.getColumn("id")?.toggleSorting(false, true);
+  });
+
+  await waitFor(() => {
+    expect(router.state.location.search).toEqual({
+      order_by: "first_name desc",
+    });
+  });
+});
+
+test("useAppTable with syncSearchParams false uses internal state and honors controlled overrides", async () => {
+  let uncontrolledTable: ReturnType<typeof useAppTable<UserRow>> | undefined;
+  let controlledTable: ReturnType<typeof useAppTable<UserRow>> | undefined;
+  const calls: unknown[] = [];
+
+  function Harness() {
+    const t1 = useAppTable({
+      data: [{ id: "u1", name: "Ada" }],
+      columns: userColumns,
+      routerSorting: { syncSearchParams: false },
+    });
+    const t2 = useAppTable({
+      data: [{ id: "u1", name: "Ada" }],
+      columns: userColumns,
+      routerSorting: { syncSearchParams: false },
+      state: { sorting: [{ id: "name", desc: true }] },
+      onSortingChange: (updater) => {
+        calls.push(
+          typeof updater === "function"
+            ? updater([{ id: "name", desc: true }])
+            : updater,
+        );
+      },
+    });
+
+    useEffect(() => {
+      uncontrolledTable = t1;
+      controlledTable = t2;
+    });
+
+    return null;
+  }
+
+  const router = createTestRouter("/?order_by=name", () => <Harness />);
+  render(<RouterProvider router={router} />);
+
+  await waitFor(() => {
+    expect(uncontrolledTable?.store.state.sorting).toEqual([]);
+    expect(controlledTable?.store.state.sorting).toEqual([
+      { id: "name", desc: true },
+    ]);
+  });
+
+  await act(async () => {
+    uncontrolledTable?.getColumn("name")?.toggleSorting(false);
+    controlledTable?.getColumn("name")?.toggleSorting(false);
+  });
+
+  await waitFor(() => {
+    expect(uncontrolledTable?.store.state.sorting).toEqual([
+      { id: "name", desc: false },
+    ]);
+    expect(calls).toEqual([[{ id: "name", desc: false }]]);
+    expect(router.state.location.search).toEqual({ order_by: "name" });
+  });
+});
+
 test("routerSortingFeature falls back to internal state when used without useRouterSorting", () => {
   const { result } = renderHook(() =>
     useTable({
@@ -283,14 +445,17 @@ test("routerSortingFeature falls back to internal state when used without useRou
 
 function HeaderHarness({
   defs,
+  routerSorting,
 }: {
   defs: ColumnDef<typeof sortFeatures, SortRow, unknown>[];
+  routerSorting?: RouterSortingOptions;
 }) {
   const table = useTable({
     features: sortFeatures,
     data: sortData,
     columns: defs,
     manualSorting: true,
+    routerSorting,
   });
 
   return (
@@ -355,4 +520,46 @@ test("routerSortingFeature automatically wraps sortable leaf headers and skips n
 
   expect(view.getByText("Identity")).toBeTruthy();
   expect(view.queryByRole("button", { name: "Identity" })).toBeNull();
+});
+
+test("routerSortingFeature hides sort dropdown on columns without meta.sortField when URL syncing is enabled", () => {
+  const defs: ColumnDef<typeof sortFeatures, SortRow, unknown>[] = [
+    { accessorKey: "name", header: "Name", meta: { sortField: "first_name" } },
+    { accessorKey: "role", header: "Role" },
+    {
+      accessorKey: "id",
+      header: "ID",
+      enableSorting: false,
+      meta: { sortField: "id" },
+    },
+    {
+      id: "displayNoFlag",
+      header: "Display No Flag",
+      meta: { sortField: "display_field" },
+    },
+    {
+      id: "displayEnabled",
+      header: "Display Enabled",
+      enableSorting: true,
+      meta: { sortField: "display_enabled" },
+    },
+  ];
+
+  const view = render(
+    <I18nProvider i18n={i18n}>
+      <HeaderHarness defs={defs} routerSorting={{ syncSearchParams: true }} />
+    </I18nProvider>,
+  );
+
+  expect(view.getByRole("button", { name: "Name" })).toBeTruthy();
+  expect(view.getByRole("button", { name: "Display Enabled" })).toBeTruthy();
+
+  expect(view.getByText("Role")).toBeTruthy();
+  expect(view.queryByRole("button", { name: "Role" })).toBeNull();
+
+  expect(view.getByText("ID")).toBeTruthy();
+  expect(view.queryByRole("button", { name: "ID" })).toBeNull();
+
+  expect(view.getByText("Display No Flag")).toBeTruthy();
+  expect(view.queryByRole("button", { name: "Display No Flag" })).toBeNull();
 });

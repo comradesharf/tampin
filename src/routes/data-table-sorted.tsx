@@ -17,19 +17,12 @@ import {
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { type SortFieldMap, readOrder } from "@/lib/table-sorting";
 import { Role, type RoleInfo } from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 
-const sortFields = {
-  name: "name",
-  role: "role",
-  userCount: "user_count",
-} as const satisfies SortFieldMap;
-
 export const Route = createFileRoute("/data-table-sorted")({
   validateSearch: (search: Record<string, unknown>) => ({
-    order_by: readOrder(search.order_by, sortFields),
+    order_by: typeof search.order_by === "string" ? search.order_by : undefined,
   }),
   component: RouteComponent,
 });
@@ -57,10 +50,12 @@ function RouteComponent() {
     () =>
       columnHelper.columns([
         columnHelper.accessor("name", {
+          meta: { sortField: "name" },
           header: () => <Trans>Name</Trans>,
           cell: (info) => info.getValue(),
         }),
         columnHelper.accessor("role", {
+          meta: { sortField: "role" },
           header: () => <Trans>Role</Trans>,
           cell: (info) =>
             info.getValue() === Role.ADMIN ? "ROLE_ADMIN" : "ROLE_USER",
@@ -71,6 +66,7 @@ function RouteComponent() {
           cell: (info) => info.getValue(),
         }),
         columnHelper.accessor("userCount", {
+          meta: { sortField: "user_count" },
           header: () => <Trans>Users</Trans>,
           cell: (info) => info.getValue(),
         }),
@@ -83,7 +79,7 @@ function RouteComponent() {
     columns,
     getRowId: (row) => String(row.role),
     routerSorting: {
-      fields: sortFields,
+      syncSearchParams: true,
     },
   });
 

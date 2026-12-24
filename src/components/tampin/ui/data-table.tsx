@@ -59,14 +59,19 @@ import {
 } from "@/components/ui/table";
 
 export interface RouterSortingOptions {
-  /** Sort field mapping from TanStack Table column IDs to AIP-132 field names. */
-  fields: SortFieldMap;
+  /** Enable syncing sorting state with URL search params. Defaults to `true`. */
+  syncSearchParams?: boolean;
   /** Search param key to read and update. Defaults to `"order_by"`. */
   searchParam?: string;
   /** Replace the current history entry. Defaults to `true`. */
   replace?: boolean;
   /** Reset scroll position on sort navigation. Optional, forwarded when set. */
   resetScroll?: boolean;
+}
+
+export interface ColumnMeta {
+  /** AIP-132 field name used when syncing this column with URL sorting. */
+  sortField?: string;
 }
 
 export interface TableOptions_RouterSorting {
@@ -109,6 +114,26 @@ interface BaseColumnHeaderProps<
   className?: string;
 }
 
+function canRenderSortHeader<
+  TFeatures extends TableFeatures,
+  TData extends RowData,
+>(table: TanStackTable<TFeatures, TData>, column: SortableColumn): boolean {
+  if (!column.getCanSort()) {
+    return false;
+  }
+  const routerSorting = (table.options as TableOptions_RouterSorting)
+    .routerSorting;
+  const isSyncEnabled = Boolean(
+    routerSorting && routerSorting.syncSearchParams !== false,
+  );
+  if (!isSyncEnabled) {
+    return true;
+  }
+  const sortField = (column as { columnDef?: { meta?: ColumnMeta } }).columnDef
+    ?.meta?.sortField;
+  return Boolean(sortField);
+}
+
 function BaseColumnHeader<
   TFeatures extends TableFeatures,
   TData extends RowData,
@@ -118,7 +143,7 @@ function BaseColumnHeader<
   title,
   className,
 }: BaseColumnHeaderProps<TFeatures, TData>) {
-  if (!column.getCanSort()) {
+  if (!canRenderSortHeader(table, column)) {
     return <div className={cn(className)}>{title}</div>;
   }
 
@@ -204,7 +229,7 @@ function wrapSortableHeader<
         : (rawHeader ?? context.column.id);
 
     const sortableColumn = context.column as unknown as SortableColumn;
-    if (!sortableColumn.getCanSort()) {
+    if (!canRenderSortHeader(context.table, sortableColumn)) {
       return title;
     }
 
@@ -225,35 +250,83 @@ function wrapSortableHeader<
   } as ColumnDef<TFeatures, TData, TValue>;
 }
 
-export function useRouterSorting(config: RouterSortingOptions | undefined): {
+function resolveColumnId(
+  columnDef: Record<string, unknown>,
+): string | undefined {
+  if (typeof columnDef.id === "string") {
+    return columnDef.id;
+  }
+  if (typeof columnDef.accessorKey === "string") {
+    return columnDef.accessorKey.replaceAll(".", "_");
+  }
+  return undefined;
+}
+
+function extractSortFields(columns: ReadonlyArray<unknown>): SortFieldMap {
+  const fields: Record<string, string> = {};
+
+  const visit = (defs: ReadonlyArray<unknown>) => {
+    for (const def of defs) {
+      if (!def || typeof def !== "object") {
+        continue;
+      }
+      const record = def as Record<string, unknown>;
+      const nested = record.columns;
+      if (Array.isArray(nested) && nested.length > 0) {
+        visit(nested);
+        continue;
+      }
+      const sortField = (record.meta as ColumnMeta | undefined)?.sortField;
+      if (!sortField) {
+        continue;
+      }
+      const id = resolveColumnId(record);
+      if (id) {
+        fields[id] = sortField;
+      }
+    }
+  };
+
+  visit(columns);
+  return fields;
+}
+
+export function useRouterSorting<
+  TFeatures extends TableFeatures,
+  TData extends RowData,
+>(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  columns: ReadonlyArray<ColumnDef<TFeatures, TData, any>>,
+  config?: RouterSortingOptions,
+): {
   sorting: SortingState | undefined;
   onSortingChange: ((updater: Updater<SortingState>) => void) | undefined;
 } {
   const navigate = useNavigate();
+  const isSyncEnabled = Boolean(config && config.syncSearchParams !== false);
   const paramKey = config?.searchParam ?? "order_by";
   const rawOrder = useSearch({
     strict: false,
-    select: (search) => (search as Record<string, unknown>)[paramKey],
+    select: (search) =>
+      isSyncEnabled ? (search as Record<string, unknown>)[paramKey] : undefined,
   });
 
+  const fields = useMemo(() => extractSortFields(columns), [columns]);
+
   const sorting = useMemo(() => {
-    if (!config) {
+    if (!config || config.syncSearchParams === false) {
       return undefined;
     }
-    const orderBy = readOrder(rawOrder, config.fields);
-    return orderByToSortingState(orderBy, config.fields);
-  }, [config, rawOrder]);
+    const orderBy = readOrder(rawOrder, fields);
+    return orderByToSortingState(orderBy, fields);
+  }, [config, fields, rawOrder]);
 
   const onSortingChange = useCallback(
     (updater: Updater<SortingState>) => {
-      if (!config) {
+      if (!config || config.syncSearchParams === false) {
         return;
       }
-      const nextOrderBy = sortingStateToOrderBy(
-        updater,
-        sorting ?? [],
-        config.fields,
-      );
+      const nextOrderBy = sortingStateToOrderBy(updater, sorting ?? [], fields);
 
       void navigate({
         search: ((prev: Record<string, unknown>) => ({
@@ -266,12 +339,12 @@ export function useRouterSorting(config: RouterSortingOptions | undefined): {
           : {}),
       });
     },
-    [config, navigate, paramKey, sorting],
+    [config, fields, navigate, paramKey, sorting],
   );
 
   return {
     sorting,
-    onSortingChange: config ? onSortingChange : undefined,
+    onSortingChange: isSyncEnabled ? onSortingChange : undefined,
   };
 }
 
@@ -293,6 +366,7 @@ export interface TableMeta {
 
 const features = tableFeatures({
   tableMeta: metaHelper<TableMeta>(),
+  columnMeta: metaHelper<ColumnMeta>(),
   rowSortingFeature,
   routerSortingFeature,
 });
@@ -406,6 +480,7 @@ export const {
 
 export const useAppTable: typeof useBaseAppTable = (tableOptions, selector) => {
   const { sorting, onSortingChange } = useRouterSorting(
+    tableOptions.columns,
     tableOptions.routerSorting,
   );
 

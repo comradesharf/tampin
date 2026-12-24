@@ -16,21 +16,12 @@ import {
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { type SortFieldMap, readOrder } from "@/lib/table-sorting";
 import { Role, type User } from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 
-const sortFields = {
-  name: "first_name",
-  email: "email",
-  role: "role",
-  isVerified: "is_verified",
-  savingsAmount: "savings_amount",
-} as const satisfies SortFieldMap;
-
 export const Route = createFileRoute("/data-table")({
   validateSearch: (search: Record<string, unknown>) => ({
-    order_by: readOrder(search.order_by, sortFields),
+    order_by: typeof search.order_by === "string" ? search.order_by : undefined,
   }),
   component: RouteComponent,
 });
@@ -70,15 +61,18 @@ function RouteComponent() {
         columnHelper.display({
           id: "name",
           enableSorting: true,
+          meta: { sortField: "first_name" },
           header: () => <Trans>Name</Trans>,
           cell: ({ row }) =>
             `${row.original.firstName} ${row.original.lastName}`.trim(),
         }),
         columnHelper.accessor("email", {
+          meta: { sortField: "email" },
           header: () => <Trans>Email</Trans>,
           cell: (info) => info.getValue(),
         }),
         columnHelper.accessor("role", {
+          meta: { sortField: "role" },
           header: () => <Trans>Role</Trans>,
           cell: (info) =>
             info.getValue() === Role.ADMIN ? (
@@ -88,11 +82,13 @@ function RouteComponent() {
             ),
         }),
         columnHelper.accessor("isVerified", {
+          meta: { sortField: "is_verified" },
           header: () => <Trans>Verified</Trans>,
           cell: (info) =>
             info.getValue() ? <Trans>Yes</Trans> : <Trans>No</Trans>,
         }),
         columnHelper.accessor("savingsAmount", {
+          meta: { sortField: "savings_amount" },
           header: () => <Trans>Savings</Trans>,
           cell: (info) => currencyFormatter.format(info.getValue()),
         }),
@@ -104,7 +100,7 @@ function RouteComponent() {
     data: rows,
     columns,
     routerSorting: {
-      fields: sortFields,
+      syncSearchParams: true,
     },
     meta: {
       query: {
