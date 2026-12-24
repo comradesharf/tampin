@@ -46,7 +46,7 @@ export function DateTimeFormatter({
   }
 
   return (
-    <time {...props} dateTime={date.toISOString()}>
+    <time suppressHydrationWarning {...props} dateTime={date.toISOString()}>
       {formatted}
     </time>
   );
@@ -70,5 +70,9 @@ export function DateTimeRangeFormatter({
     return <>{defaultValue}</>;
   }
 
-  return <span {...props}>{formatted}</span>;
+  return (
+    <span suppressHydrationWarning {...props}>
+      {formatted}
+    </span>
+  );
 }

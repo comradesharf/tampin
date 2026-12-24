@@ -122,22 +122,25 @@ test("NumberInput matches Input with stacked controls on the right", async () =>
   await expect.element(standard).toBeVisible();
   const inputs = container.querySelectorAll("input");
   const inputEl = inputs[0]!;
+  const groupEl = inputEl.closest('[data-slot="input-group"]')!;
   const standardEl = inputs[1]!;
   for (const property of [
     "height",
     "borderRadius",
     "borderColor",
     "backgroundColor",
-    "paddingLeft",
-    "fontSize",
-    "textAlign",
   ] as const) {
+    expect(getComputedStyle(groupEl)[property]).toBe(
+      getComputedStyle(standardEl)[property],
+    );
+  }
+  for (const property of ["paddingLeft", "fontSize", "textAlign"] as const) {
     expect(getComputedStyle(inputEl)[property]).toBe(
       getComputedStyle(standardEl)[property],
     );
   }
 
-  const field = inputEl.getBoundingClientRect();
+  const field = groupEl.getBoundingClientRect();
   const up = container
     .querySelector('button[aria-label="Increase"]')!
     .getBoundingClientRect();

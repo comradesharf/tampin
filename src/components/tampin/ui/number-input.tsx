@@ -7,6 +7,7 @@ import { useLingui } from "@lingui/react/macro";
 import { definePrimitive } from "@ui-sdk/core";
 import { usePart, usePrimitive } from "@ui-sdk/react/primitive";
 import { buttonVariants } from "@/components/ui/button";
+import { InputGroup } from "@/components/ui/input-group";
 
 const stepButtonClass = cn(
   buttonVariants({ variant: "ghost", size: "icon-xs" }),
@@ -617,10 +618,11 @@ function NumberInputBase(props: NumberInputProps & { grouped: boolean }) {
     handleStep(event.deltaY < 0 ? 1 : -1, "default");
   };
 
+  // Inherit height, border, radius, background, focus, and invalid rings from
+  // @/components/ui/input-group without mounting a second @ui-sdk/react/input
+  // primitive inside numberFieldPrimitive's control slot.
   const inputClassName = cn(
-    "h-8 w-full min-w-0 rounded-2xl border border-transparent bg-input/50 py-1 pr-9 pl-2.5 text-base tabular-nums transition-[color,box-shadow] duration-200 outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-    grouped &&
-      "rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent",
+    "h-full w-full min-w-0 flex-1 rounded-none border-0 bg-transparent py-0.5 pr-7 pl-2.5 text-sm tabular-nums shadow-none ring-0 outline-none placeholder:text-muted-foreground focus-visible:ring-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:ring-0 dark:bg-transparent",
     className,
   );
 
@@ -631,122 +633,123 @@ function NumberInputBase(props: NumberInputProps & { grouped: boolean }) {
       ? (draft ?? canonicalString)
       : undefined;
 
+  const groupPart = usePart(
+    primitive,
+    "group",
+    {},
+    {
+      className: "relative flex h-full w-full min-w-0 flex-1 items-center",
+      children: (
+        <>
+          {usePart(
+            primitive,
+            "control",
+            {},
+            {
+              render: (slotProps) => {
+                const { ref: controlRef, ...restSlotProps } =
+                  slotProps as typeof slotProps & {
+                    ref?: React.Ref<HTMLInputElement>;
+                  };
+                return (
+                  <NumericFormat
+                    {...restSlotProps}
+                    {...control}
+                    getInputRef={controlRef}
+                    customInput={DisplayInput}
+                    displayValue={displayValue}
+                    onSyncFocus={handleFocus}
+                    id={id}
+                    name={name}
+                    placeholder={placeholder}
+                    disabled={disabled}
+                    readOnly={readOnly}
+                    required={required}
+                    data-slot="input-group-control"
+                    className={inputClassName}
+                    value={
+                      focused ? (draft ?? canonicalString) : canonicalString
+                    }
+                    valueIsNumericString
+                    allowNegative={allowNegative}
+                    thousandSeparator={
+                      useUnformattedEditing ? false : meta.thousandSeparator
+                    }
+                    thousandsGroupStyle={meta.thousandsGroupStyle}
+                    decimalSeparator={
+                      useUnformattedEditing ? "." : meta.decimalSeparator
+                    }
+                    decimalScale={
+                      isBigInt
+                        ? bigIntScale
+                        : useUnformattedEditing
+                          ? undefined
+                          : meta.scale
+                    }
+                    prefix={useUnformattedEditing ? undefined : meta.prefix}
+                    suffix={useUnformattedEditing ? undefined : meta.suffix}
+                    inputMode={
+                      isBigInt && bigIntScale === 0 ? "numeric" : "decimal"
+                    }
+                    onBlur={handleBlur}
+                    onKeyDown={handleKeyDown}
+                    onWheel={handleWheel}
+                    onValueChange={handleNumericValueChange}
+                  />
+                );
+              },
+            },
+            "input",
+          )}
+          <div className="absolute inset-y-0.5 right-0.5 grid w-5 grid-rows-2 overflow-hidden rounded-r-sm">
+            {usePart(
+              primitive,
+              "increment",
+              {},
+              {
+                "aria-label": t`Increase`,
+                className: stepButtonClass,
+                onMouseDown: (event: React.MouseEvent<HTMLButtonElement>) =>
+                  event.preventDefault(),
+                children: (
+                  <ChevronUpIcon aria-hidden="true" className="size-2.5" />
+                ),
+              },
+              "button",
+            )}
+            {usePart(
+              primitive,
+              "decrement",
+              {},
+              {
+                "aria-label": t`Decrease`,
+                className: stepButtonClass,
+                onMouseDown: (event: React.MouseEvent<HTMLButtonElement>) =>
+                  event.preventDefault(),
+                children: (
+                  <ChevronDownIcon aria-hidden="true" className="size-2.5" />
+                ),
+              },
+              "button",
+            )}
+          </div>
+        </>
+      ),
+    },
+  );
+
   return usePart(
     primitive,
     "root",
     {},
     {
       className: grouped ? "min-w-0 flex-1" : undefined,
-      children: usePart(
-        primitive,
-        "group",
-        {},
-        {
-          className: "relative",
-          children: (
-            <>
-              {usePart(
-                primitive,
-                "control",
-                {},
-                {
-                  render: (slotProps) => {
-                    const { ref: controlRef, ...restSlotProps } =
-                      slotProps as typeof slotProps & {
-                        ref?: React.Ref<HTMLInputElement>;
-                      };
-                    return (
-                      <NumericFormat
-                        {...restSlotProps}
-                        {...control}
-                        getInputRef={controlRef}
-                        customInput={DisplayInput}
-                        displayValue={displayValue}
-                        onSyncFocus={handleFocus}
-                        id={id}
-                        name={name}
-                        placeholder={placeholder}
-                        disabled={disabled}
-                        readOnly={readOnly}
-                        required={required}
-                        data-slot={
-                          grouped
-                            ? "input-group-control"
-                            : restSlotProps["data-slot"]
-                        }
-                        className={inputClassName}
-                        value={
-                          focused ? (draft ?? canonicalString) : canonicalString
-                        }
-                        valueIsNumericString
-                        allowNegative={allowNegative}
-                        thousandSeparator={
-                          useUnformattedEditing ? false : meta.thousandSeparator
-                        }
-                        thousandsGroupStyle={meta.thousandsGroupStyle}
-                        decimalSeparator={
-                          useUnformattedEditing ? "." : meta.decimalSeparator
-                        }
-                        decimalScale={
-                          isBigInt
-                            ? bigIntScale
-                            : useUnformattedEditing
-                              ? undefined
-                              : meta.scale
-                        }
-                        prefix={useUnformattedEditing ? undefined : meta.prefix}
-                        suffix={useUnformattedEditing ? undefined : meta.suffix}
-                        inputMode={
-                          isBigInt && bigIntScale === 0 ? "numeric" : "decimal"
-                        }
-                        onBlur={handleBlur}
-                        onKeyDown={handleKeyDown}
-                        onWheel={handleWheel}
-                        onValueChange={handleNumericValueChange}
-                      />
-                    );
-                  },
-                },
-                "input",
-              )}
-              <div className="absolute inset-y-0.5 right-1 grid w-6 grid-rows-2 overflow-hidden rounded-r-md">
-                {usePart(
-                  primitive,
-                  "increment",
-                  {},
-                  {
-                    "aria-label": t`Increase`,
-                    className: stepButtonClass,
-                    onMouseDown: (event: React.MouseEvent<HTMLButtonElement>) =>
-                      event.preventDefault(),
-                    children: (
-                      <ChevronUpIcon aria-hidden="true" className="size-3.5" />
-                    ),
-                  },
-                  "button",
-                )}
-                {usePart(
-                  primitive,
-                  "decrement",
-                  {},
-                  {
-                    "aria-label": t`Decrease`,
-                    className: stepButtonClass,
-                    onMouseDown: (event: React.MouseEvent<HTMLButtonElement>) =>
-                      event.preventDefault(),
-                    children: (
-                      <ChevronDownIcon
-                        aria-hidden="true"
-                        className="size-3.5"
-                      />
-                    ),
-                  },
-                  "button",
-                )}
-              </div>
-            </>
-          ),
-        },
+      children: grouped ? (
+        groupPart
+      ) : (
+        <InputGroup data-disabled={disabled ? "true" : undefined}>
+          {groupPart}
+        </InputGroup>
       ),
     },
   );

@@ -619,6 +619,7 @@
         "lucide-react",
         "react-number-format@^5.4.5"
       ],
+      "registryDependencies": ["button", "input-group"],
       "files": [
         {
           "path": "src/components/tampin/ui/number-input.tsx",
