@@ -69,3 +69,13 @@ message User {
     }
   }];
 }
+
+message RoleInfo {
+  Role role = 1 [(buf.validate.field).enum = {
+    defined_only: true
+    not_in: [0]
+  }];
+  string name = 2;
+  string description = 3;
+  int32 user_count = 4 [(buf.validate.field).int32.gte = 0];
+}

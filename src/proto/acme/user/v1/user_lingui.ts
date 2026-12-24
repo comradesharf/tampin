@@ -12,6 +12,15 @@ export function getValidationMessage(ruleId: string): MessageDescriptor | undefi
 
 /** Overrides use JavaScript field names; $message targets message-level rules. */
 export type ValidationMessagesByType = {
+  "acme.user.v1.RoleInfo": {
+    "role"?: {
+      "enum.defined_only"?: MessageDescriptor;
+      "enum.not_in"?: MessageDescriptor;
+    };
+    "userCount"?: {
+      "int32.gte"?: MessageDescriptor;
+    };
+  };
   "acme.user.v1.User": {
     "age"?: {
       "uint32.lte"?: MessageDescriptor;
@@ -51,5 +60,7 @@ export type ValidationMessagesByType = {
     };
   };
 };
+
+export type RoleInfoMessages = ValidationMessagesByType["acme.user.v1.RoleInfo"];
 
 export type UserMessages = ValidationMessagesByType["acme.user.v1.User"];

@@ -79,7 +79,7 @@ msgstr "Allow deletion"
 #~ msgid "Are you absolutely sure?"
 #~ msgstr "Are you absolutely sure?"
 
-#: src/components/tampin/ui/data-table.tsx:142
+#: src/components/tampin/ui/data-table.tsx:160
 msgid "Asc"
 msgstr "Asc"
 
@@ -90,7 +90,7 @@ msgstr "Asc"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/components/tampin/ui/data-table.tsx:154
+#: src/components/tampin/ui/data-table.tsx:172
 msgid "Clear"
 msgstr "Clear"
 
@@ -129,10 +129,11 @@ msgstr "Could not update the user. Please try again."
 msgid "Decrease"
 msgstr "Decrease"
 
-#: src/components/tampin/ui/data-table.tsx:146
+#: src/components/tampin/ui/data-table.tsx:164
 msgid "Desc"
 msgstr "Desc"
 
+#: src/routes/data-table-sorted.tsx:86
 #: src/routes/form-dialog.dialog.tsx:182
 #: src/routes/form-drawer.drawer.tsx:184
 #: src/routes/form-sheet.sheet.tsx:184
@@ -219,6 +220,11 @@ msgstr "Enter a valid email address."
 msgid "Enter the user’s details."
 msgstr "Enter the user’s details."
 
+#: src/routes/data-table-sorted.tsx:117
+#: src/routes/data-table-sorted.tsx:119
+msgid "Failed to load roles."
+msgstr "Failed to load roles."
+
 #: src/routes/data-table.tsx:144
 msgid "Failed to load the next page of users."
 msgstr "Failed to load the next page of users."
@@ -268,11 +274,11 @@ msgstr "Last Name"
 msgid "Last name must be 64 characters or fewer."
 msgstr "Last name must be 64 characters or fewer."
 
-#: src/components/tampin/ui/data-table.tsx:81
+#: src/components/tampin/ui/data-table.tsx:93
 msgid "Load more"
 msgstr "Load more"
 
-#: src/components/tampin/ui/data-table.tsx:81
+#: src/components/tampin/ui/data-table.tsx:93
 msgid "Loading…"
 msgstr "Loading…"
 
@@ -280,6 +286,7 @@ msgstr "Loading…"
 #~ msgid "Lookup ID"
 #~ msgstr "Lookup ID"
 
+#: src/routes/data-table-sorted.tsx:72
 #: src/routes/data-table.tsx:85
 msgid "Name"
 msgstr "Name"
@@ -288,7 +295,7 @@ msgstr "Name"
 msgid "No"
 msgstr "No"
 
-#: src/components/tampin/ui/data-table.tsx:241
+#: src/components/tampin/ui/data-table.tsx:271
 msgid "No results found."
 msgstr "No results found."
 
@@ -363,6 +370,7 @@ msgstr "Remove verification?"
 msgid "Reset"
 msgstr "Reset"
 
+#: src/routes/data-table-sorted.tsx:78
 #: src/routes/data-table.tsx:98
 #: src/routes/form-dialog.dialog.tsx:121
 #: src/routes/form-drawer.drawer.tsx:123
@@ -370,6 +378,10 @@ msgstr "Reset"
 #: src/routes/form.tsx:116
 msgid "Role"
 msgstr "Role"
+
+#: src/routes/data-table-sorted.tsx:128
+msgid "Roles"
+msgstr "Roles"
 
 #: src/routes/data-table.tsx:116
 msgid "Savings"
@@ -428,9 +440,14 @@ msgstr "Select valid notification channels."
 msgid "Select valid notification topics."
 msgstr "Select valid notification topics."
 
+#: src/routes/data-table-sorted.tsx:145
 #: src/routes/data-table.tsx:173
 msgid "Simulate empty"
 msgstr "Simulate empty"
+
+#: src/routes/data-table-sorted.tsx:155
+msgid "Simulate error"
+msgstr "Simulate error"
 
 #: src/routes/data-table.tsx:183
 msgid "Simulate next-page error"
@@ -446,6 +463,10 @@ msgstr "Simulate next-page error"
 #: src/routes/form.tsx:51
 msgid "SMS"
 msgstr "SMS"
+
+#: src/routes/data-table-sorted.tsx:131
+msgid "Sortable, unpaginated list of roles powered by DataTable, AIP-132 order_by, and Connect Query."
+msgstr "Sortable, unpaginated list of roles powered by DataTable, AIP-132 order_by, and Connect Query."
 
 #: src/routes/form-dialog.dialog.tsx:250
 #: src/routes/form-drawer.drawer.tsx:252
@@ -540,6 +561,7 @@ msgstr "User"
 msgid "update_user_id_required"
 msgstr "User ID is required for updates"
 
+#: src/routes/data-table-sorted.tsx:92
 #: src/routes/data-table.tsx:156
 msgid "Users"
 msgstr "Users"

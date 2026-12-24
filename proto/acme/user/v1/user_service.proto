@@ -15,6 +15,9 @@ service UserService {
   rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
     option idempotency_level = NO_SIDE_EFFECTS;
   }
+  rpc ListRoles(ListRolesRequest) returns (ListRolesResponse) {
+    option idempotency_level = NO_SIDE_EFFECTS;
+  }
   rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
     option idempotency_level = IDEMPOTENT;
   }
@@ -85,6 +88,16 @@ message ListUsersRequest {
 message ListUsersResponse {
   repeated User users = 1;
   string next_page_token = 2;
+}
+
+message ListRolesRequest {
+  // AIP-132 order by over name, role, and user_count.
+  // Example: user_count desc
+  string order_by = 1 [(buf.validate.field).string.max_len = 256];
+}
+
+message ListRolesResponse {
+  repeated RoleInfo roles = 1;
 }
 
 message UpdateUserRequest {

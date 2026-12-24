@@ -127,6 +127,53 @@ function compareByOrder(
   return a.email.localeCompare(b.email) || a.id.localeCompare(b.id);
 }
 
+const mockRoles = [
+  {
+    role: Role.ADMIN,
+    name: "Admin",
+    description: "Full access to manage users and settings.",
+    userCount: mockUsers.filter((item) => item.role === Role.ADMIN).length,
+  },
+  {
+    role: Role.USER,
+    name: "User",
+    description: "Standard access to view and update own profile.",
+    userCount: mockUsers.filter((item) => item.role === Role.USER).length,
+  },
+];
+
+function compareRolesByOrder(
+  a: (typeof mockRoles)[number],
+  b: (typeof mockRoles)[number],
+  orderBy: string,
+): number {
+  const trimmed = orderBy.trim();
+  const isDesc = trimmed.endsWith(" desc");
+  const field = isDesc ? trimmed.slice(0, -" desc".length) : trimmed;
+  const direction = isDesc ? -1 : 1;
+
+  let result = 0;
+  switch (field) {
+    case "name":
+      result = a.name.localeCompare(b.name);
+      break;
+    case "role":
+      result = a.role - b.role;
+      break;
+    case "user_count":
+      result = a.userCount - b.userCount;
+      break;
+    default:
+      break;
+  }
+
+  if (result !== 0) {
+    return result * direction;
+  }
+
+  return a.role - b.role;
+}
+
 export function createMockTransport() {
   const user = {
     id: sampleLookupId,
@@ -169,6 +216,15 @@ export function createMockTransport() {
           nextOffset < filtered.length ? String(nextOffset) : "";
 
         return { users, nextPageToken };
+      },
+      async listRoles({ orderBy }) {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+
+        const roles = [...mockRoles].sort((a, b) =>
+          compareRolesByOrder(a, b, orderBy),
+        );
+
+        return { roles };
       },
       async updateUser({ user: changes }) {
         await new Promise((resolve) => setTimeout(resolve, 5000));

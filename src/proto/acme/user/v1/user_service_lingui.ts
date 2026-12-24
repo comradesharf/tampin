@@ -45,6 +45,16 @@ export type ValidationMessagesByType = {
       "$fields"?: ValidationMessagesByType["acme.user.v1.User"];
     };
   };
+  "acme.user.v1.ListRolesRequest": {
+    "orderBy"?: {
+      "string.max_len"?: MessageDescriptor;
+    };
+  };
+  "acme.user.v1.ListRolesResponse": {
+    "roles"?: {
+      "$fields"?: ValidationMessagesByType["acme.user.v1.RoleInfo"];
+    };
+  };
   "acme.user.v1.ListUsersRequest": {
     "pageSize"?: {
       "int32.gte"?: MessageDescriptor;
@@ -62,6 +72,15 @@ export type ValidationMessagesByType = {
   "acme.user.v1.ListUsersResponse": {
     "users"?: {
       "$fields"?: ValidationMessagesByType["acme.user.v1.User"];
+    };
+  };
+  "acme.user.v1.RoleInfo": {
+    "role"?: {
+      "enum.defined_only"?: MessageDescriptor;
+      "enum.not_in"?: MessageDescriptor;
+    };
+    "userCount"?: {
+      "int32.gte"?: MessageDescriptor;
     };
   };
   "acme.user.v1.UpdateUserRequest": {
@@ -127,6 +146,10 @@ export type CreateUserResponseMessages = ValidationMessagesByType["acme.user.v1.
 export type GetUserRequestMessages = ValidationMessagesByType["acme.user.v1.GetUserRequest"];
 
 export type GetUserResponseMessages = ValidationMessagesByType["acme.user.v1.GetUserResponse"];
+
+export type ListRolesRequestMessages = ValidationMessagesByType["acme.user.v1.ListRolesRequest"];
+
+export type ListRolesResponseMessages = ValidationMessagesByType["acme.user.v1.ListRolesResponse"];
 
 export type ListUsersRequestMessages = ValidationMessagesByType["acme.user.v1.ListUsersRequest"];
 

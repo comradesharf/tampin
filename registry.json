@@ -645,6 +645,67 @@
           "target": "proto/google/api/field_behavior_pb.ts"
         }
       ]
+    },
+    {
+      "name": "list-roles",
+      "type": "registry:block",
+      "title": "List roles table",
+      "description": "Sortable, unpaginated list of roles powered by DataTable, AIP-132 order_by, and Connect Query using the sample UserService.",
+      "dependencies": [
+        "@bufbuild/protobuf",
+        "@connectrpc/connect-query",
+        "@lingui/react",
+        "@tanstack/react-router"
+      ],
+      "registryDependencies": [
+        "comradesharf/tampin/data-table",
+        "alert",
+        "card",
+        "label",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "src/routes/data-table-sorted.tsx",
+          "type": "registry:file",
+          "target": "routes/data-table-sorted.tsx"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_service_pb.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_service_pb.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_service_lingui.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_service_lingui.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_pb.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_pb.ts"
+        },
+        {
+          "path": "src/proto/acme/user/v1/user_lingui.ts",
+          "type": "registry:file",
+          "target": "proto/acme/user/v1/user_lingui.ts"
+        },
+        {
+          "path": "src/proto/buf/validate/validate_pb.ts",
+          "type": "registry:file",
+          "target": "proto/buf/validate/validate_pb.ts"
+        },
+        {
+          "path": "src/proto/protovalidate/lingui/v1/options_pb.ts",
+          "type": "registry:file",
+          "target": "proto/protovalidate/lingui/v1/options_pb.ts"
+        },
+        {
+          "path": "src/proto/google/api/field_behavior_pb.ts",
+          "type": "registry:file",
+          "target": "proto/google/api/field_behavior_pb.ts"
+        }
+      ]
     }
   ]
 }

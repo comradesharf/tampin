@@ -39,6 +39,10 @@ function RouteComponent() {
           command="pnpm dlx shadcn add comradesharf/tampin/data-table"
           src="/data-table"
         />
+        <Preview
+          command="pnpm dlx shadcn add comradesharf/tampin/list-roles"
+          src="/data-table-sorted"
+        />
       </div>
     </div>
   );
