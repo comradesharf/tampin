@@ -8,7 +8,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@/components/tampin/ui/sheet";
+} from "@/components/tampin/forms/ui/sheet";
 
 export const {
   withForm,

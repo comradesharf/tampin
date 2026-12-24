@@ -1,9 +1,9 @@
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { page } from "@rstest/browser";
+import { render } from "@rstest/browser-react";
 import { useAppForm } from "@/components/tampin/forms/base";
 import { expect, test } from "@rstest/core";
-import { fireEvent, render, waitFor } from "@testing-library/react";
 
 const i18n = setupI18n({ locale: "en", messages: { en: {} } });
 
@@ -71,75 +71,81 @@ function SingleToggleGroupForm() {
 }
 
 test("multiple toggle group preserves typed values, disabled options, and reset", async () => {
-  const view = render(
+  await render(
     <I18nProvider i18n={i18n}>
       <MultiToggleGroupForm />
     </I18nProvider>,
   );
-  const first = await view.findByRole("button", { name: "Default" });
-  expect(first.getAttribute("aria-pressed")).toBe("true");
-  const output = view.getByRole("status");
+  const first = page.getByRole("button", { name: "Default" });
+  await expect.element(first).toHaveAttribute("aria-pressed", "true");
+  const output = page.getByRole("status");
 
-  fireEvent.click(view.getByRole("button", { name: "0" }));
-  await waitFor(() => expect(output.textContent).toBe('[0,"0"]'));
-  fireEvent.click(view.getByRole("button", { name: "Push" }));
-  await waitFor(() => expect(output.textContent).toBe('[0,"0","push"]'));
-  fireEvent.click(view.getByRole("button", { name: "Unavailable" }));
-  fireEvent.click(first);
-  await waitFor(() => expect(output.textContent).toBe('["0","push"]'));
+  await page.getByRole("button", { name: "0" }).click();
+  await expect.element(output).toHaveText('[0,"0"]');
+  await page.getByRole("button", { name: "Push" }).click();
+  await expect.element(output).toHaveText('[0,"0","push"]');
+  await page
+    .getByRole("button", { name: "Unavailable" })
+    .click({ force: true });
+  await first.click();
+  await expect.element(output).toHaveText('["0","push"]');
 
-  fireEvent.click(view.getByText("Reset"));
-  await waitFor(() => expect(output.textContent).toBe("[0]"));
-  expect(first.getAttribute("aria-pressed")).toBe("true");
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect.element(output).toHaveText("[0]");
+  await expect.element(first).toHaveAttribute("aria-pressed", "true");
 });
 
 test("multiple toggle group validates once focus leaves the group", async () => {
-  const view = render(
+  const { container } = await render(
     <I18nProvider i18n={i18n}>
       <MultiToggleGroupForm />
     </I18nProvider>,
   );
-  const first = await view.findByRole("button", { name: "Default" });
-  first.focus();
+  const first = page.getByRole("button", { name: "Default" });
+  await expect.element(first).toBeVisible();
+  const group = container.querySelector('[data-slot="toggle-group"]')!;
+  const items = group.querySelectorAll<HTMLElement>("button");
+  const reset = Array.from(
+    container.querySelectorAll<HTMLElement>("button"),
+  ).find((el) => el.textContent?.trim() === "Reset")!;
+  await first.focus();
   await page.keyboard.press("Space");
   await page.keyboard.press("ArrowRight");
-  expect(document.activeElement).toBe(view.getByRole("button", { name: "0" }));
-  expect(view.queryByRole("alert")).toBeNull();
+  expect(document.activeElement).toBe(items[1]);
+  await expect.element(page.getByRole("alert")).not.toBeVisible();
 
   await page.keyboard.tab();
-  expect(document.activeElement).toBe(view.getByText("Reset"));
-  expect((await view.findByRole("alert")).textContent).toBe("Select a channel");
-  expect(
-    first.closest('[data-slot="toggle-group"]')?.getAttribute("aria-invalid"),
-  ).toBe("true");
+  expect(document.activeElement).toBe(reset);
+  await expect.element(page.getByRole("alert")).toHaveText("Select a channel");
+  expect(group.getAttribute("aria-invalid")).toBe("true");
 
-  fireEvent.click(view.getByText("Reset"));
-  await waitFor(() => expect(view.queryByRole("alert")).toBeNull());
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect.element(page.getByRole("alert")).not.toBeVisible();
 });
 
 test("single toggle group selects, deselects to null, and preserves typed values", async () => {
-  const view = render(
+  await render(
     <I18nProvider i18n={i18n}>
       <SingleToggleGroupForm />
     </I18nProvider>,
   );
-  const left = await view.findByRole("button", { name: "Left" });
-  const one = view.getByRole("button", { name: "One" });
-  const output = view.getByRole("status");
+  const left = page.getByRole("button", { name: "Left" });
+  const one = page.getByRole("button", { name: "One" });
+  const output = page.getByRole("status");
 
-  expect(left.getAttribute("aria-pressed")).toBe("true");
-  expect(output.textContent).toBe("1");
+  await expect.element(left).toHaveAttribute("aria-pressed", "true");
+  await expect.element(output).toHaveText("1");
 
-  fireEvent.click(one);
-  await waitFor(() => expect(output.textContent).toBe('"1"'));
-  expect(left.getAttribute("aria-pressed")).toBe("false");
-  expect(one.getAttribute("aria-pressed")).toBe("true");
+  await one.click();
+  await expect.element(output).toHaveText('"1"');
+  await expect.element(left).toHaveAttribute("aria-pressed", "false");
+  await expect.element(one).toHaveAttribute("aria-pressed", "true");
 
-  fireEvent.click(one);
-  await waitFor(() => expect(output.textContent).toBe("null"));
-  expect(one.getAttribute("aria-pressed")).toBe("false");
+  await one.click();
+  await expect.element(output).toHaveText("null");
+  await expect.element(one).toHaveAttribute("aria-pressed", "false");
 
-  fireEvent.click(view.getByText("Reset"));
-  await waitFor(() => expect(output.textContent).toBe("1"));
-  expect(left.getAttribute("aria-pressed")).toBe("true");
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect.element(output).toHaveText("1");
+  await expect.element(left).toHaveAttribute("aria-pressed", "true");
 });

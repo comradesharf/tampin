@@ -1,8 +1,8 @@
 import * as React from "react"
 import * as AlertDialogPrimitive from "@ui-sdk/react/alert-dialog"
-import { cn } from "cn"
+import {cn} from "cn"
 
-import { Button } from "@/components/ui/button"
+import {Button} from "@/components/ui/button"
 
 function AlertDialog({
   ...props

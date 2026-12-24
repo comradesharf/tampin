@@ -1,6 +1,7 @@
 import { useAppForm } from "@/components/tampin/forms/base";
+import { page } from "@rstest/browser";
+import { render } from "@rstest/browser-react";
 import { expect, test } from "@rstest/core";
-import { fireEvent, render, waitFor } from "@testing-library/react";
 
 function SelectForm() {
   const form = useAppForm({ defaultValues: { role: "viewer" } });
@@ -35,24 +36,21 @@ function SelectForm() {
 }
 
 test("select binds field value, label, validation, and reset", async () => {
-  const view = render(<SelectForm />);
-  const trigger = await view.findByRole("combobox", { name: "Role" });
-  expect(trigger.id).toMatch(/^form-.+-input-role$/);
-  expect(trigger.textContent).toContain("viewer");
-  expect(trigger.getAttribute("aria-invalid")).toBe("false");
-  expect(view.container.querySelector('[name="role"]')).not.toBeNull();
-  fireEvent.click(trigger);
-  fireEvent.click(await view.findByRole("option", { name: "editor" }));
-  await waitFor(() =>
-    expect(view.getByRole("status").textContent).toBe("editor"),
-  );
-  fireEvent.blur(trigger);
-  await waitFor(() =>
-    expect(trigger.getAttribute("aria-invalid")).toBe("true"),
-  );
-  fireEvent.click(view.getByRole("button", { name: "Reset" }));
-  await waitFor(() => {
-    expect(trigger.textContent).toContain("viewer");
-    expect(trigger.getAttribute("aria-invalid")).toBe("false");
-  });
+  const { container } = await render(<SelectForm />);
+  const trigger = page.getByRole("combobox", { name: "Role" });
+  await expect.element(trigger).toBeVisible();
+  const triggerEl = container.querySelector('[role="combobox"]')!;
+  expect(triggerEl.id).toMatch(/^form-.+-input-role$/);
+  expect(triggerEl.textContent).toContain("viewer");
+  expect(triggerEl.getAttribute("aria-invalid")).toBe("false");
+  expect(container.querySelector('[name="role"]')).not.toBeNull();
+  await trigger.click();
+  await page.getByRole("option", { name: "editor" }).click();
+  await expect.element(page.getByRole("status")).toHaveText("editor");
+  await trigger.focus();
+  await trigger.blur();
+  await expect.element(trigger).toHaveAttribute("aria-invalid", "true");
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect.element(trigger).toContainText("viewer");
+  await expect.element(trigger).toHaveAttribute("aria-invalid", "false");
 });

@@ -1,9 +1,9 @@
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { page } from "@rstest/browser";
+import { render } from "@rstest/browser-react";
 import { useAppForm } from "@/components/tampin/forms/base";
 import { expect, test } from "@rstest/core";
-import { fireEvent, render, waitFor } from "@testing-library/react";
 
 const i18n = setupI18n({ locale: "en", messages: { en: {} } });
 
@@ -34,30 +34,30 @@ function ToggleForm() {
 }
 
 test("toggle updates boolean state, validates on blur, and resets", async () => {
-  const view = render(
+  await render(
     <I18nProvider i18n={i18n}>
       <ToggleForm />
     </I18nProvider>,
   );
-  const toggle = await view.findByRole("button", { name: "Pin" });
-  const output = view.getByRole("status");
-  expect(toggle.getAttribute("aria-pressed")).toBe("false");
-  expect(output.textContent).toBe("false");
+  const toggle = page.getByRole("button", { name: "Pin" });
+  const output = page.getByRole("status");
+  await expect.element(toggle).toHaveAttribute("aria-pressed", "false");
+  await expect.element(output).toHaveText("false");
 
-  toggle.focus();
+  await toggle.focus();
   await page.keyboard.tab();
-  expect((await view.findByRole("alert")).textContent).toBe("Pin this user");
-  expect(toggle.getAttribute("aria-invalid")).toBe("true");
+  await expect.element(page.getByRole("alert")).toHaveText("Pin this user");
+  await expect.element(toggle).toHaveAttribute("aria-invalid", "true");
 
-  fireEvent.click(toggle);
-  await waitFor(() => expect(output.textContent).toBe("true"));
-  expect(toggle.getAttribute("aria-pressed")).toBe("true");
-  toggle.focus();
+  await toggle.click();
+  await expect.element(output).toHaveText("true");
+  await expect.element(toggle).toHaveAttribute("aria-pressed", "true");
+  await toggle.focus();
   await page.keyboard.tab();
-  expect(view.queryByRole("alert")).toBeNull();
-  expect(toggle.getAttribute("aria-invalid")).toBe("false");
+  await expect.element(page.getByRole("alert")).not.toBeVisible();
+  await expect.element(toggle).toHaveAttribute("aria-invalid", "false");
 
-  fireEvent.click(view.getByText("Reset"));
-  await waitFor(() => expect(output.textContent).toBe("false"));
-  expect(toggle.getAttribute("aria-pressed")).toBe("false");
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect.element(output).toHaveText("false");
+  await expect.element(toggle).toHaveAttribute("aria-pressed", "false");
 });

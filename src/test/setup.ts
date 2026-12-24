@@ -1,5 +1,7 @@
 import { afterEach } from "@rstest/core";
-import { cleanup } from "@testing-library/react";
+import { cleanup } from "@rstest/browser-react/pure";
 import "@/styles.css";
 
-afterEach(cleanup);
+afterEach(async () => {
+  await cleanup();
+});

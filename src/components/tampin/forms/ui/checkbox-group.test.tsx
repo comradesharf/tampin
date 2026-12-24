@@ -1,9 +1,9 @@
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { page } from "@rstest/browser";
+import { render } from "@rstest/browser-react";
 import { useAppForm } from "@/components/tampin/forms/base";
 import { expect, test } from "@rstest/core";
-import { fireEvent, render, waitFor } from "@testing-library/react";
 
 const i18n = setupI18n({ locale: "en", messages: { en: {} } });
 
@@ -58,51 +58,58 @@ function GroupForm() {
 }
 
 test("group preserves typed values, shadcn spacing, disabled options and reset", async () => {
-  const view = render(
+  const { container } = await render(
     <I18nProvider i18n={i18n}>
       <GroupForm />
     </I18nProvider>,
   );
-  const first = await view.findByRole("checkbox", { name: "Default" });
-  const group = first.closest('[data-slot="checkbox-group"]')!;
+  const first = page.getByRole("checkbox", { name: "Default" });
+  await expect.element(first).toBeVisible();
+  const group = container.querySelector('[data-slot="checkbox-group"]')!;
   expect(group.parentElement?.dataset.slot).toBe("field-set");
   expect(getComputedStyle(group).gap).toBe("12px");
   expect(getComputedStyle(group.parentElement!).gap).toBe("12px");
-  expect(first.getAttribute("aria-checked")).toBe("true");
-  const output = view.getByRole("status");
-  fireEvent.click(view.getByText("0"));
-  await waitFor(() => expect(output.textContent).toBe('[0,"0"]'));
-  fireEvent.click(view.getByText("admin"));
-  await waitFor(() => expect(output.textContent).toBe('[0,"0","admin"]'));
-  fireEvent.click(view.getByText("Unavailable"));
-  fireEvent.click(first);
-  await waitFor(() => expect(output.textContent).toBe('["0","admin"]'));
-  fireEvent.click(view.getByText("Reset"));
-  await waitFor(() => expect(output.textContent).toBe("[0]"));
-  expect(first.getAttribute("aria-checked")).toBe("true");
+  await expect.element(first).toHaveAttribute("aria-checked", "true");
+  const output = page.getByRole("status");
+  await page.getByText("0", { exact: true }).click();
+  await expect.element(output).toHaveText('[0,"0"]');
+  await page.getByText("admin", { exact: true }).click();
+  await expect.element(output).toHaveText('[0,"0","admin"]');
+  await page.getByText("Unavailable", { exact: true }).click({ force: true });
+  await first.click();
+  await expect.element(output).toHaveText('["0","admin"]');
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect.element(output).toHaveText("[0]");
+  await expect.element(first).toHaveAttribute("aria-checked", "true");
 });
 
 test("group validates once focus leaves all items", async () => {
-  const view = render(
+  const { container } = await render(
     <I18nProvider i18n={i18n}>
       <GroupForm />
     </I18nProvider>,
   );
-  const first = await view.findByRole("checkbox", { name: "Default" });
-  first.focus();
+  const first = page.getByRole("checkbox", { name: "Default" });
+  await expect.element(first).toBeVisible();
+  const checkboxes =
+    container.querySelectorAll<HTMLElement>('[role="checkbox"]');
+  const reset = Array.from(
+    container.querySelectorAll<HTMLElement>("button"),
+  ).find((el) => el.textContent?.trim() === "Reset")!;
+  await first.focus();
   await page.keyboard.press("Space");
   await page.keyboard.tab();
-  expect(document.activeElement).toBe(
-    view.getByRole("checkbox", { name: "0" }),
-  );
-  expect(view.queryByRole("alert")).toBeNull();
+  expect(document.activeElement).toBe(checkboxes[1]);
+  await expect.element(page.getByRole("alert")).not.toBeVisible();
   await page.keyboard.tab();
   await page.keyboard.tab();
-  expect(document.activeElement).toBe(view.getByText("Reset"));
-  expect((await view.findByRole("alert")).textContent).toBe("Select a role");
+  expect(document.activeElement).toBe(reset);
+  await expect.element(page.getByRole("alert")).toHaveText("Select a role");
   expect(
-    first.closest('[data-slot="checkbox-group"]')?.getAttribute("aria-invalid"),
+    container
+      .querySelector('[data-slot="checkbox-group"]')
+      ?.getAttribute("aria-invalid"),
   ).toBe("true");
-  fireEvent.click(view.getByText("Reset"));
-  await waitFor(() => expect(view.queryByRole("alert")).toBeNull());
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect.element(page.getByRole("alert")).not.toBeVisible();
 });

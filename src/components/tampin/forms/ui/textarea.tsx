@@ -1,11 +1,14 @@
-import * as UIInput from "@/components/ui/input";
 import * as React from "react";
-import { htmlInputId, useFieldContext } from "@/components/tampin/ui/context";
+import * as UITextArea from "@/components/ui/textarea";
+import {
+  htmlInputId,
+  useFieldContext,
+} from "@/components/tampin/forms/ui/context";
 import { useSelector } from "@tanstack/react-form";
 
-export function Input(
+function Textarea(
   props: Omit<
-    React.ComponentProps<typeof UIInput.Input>,
+    React.ComponentProps<typeof UITextArea.Textarea>,
     "id" | "name" | "aria-invalid" | "value" | "onBlur" | "onChange"
   >,
 ) {
@@ -14,9 +17,8 @@ export function Input(
     field.store,
     (state) => state.meta.isTouched && !state.meta.isValid,
   );
-
   return (
-    <UIInput.Input
+    <UITextArea.Textarea
       {...props}
       id={htmlInputId(field.form.formId, field.name)}
       name={field.name}
@@ -27,3 +29,5 @@ export function Input(
     />
   );
 }
+
+export { Textarea };

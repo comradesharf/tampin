@@ -1,10 +1,12 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { useSelector } from "@tanstack/react-form";
+import { CheckboxGroup as UICheckboxGroup } from "@ui-sdk/react/checkbox";
+import { Checkbox as UICheckbox } from "@/components/ui/checkbox";
+import { FieldGroup, FieldLabel } from "@/components/ui/field";
 import {
-  ToggleGroup as UIToggleGroup,
-  ToggleGroupItem as UIToggleGroupItem,
-} from "@/components/ui/toggle-group";
-import { htmlInputId, useFieldContext } from "@/components/tampin/ui/context";
+  htmlInputId,
+  useFieldContext,
+} from "@/components/tampin/forms/ui/context";
 
 type ItemValue = string | number;
 
@@ -18,44 +20,35 @@ function decodeValue(key: string) {
   return key.startsWith("n:") ? Number(value) : value;
 }
 
-export function ToggleGroup({
-  multiple,
+export function CheckboxGroup({
   children,
   ...props
 }: Omit<
-  ComponentProps<typeof UIToggleGroup>,
+  ComponentProps<typeof UICheckboxGroup>,
+  | "name"
   | "value"
   | "defaultValue"
   | "onValueChange"
   | "onBlur"
   | "aria-invalid"
   | "controller"
+  | "allValues"
+  | "render"
   | "children"
 > & { children: ReactNode }) {
-  const field = useFieldContext<ItemValue | ItemValue[] | null | undefined>();
+  const field = useFieldContext<ItemValue[]>();
   const isInvalid = useSelector(
     field.store,
     (state) => state.meta.isTouched && !state.meta.isValid,
   );
-  const value = field.state.value;
-  const encodedValue = Array.isArray(value)
-    ? value.map(encodeValue)
-    : value == null
-      ? []
-      : [encodeValue(value)];
 
   return (
-    <UIToggleGroup
+    <UICheckboxGroup
       {...props}
-      multiple={multiple}
-      value={encodedValue}
-      onValueChange={(values) => {
-        if (multiple) {
-          field.handleChange(values.map(decodeValue));
-        } else {
-          field.handleChange(values.length ? decodeValue(values[0]) : null);
-        }
-      }}
+      render={<FieldGroup data-slot="checkbox-group" />}
+      name={field.name}
+      value={(field.state.value ?? []).map(encodeValue)}
+      onValueChange={(values) => field.handleChange(values.map(decodeValue))}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
           field.handleBlur();
@@ -65,25 +58,29 @@ export function ToggleGroup({
       data-invalid={isInvalid}
     >
       {children}
-    </UIToggleGroup>
+    </UICheckboxGroup>
   );
 }
 
-export function ToggleGroupItem({
+export function CheckboxGroupItem({
   value,
   ...props
 }: Omit<
-  ComponentProps<typeof UIToggleGroupItem>,
+  ComponentProps<typeof UICheckbox>,
   | "id"
+  | "name"
   | "value"
-  | "pressed"
-  | "defaultPressed"
-  | "onPressedChange"
+  | "checked"
+  | "defaultChecked"
+  | "onCheckedChange"
   | "onBlur"
   | "aria-invalid"
+  | "indeterminate"
+  | "parent"
   | "controller"
+  | "children"
 > & { value: ItemValue }) {
-  const field = useFieldContext<ItemValue | ItemValue[] | null | undefined>();
+  const field = useFieldContext<ItemValue[]>();
   const isInvalid = useSelector(
     field.store,
     (state) => state.meta.isTouched && !state.meta.isValid,
@@ -91,11 +88,27 @@ export function ToggleGroupItem({
   const key = encodeValue(value);
 
   return (
-    <UIToggleGroupItem
+    <UICheckbox
       {...props}
       id={htmlInputId(field.form.formId, field.name, key)}
       value={key}
       aria-invalid={isInvalid}
     />
   );
+}
+
+export function CheckboxGroupLabel({
+  value,
+  ...props
+}: Omit<ComponentProps<typeof FieldLabel>, "id" | "htmlFor"> & {
+  value: ItemValue;
+}) {
+  const field = useFieldContext<ItemValue[]>();
+  const inputId = htmlInputId(
+    field.form.formId,
+    field.name,
+    encodeValue(value),
+  );
+
+  return <FieldLabel {...props} id={`${inputId}-label`} htmlFor={inputId} />;
 }

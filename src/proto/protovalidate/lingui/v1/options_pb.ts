@@ -2,11 +2,11 @@
 // @generated from file protovalidate/lingui/v1/options.proto (package protovalidate.lingui.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenExtension, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { extDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import type { FieldOptions as FieldOptions$1, MessageOptions as MessageOptions$1 } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_descriptor } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type {GenExtension, GenFile, GenMessage} from "@bufbuild/protobuf/codegenv2";
+import {extDesc, fileDesc, messageDesc} from "@bufbuild/protobuf/codegenv2";
+import type {FieldOptions as FieldOptions$1, MessageOptions as MessageOptions$1} from "@bufbuild/protobuf/wkt";
+import {file_google_protobuf_descriptor} from "@bufbuild/protobuf/wkt";
+import type {Message} from "@bufbuild/protobuf";
 
 /**
  * Describes the file protovalidate/lingui/v1/options.proto.

@@ -4,14 +4,14 @@ import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   type AnyRoute,
-  type RouteComponent,
   createMemoryHistory,
   createRootRouteWithContext,
   createRoute,
   createRouter,
+  type RouteComponent,
   RouterProvider,
 } from "@tanstack/react-router";
-import { render } from "@testing-library/react";
+import { render } from "@rstest/browser-react";
 import { createI18n } from "@/locales";
 import { createMockTransport } from "@/mock-transport";
 
@@ -26,7 +26,7 @@ interface TestProviders {
   queryClient?: QueryClient;
 }
 
-export function renderWithRouter<const T extends AnyRoute[]>({
+export async function renderWithRouter<const T extends AnyRoute[]>({
   routes,
   initialLocation = "/",
   transport = createMockTransport(),
@@ -43,7 +43,7 @@ export function renderWithRouter<const T extends AnyRoute[]>({
     history: createMemoryHistory({ initialEntries: [initialLocation] }),
     context: { finalTransport: transport, queryClient },
   });
-  const result = render(
+  const result = await render(
     <QueryClientProvider client={queryClient}>
       <TransportProvider transport={transport}>
         <I18nProvider i18n={createI18n()}>

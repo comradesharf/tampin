@@ -1,6 +1,6 @@
 import * as React from "react"
-import { Switch as SwitchPrimitive, SwitchThumb } from "@ui-sdk/react/switch"
-import { cn } from "cn"
+import {Switch as SwitchPrimitive, SwitchThumb} from "@ui-sdk/react/switch"
+import {cn} from "cn"
 
 function Switch({
   className,

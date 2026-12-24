@@ -43,7 +43,7 @@ test("card form validates and submits the updated deletion permission", async ()
       },
     });
   });
-  renderWithRouter({
+  await renderWithRouter({
     transport,
     initialLocation: "/form",
     routes: (root) => [

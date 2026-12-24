@@ -10,7 +10,7 @@ import {
   DrawerSwipeHandle,
   DrawerTitle,
   DrawerTrigger,
-} from "@/components/tampin/ui/drawer";
+} from "@/components/tampin/forms/ui/drawer";
 
 export const {
   withForm,

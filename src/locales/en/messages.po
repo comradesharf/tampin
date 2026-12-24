@@ -49,7 +49,7 @@ msgstr "A user ID is required to update the user."
 msgid "Accept the terms and conditions to continue."
 msgstr "Accept the terms and conditions to continue."
 
-#: src/routes/data-table.tsx:102
+#: src/routes/data-table.tsx:79
 #: src/routes/form-dialog.dialog.tsx:29
 #: src/routes/form-drawer.drawer.tsx:30
 #: src/routes/form-sheet.sheet.tsx:30
@@ -75,13 +75,21 @@ msgstr "Age must be 150 or younger."
 msgid "Allow deletion"
 msgstr "Allow deletion"
 
+#: src/routes/number-input.tsx:186
+msgid "Amount (bigint minor units)"
+msgstr "Amount (bigint minor units)"
+
 #: src/blocks/toggle-dialog.tsx:79
 #~ msgid "Are you absolutely sure?"
 #~ msgstr "Are you absolutely sure?"
 
-#: src/components/tampin/ui/data-table.tsx:160
+#: src/components/tampin/ui/data-table.tsx:201
 msgid "Asc"
 msgstr "Asc"
+
+#: src/routes/formatters.tsx:190
+msgid "BigInt precision"
+msgstr "BigInt precision"
 
 #: src/routes/form-dialog.dialog.tsx:284
 #: src/routes/form-drawer.drawer.tsx:293
@@ -90,7 +98,7 @@ msgstr "Asc"
 msgid "Cancel"
 msgstr "Cancel"
 
-#: src/components/tampin/ui/data-table.tsx:172
+#: src/components/tampin/ui/data-table.tsx:225
 msgid "Clear"
 msgstr "Clear"
 
@@ -125,15 +133,35 @@ msgstr "Could not update the user. Please try again."
 #~ msgid "Created {0}."
 #~ msgstr "Created {0}."
 
-#: src/components/tampin/ui/number-input.tsx:712
+#: src/routes/formatters.tsx:172
+msgid "Currency (USD)"
+msgstr "Currency (USD)"
+
+#: src/routes/formatters.tsx:239
+msgid "Date (default medium)"
+msgstr "Date (default medium)"
+
+#: src/routes/formatters.tsx:256
+msgid "Date/time range"
+msgstr "Date/time range"
+
+#: src/routes/formatters.tsx:236
+msgid "Dates, Protobuf Timestamps & Ranges"
+msgstr "Dates, Protobuf Timestamps & Ranges"
+
+#: src/routes/formatters.tsx:167
+msgid "Decimal"
+msgstr "Decimal"
+
+#: src/components/tampin/ui/number-input.tsx:730
 msgid "Decrease"
 msgstr "Decrease"
 
-#: src/components/tampin/ui/data-table.tsx:164
+#: src/components/tampin/ui/data-table.tsx:215
 msgid "Desc"
 msgstr "Desc"
 
-#: src/routes/data-table-sorted.tsx:86
+#: src/routes/data-table-sorted.tsx:65
 #: src/routes/form-dialog.dialog.tsx:182
 #: src/routes/form-drawer.drawer.tsx:184
 #: src/routes/form-sheet.sheet.tsx:184
@@ -141,13 +169,17 @@ msgstr "Desc"
 msgid "Description"
 msgstr "Description"
 
+#: src/routes/number-input.tsx:214
+msgid "Disabled"
+msgstr "Disabled"
+
 #: src/routes/form-dialog.route.tsx:27
 #: src/routes/form-drawer.route.tsx:27
 #: src/routes/form-sheet.route.tsx:27
 msgid "Edit"
 msgstr "Edit"
 
-#: src/routes/data-table.tsx:92
+#: src/routes/data-table.tsx:71
 #: src/routes/form-dialog.dialog.tsx:33
 #: src/routes/form-dialog.dialog.tsx:42
 #: src/routes/form-dialog.dialog.tsx:102
@@ -178,6 +210,10 @@ msgstr "Enter a last name when you provide a first name."
 #: src/hooks/use-suspense-update-user-form-options.ts:25
 msgid "Enter a last name when you provide a first name."
 msgstr "Enter a last name when you provide a first name."
+
+#: src/routes/number-input.tsx:240
+msgid "Enter a number"
+msgstr "Enter a number"
 
 #: src/blocks/create-user-form.tsx:52
 #~ msgid "Enter a user ID."
@@ -220,14 +256,18 @@ msgstr "Enter a valid email address."
 msgid "Enter the user’s details."
 msgstr "Enter the user’s details."
 
-#: src/routes/data-table-sorted.tsx:117
-#: src/routes/data-table-sorted.tsx:119
+#: src/routes/data-table-sorted.tsx:87
+#: src/routes/data-table-sorted.tsx:89
 msgid "Failed to load roles."
 msgstr "Failed to load roles."
 
-#: src/routes/data-table.tsx:144
+#: src/routes/data-table.tsx:112
 msgid "Failed to load the next page of users."
 msgstr "Failed to load the next page of users."
+
+#: src/routes/formatters.tsx:207
+msgid "Fallback (null / NaN)"
+msgstr "Fallback (null / NaN)"
 
 #: src/routes/index.tsx:42
 #~ msgid "Find user"
@@ -248,6 +288,15 @@ msgstr "First Name"
 msgid "First name must be 64 characters or fewer."
 msgstr "First name must be 64 characters or fewer."
 
+#. placeholder {0}: price === undefined ? "—" : String(price)
+#: src/routes/number-input.tsx:175
+msgid "Focus to edit unformatted. Value: <0>{0}</0>"
+msgstr "Focus to edit unformatted. Value: <0>{0}</0>"
+
+#: src/routes/formatters.tsx:128
+msgid "Formatters"
+msgstr "Formatters"
+
 #: src/routes/form-dialog.dialog.tsx:274
 #: src/routes/form-drawer.drawer.tsx:282
 #: src/routes/form-sheet.sheet.tsx:282
@@ -255,9 +304,25 @@ msgstr "First name must be 64 characters or fewer."
 msgid "I accept the terms and conditions"
 msgstr "I accept the terms and conditions"
 
-#: src/components/tampin/ui/number-input.tsx:697
+#: src/components/tampin/ui/number-input.tsx:715
 msgid "Increase"
 msgstr "Increase"
+
+#: src/routes/number-input.tsx:232
+msgid "Invalid"
+msgstr "Invalid"
+
+#: src/routes/formatters.tsx:266
+msgid "Invalid date fallback"
+msgstr "Invalid date fallback"
+
+#: src/routes/formatters.tsx:218
+msgid "Inverted range fallback"
+msgstr "Inverted range fallback"
+
+#: src/routes/number-input.tsx:146
+msgid "kg"
+msgstr "kg"
 
 #: src/blocks/create-user-form.tsx:120
 #~ msgid "Last name"
@@ -274,28 +339,37 @@ msgstr "Last Name"
 msgid "Last name must be 64 characters or fewer."
 msgstr "Last name must be 64 characters or fewer."
 
-#: src/components/tampin/ui/data-table.tsx:93
+#: src/components/tampin/ui/data-table.tsx:441
 msgid "Load more"
 msgstr "Load more"
 
-#: src/components/tampin/ui/data-table.tsx:93
+#: src/components/tampin/ui/data-table.tsx:441
 msgid "Loading…"
 msgstr "Loading…"
+
+#: src/routes/formatters.tsx:139
+#: src/routes/number-input.tsx:80
+msgid "Locale"
+msgstr "Locale"
+
+#: src/routes/formatters.tsx:131
+msgid "Locale-reactive number, bigint, date/time, protobuf Timestamp, and range formatting via JSX components and useFormatter."
+msgstr "Locale-reactive number, bigint, date/time, protobuf Timestamp, and range formatting via JSX components and useFormatter."
 
 #: src/routes/index.tsx:33
 #~ msgid "Lookup ID"
 #~ msgstr "Lookup ID"
 
-#: src/routes/data-table-sorted.tsx:72
-#: src/routes/data-table.tsx:85
+#: src/routes/data-table-sorted.tsx:54
+#: src/routes/data-table.tsx:65
 msgid "Name"
 msgstr "Name"
 
-#: src/routes/data-table.tsx:112
+#: src/routes/data-table.tsx:88
 msgid "No"
 msgstr "No"
 
-#: src/components/tampin/ui/data-table.tsx:271
+#: src/components/tampin/ui/data-table.tsx:595
 msgid "No results found."
 msgstr "No results found."
 
@@ -321,9 +395,21 @@ msgstr "Notification topics"
 msgid "Notification topics must be unique."
 msgstr "Notification topics must be unique."
 
-#: src/routes/data-table.tsx:159
+#: src/routes/number-input.tsx:69
+msgid "Number Input"
+msgstr "Number Input"
+
+#: src/routes/formatters.tsx:164
+msgid "Numbers & Ranges"
+msgstr "Numbers & Ranges"
+
+#: src/routes/data-table.tsx:127
 msgid "Paginated, sortable list of users powered by DataTable, AIP-132 order_by, and Connect Query."
 msgstr "Paginated, sortable list of users powered by DataTable, AIP-132 order_by, and Connect Query."
+
+#: src/routes/formatters.tsx:181
+msgid "Percent"
+msgstr "Percent"
 
 #: src/routes/form-dialog.dialog.tsx:251
 #: src/routes/form-drawer.drawer.tsx:253
@@ -344,6 +430,10 @@ msgstr "Please provide a valid value."
 msgid "Preferred contact method"
 msgstr "Preferred contact method"
 
+#: src/routes/number-input.tsx:162
+msgid "Price (currency number)"
+msgstr "Price (currency number)"
+
 #: src/routes/form-dialog.dialog.tsx:37
 #: src/routes/form-drawer.drawer.tsx:38
 #: src/routes/form-sheet.sheet.tsx:38
@@ -351,12 +441,33 @@ msgstr "Preferred contact method"
 msgid "Product updates"
 msgstr "Product updates"
 
+#: src/routes/formatters.tsx:247
+msgid "Protobuf Timestamp (UTC long)"
+msgstr "Protobuf Timestamp (UTC long)"
+
 #: src/routes/form-dialog.dialog.tsx:44
 #: src/routes/form-drawer.drawer.tsx:45
 #: src/routes/form-sheet.sheet.tsx:45
 #: src/routes/form.tsx:52
 msgid "Push"
 msgstr "Push"
+
+#: src/routes/number-input.tsx:106
+msgid "Quantity"
+msgstr "Quantity"
+
+#: src/routes/formatters.tsx:198
+msgid "Range"
+msgstr "Range"
+
+#. placeholder {0}: minorUnits === undefined ? "—" : `${minorUnits}n`
+#: src/routes/number-input.tsx:199
+msgid "Raw bigint: <0>{0}</0>"
+msgstr "Raw bigint: <0>{0}</0>"
+
+#: src/routes/number-input.tsx:223
+msgid "Read-only"
+msgstr "Read-only"
 
 #: src/routes/toggle-dialog.dialog.tsx:65
 msgid "Remove verification"
@@ -370,8 +481,8 @@ msgstr "Remove verification?"
 msgid "Reset"
 msgstr "Reset"
 
-#: src/routes/data-table-sorted.tsx:78
-#: src/routes/data-table.tsx:98
+#: src/routes/data-table-sorted.tsx:59
+#: src/routes/data-table.tsx:76
 #: src/routes/form-dialog.dialog.tsx:121
 #: src/routes/form-drawer.drawer.tsx:123
 #: src/routes/form-sheet.sheet.tsx:123
@@ -379,11 +490,11 @@ msgstr "Reset"
 msgid "Role"
 msgstr "Role"
 
-#: src/routes/data-table-sorted.tsx:128
+#: src/routes/data-table-sorted.tsx:98
 msgid "Roles"
 msgstr "Roles"
 
-#: src/routes/data-table.tsx:116
+#: src/routes/data-table.tsx:92
 msgid "Savings"
 msgstr "Savings"
 
@@ -440,16 +551,16 @@ msgstr "Select valid notification channels."
 msgid "Select valid notification topics."
 msgstr "Select valid notification topics."
 
-#: src/routes/data-table-sorted.tsx:145
-#: src/routes/data-table.tsx:173
+#: src/routes/data-table-sorted.tsx:115
+#: src/routes/data-table.tsx:141
 msgid "Simulate empty"
 msgstr "Simulate empty"
 
-#: src/routes/data-table-sorted.tsx:155
+#: src/routes/data-table-sorted.tsx:125
 msgid "Simulate error"
 msgstr "Simulate error"
 
-#: src/routes/data-table.tsx:183
+#: src/routes/data-table.tsx:151
 msgid "Simulate next-page error"
 msgstr "Simulate next-page error"
 
@@ -464,9 +575,13 @@ msgstr "Simulate next-page error"
 msgid "SMS"
 msgstr "SMS"
 
-#: src/routes/data-table-sorted.tsx:131
+#: src/routes/data-table-sorted.tsx:101
 msgid "Sortable, unpaginated list of roles powered by DataTable, AIP-132 order_by, and Connect Query."
 msgstr "Sortable, unpaginated list of roles powered by DataTable, AIP-132 order_by, and Connect Query."
+
+#: src/routes/number-input.tsx:72
+msgid "Standalone locale-aware number and bigint inputs with stepping, clamping, minor-unit scaling, and input group support."
+msgstr "Standalone locale-aware number and bigint inputs with stepping, clamping, minor-unit scaling, and input group support."
 
 #: src/routes/form-dialog.dialog.tsx:250
 #: src/routes/form-drawer.drawer.tsx:252
@@ -544,7 +659,11 @@ msgstr "Update user"
 #~ msgid "Use up to 64 characters."
 #~ msgstr "Use up to 64 characters."
 
-#: src/routes/data-table.tsx:104
+#: src/routes/formatters.tsx:283
+msgid "useFormatter (string contexts)"
+msgstr "useFormatter (string contexts)"
+
+#: src/routes/data-table.tsx:81
 #: src/routes/form-dialog.dialog.tsx:30
 #: src/routes/form-drawer.drawer.tsx:31
 #: src/routes/form-sheet.sheet.tsx:31
@@ -561,8 +680,8 @@ msgstr "User"
 msgid "update_user_id_required"
 msgstr "User ID is required for updates"
 
-#: src/routes/data-table-sorted.tsx:92
-#: src/routes/data-table.tsx:156
+#: src/routes/data-table-sorted.tsx:70
+#: src/routes/data-table.tsx:124
 msgid "Users"
 msgstr "Users"
 
@@ -571,7 +690,14 @@ msgstr "Users"
 msgid "protovalidate.compilation_error"
 msgstr "Validation is unavailable. Please try again later."
 
-#: src/routes/data-table.tsx:109
+#. placeholder {0}: quantity === undefined ? "—" : String(quantity)
+#. placeholder {0}: weight === undefined ? "—" : String(weight)
+#: src/routes/number-input.tsx:121
+#: src/routes/number-input.tsx:151
+msgid "Value: <0>{0}</0>"
+msgstr "Value: <0>{0}</0>"
+
+#: src/routes/data-table.tsx:86
 msgid "Verified"
 msgstr "Verified"
 
@@ -595,6 +721,10 @@ msgstr "We couldn't validate this value. Please try again."
 msgid "Weekly digest"
 msgstr "Weekly digest"
 
+#: src/routes/number-input.tsx:132
+msgid "Weight (grouped)"
+msgstr "Weight (grouped)"
+
 #: src/routes/form-dialog.dialog.tsx:149
 #: src/routes/form-drawer.drawer.tsx:151
 #: src/routes/form-sheet.sheet.tsx:151
@@ -602,6 +732,6 @@ msgstr "Weekly digest"
 msgid "years old"
 msgstr "years old"
 
-#: src/routes/data-table.tsx:112
+#: src/routes/data-table.tsx:88
 msgid "Yes"
 msgstr "Yes"

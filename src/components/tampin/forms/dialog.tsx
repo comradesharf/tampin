@@ -9,7 +9,7 @@ import {
   DialogOverlay,
   DialogTitle,
   DialogTrigger,
-} from "@/components/tampin/ui/dialog";
+} from "@/components/tampin/forms/ui/dialog";
 
 export const {
   withForm,

@@ -35,9 +35,9 @@ import {
 } from "react";
 import { Trans } from "@lingui/react/macro";
 import {
-  type SortFieldMap,
   orderByToSortingState,
   readOrder,
+  type SortFieldMap,
   sortingStateToOrderBy,
 } from "@/lib/table-sorting";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -118,7 +118,9 @@ function canRenderSortHeader<
   TFeatures extends TableFeatures,
   TData extends RowData,
 >(table: TanStackTable<TFeatures, TData>, column: SortableColumn): boolean {
-  if (!column.getCanSort()) {
+  const enableSorting = (column as { columnDef?: { enableSorting?: boolean } })
+    .columnDef?.enableSorting;
+  if (!column.getCanSort() && enableSorting !== true) {
     return false;
   }
   const routerSorting = (table.options as TableOptions_RouterSorting)
@@ -146,6 +148,12 @@ function BaseColumnHeader<
   if (!canRenderSortHeader(table, column)) {
     return <div className={cn(className)}>{title}</div>;
   }
+
+  const setSorting = (updater: Updater<SortingState>) => {
+    if ("setSorting" in table && typeof table.setSorting === "function") {
+      table.setSorting(updater);
+    }
+  };
 
   return (
     <Subscribe
@@ -179,13 +187,29 @@ function BaseColumnHeader<
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               <DropdownMenuItem
-                onClick={() => column.toggleSorting(false, true)}
+                onClick={() =>
+                  setSorting((prev) =>
+                    prev.some((s) => s.id === column.id)
+                      ? prev.map((s) =>
+                          s.id === column.id ? { ...s, desc: false } : s,
+                        )
+                      : [...prev, { id: column.id, desc: false }],
+                  )
+                }
               >
                 <ArrowUpIcon />
                 <Trans>Asc</Trans>
               </DropdownMenuItem>
               <DropdownMenuItem
-                onClick={() => column.toggleSorting(true, true)}
+                onClick={() =>
+                  setSorting((prev) =>
+                    prev.some((s) => s.id === column.id)
+                      ? prev.map((s) =>
+                          s.id === column.id ? { ...s, desc: true } : s,
+                        )
+                      : [...prev, { id: column.id, desc: true }],
+                  )
+                }
               >
                 <ArrowDownIcon />
                 <Trans>Desc</Trans>
@@ -193,7 +217,9 @@ function BaseColumnHeader<
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 disabled={!sorted}
-                onClick={() => column.clearSorting()}
+                onClick={() =>
+                  setSorting((prev) => prev.filter((s) => s.id !== column.id))
+                }
               >
                 <XIcon />
                 <Trans>Clear</Trans>

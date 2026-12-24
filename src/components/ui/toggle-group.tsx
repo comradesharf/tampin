@@ -1,14 +1,11 @@
 "use client"
 
 import * as React from "react"
-import {
-  ToggleGroup as ToggleGroupPrimitive,
-  Toggle as TogglePrimitive,
-} from "@ui-sdk/react/toggle"
-import { type VariantProps } from "class-variance-authority"
-import { cn } from "cn"
+import {Toggle as TogglePrimitive, ToggleGroup as ToggleGroupPrimitive,} from "@ui-sdk/react/toggle"
+import {type VariantProps} from "class-variance-authority"
+import {cn} from "cn"
 
-import { toggleVariants } from "@/components/ui/toggle"
+import {toggleVariants} from "@/components/ui/toggle"
 
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {

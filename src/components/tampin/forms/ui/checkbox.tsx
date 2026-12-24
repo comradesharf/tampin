@@ -1,7 +1,10 @@
 import type * as React from "react";
 import { useSelector } from "@tanstack/react-form";
 import { Checkbox as UICheckbox } from "@/components/ui/checkbox";
-import { htmlInputId, useFieldContext } from "@/components/tampin/ui/context";
+import {
+  htmlInputId,
+  useFieldContext,
+} from "@/components/tampin/forms/ui/context";
 
 export function Checkbox(
   props: Omit<

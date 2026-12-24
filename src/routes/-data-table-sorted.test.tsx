@@ -29,7 +29,7 @@ test("sorted data table loads unpaginated roles and toggles empty and error stat
     });
   });
 
-  renderWithRouter({
+  await renderWithRouter({
     transport,
     initialLocation: "/data-table-sorted",
     routes: (root) => [
@@ -42,12 +42,20 @@ test("sorted data table loads unpaginated roles and toggles empty and error stat
     ],
   });
 
-  await expect.element(page.getByText("Name")).toBeVisible();
-  await expect.element(page.getByText("Role")).toBeVisible();
-  await expect.element(page.getByText("Description")).toBeVisible();
-  await expect.element(page.getByText("Users")).toBeVisible();
+  await expect
+    .element(page.getByRole("columnheader", { name: "Name" }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("columnheader", { name: "Role" }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("columnheader", { name: "Description" }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("columnheader", { name: "Users" }))
+    .toBeVisible();
 
-  await expect.element(page.getByText("Admin")).toBeVisible();
+  await expect.element(page.getByText("Admin", { exact: true })).toBeVisible();
   await expect.element(page.getByText("ROLE_ADMIN")).toBeVisible();
   await expect
     .element(page.getByText("Full access to manage users and settings."))
@@ -89,7 +97,7 @@ test("sorted data table updates AIP-132 order_by and aria-sort from column heade
     });
   });
 
-  renderWithRouter({
+  await renderWithRouter({
     transport,
     initialLocation: "/data-table-sorted",
     routes: (root) => [
@@ -109,28 +117,40 @@ test("sorted data table updates AIP-132 order_by and aria-sort from column heade
 
   const usersHeader = page.getByRole("columnheader", { name: "Users" });
   await page.getByRole("button", { name: "Users" }).click();
-  await page.getByRole("menuitem", { name: "Desc" }).click();
+  await page
+    .getByRole("menu", { name: "Users" })
+    .getByRole("menuitem", { name: "Desc" })
+    .click();
 
   await expect.element(usersHeader).toHaveAttribute("aria-sort", "descending");
   expect(requestedOrders).toContain("user_count desc");
 
   const nameHeader = page.getByRole("columnheader", { name: "Name" });
   await page.getByRole("button", { name: "Name" }).click();
-  await page.getByRole("menuitem", { name: "Asc" }).click();
+  await page
+    .getByRole("menu", { name: "Name" })
+    .getByRole("menuitem", { name: "Asc" })
+    .click();
 
   await expect.element(usersHeader).toHaveAttribute("aria-sort", "descending");
   await expect.element(nameHeader).toHaveAttribute("aria-sort", "ascending");
   expect(requestedOrders).toContain("user_count desc,name");
 
   await page.getByRole("button", { name: "Users" }).click();
-  await page.getByRole("menuitem", { name: "Clear" }).click();
+  await page
+    .getByRole("menu", { name: "Users" })
+    .getByRole("menuitem", { name: "Clear" })
+    .click();
 
   await expect.element(usersHeader).not.toHaveAttribute("aria-sort");
   await expect.element(nameHeader).toHaveAttribute("aria-sort", "ascending");
   expect(requestedOrders.at(-1)).toBe("name");
 
   await page.getByRole("button", { name: "Name" }).click();
-  await page.getByRole("menuitem", { name: "Clear" }).click();
+  await page
+    .getByRole("menu", { name: "Name" })
+    .getByRole("menuitem", { name: "Clear" })
+    .click();
 
   await expect.element(nameHeader).not.toHaveAttribute("aria-sort");
   expect(requestedOrders.at(-1)).toBe("");

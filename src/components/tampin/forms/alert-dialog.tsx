@@ -7,11 +7,11 @@ import {
   AlertDialogDescription,
   AlertDialogFooter,
   AlertDialogHeader,
-  AlertDialogTitle,
   AlertDialogMedia,
   AlertDialogOverlay,
+  AlertDialogTitle,
   AlertDialogTrigger,
-} from "@/components/tampin/ui/alert-dialog";
+} from "@/components/tampin/forms/ui/alert-dialog";
 
 export const {
   withForm,

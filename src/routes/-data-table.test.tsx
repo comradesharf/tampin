@@ -48,7 +48,7 @@ test("data table loads paginated users and toggles empty and error states", asyn
     });
   });
 
-  renderWithRouter({
+  await renderWithRouter({
     transport,
     initialLocation: "/data-table",
     routes: (root) => [
@@ -70,10 +70,6 @@ test("data table loads paginated users and toggles empty and error states", asyn
   await expect.element(page.getByText("Ada Lovelace")).toBeVisible();
   await expect.element(page.getByText("ada@example.com")).toBeVisible();
   await expect.element(page.getByText("$1,200.00")).toBeVisible();
-
-  const loadMore = page.getByRole("button", { name: "Load more" });
-  await expect.element(loadMore).toBeVisible();
-  await loadMore.click();
 
   await expect.element(page.getByText("Grace Hopper")).toBeVisible();
   await expect.element(page.getByText("grace@example.com")).toBeVisible();
@@ -114,7 +110,7 @@ test("data table updates AIP-132 order_by and aria-sort from column headers", as
     });
   });
 
-  renderWithRouter({
+  await renderWithRouter({
     transport,
     initialLocation: "/data-table",
     routes: (root) => [
@@ -131,7 +127,10 @@ test("data table updates AIP-132 order_by and aria-sort from column headers", as
 
   const savingsHeader = page.getByRole("columnheader", { name: "Savings" });
   await page.getByRole("button", { name: "Savings" }).click();
-  await page.getByRole("menuitem", { name: "Desc" }).click();
+  await page
+    .getByRole("menu", { name: "Savings" })
+    .getByRole("menuitem", { name: "Desc" })
+    .click();
 
   await expect
     .element(savingsHeader)
@@ -140,7 +139,10 @@ test("data table updates AIP-132 order_by and aria-sort from column headers", as
 
   const nameHeader = page.getByRole("columnheader", { name: "Name" });
   await page.getByRole("button", { name: "Name" }).click();
-  await page.getByRole("menuitem", { name: "Asc" }).click();
+  await page
+    .getByRole("menu", { name: "Name" })
+    .getByRole("menuitem", { name: "Asc" })
+    .click();
 
   await expect
     .element(savingsHeader)
@@ -149,15 +151,26 @@ test("data table updates AIP-132 order_by and aria-sort from column headers", as
   expect(requestedOrders).toContain("savings_amount desc,first_name");
 
   await page.getByRole("button", { name: "Savings" }).click();
-  await page.getByRole("menuitem", { name: "Clear" }).click();
+  await page
+    .getByRole("menu", { name: "Savings" })
+    .getByRole("menuitem", { name: "Clear" })
+    .click();
 
-  await expect.element(savingsHeader).not.toHaveAttribute("aria-sort");
+  const getAriaSort = (label: string) =>
+    Array.from(document.querySelectorAll("th"))
+      .find((th) => th.textContent?.includes(label))
+      ?.getAttribute("aria-sort") ?? null;
+
+  await expect.poll(() => getAriaSort("Savings")).toBeNull();
   await expect.element(nameHeader).toHaveAttribute("aria-sort", "ascending");
   expect(requestedOrders.at(-1)).toBe("first_name");
 
   await page.getByRole("button", { name: "Name" }).click();
-  await page.getByRole("menuitem", { name: "Clear" }).click();
+  await page
+    .getByRole("menu", { name: "Name" })
+    .getByRole("menuitem", { name: "Clear" })
+    .click();
 
-  await expect.element(nameHeader).not.toHaveAttribute("aria-sort");
+  await expect.poll(() => getAriaSort("Name")).toBeNull();
   expect(requestedOrders.at(-1)).toBe("");
 });

@@ -1,11 +1,16 @@
-import * as UIDrawer from "@/components/ui/drawer";
-import { isPending, useFormContext } from "@/components/tampin/ui/context";
+import * as UISheet from "@/components/ui/sheet";
+import {
+  isPending,
+  useFormContext,
+} from "@/components/tampin/forms/ui/context";
 import { useBlocker, useNavigate } from "@tanstack/react-router";
 import { submitWithFormErrors } from "@protovalidate-extensions/protovalidate-lingui/connect/tanstack-form";
+import { Button } from "@/components/ui/button";
+import { XIcon } from "lucide-react";
 
-function Drawer(
+function Sheet(
   props: Omit<
-    React.ComponentProps<typeof UIDrawer.Drawer>,
+    React.ComponentProps<typeof UISheet.Sheet>,
     "onOpenChange" | "onOpenChangeComplete"
   >,
 ) {
@@ -19,7 +24,7 @@ function Drawer(
   });
 
   return (
-    <UIDrawer.Drawer
+    <UISheet.Sheet
       defaultOpen
       {...props}
       onOpenChange={(open, details) => {
@@ -36,16 +41,16 @@ function Drawer(
   );
 }
 
-const DrawerTrigger = UIDrawer.DrawerTrigger;
+const SheetTrigger = UISheet.SheetTrigger;
 
-function DrawerClose(
-  props: Omit<React.ComponentProps<typeof UIDrawer.DrawerClose>, "type">,
+function SheetClose(
+  props: Omit<React.ComponentProps<typeof UISheet.SheetClose>, "type">,
 ) {
   const form = useFormContext();
   return (
     <form.Subscribe selector={isPending}>
       {(pending) => (
-        <UIDrawer.DrawerClose
+        <UISheet.SheetClose
           {...props}
           type="button"
           disabled={pending || props.disabled}
@@ -55,17 +60,20 @@ function DrawerClose(
   );
 }
 
-function DrawerContent(
-  props: Omit<
-    React.ComponentProps<typeof UIDrawer.DrawerContent>,
-    "render" | "onSubmit"
-  >,
-) {
+function SheetContent({
+  children,
+  showCloseButton = true,
+  ...props
+}: Omit<
+  React.ComponentProps<typeof UISheet.SheetContent>,
+  "render" | "onSubmit"
+>) {
   const form = useFormContext();
 
   return (
-    <UIDrawer.DrawerContent
+    <UISheet.SheetContent
       {...props}
+      showCloseButton={false}
       render={<form />}
       onSubmit={(event) => {
         event.preventDefault();
@@ -75,16 +83,30 @@ function DrawerContent(
         }
         void submitWithFormErrors(form);
       }}
-    />
+    >
+      {children}
+      {showCloseButton && (
+        <SheetClose
+          render={
+            <Button
+              variant="ghost"
+              className="absolute top-4 right-4 bg-secondary"
+              size="icon-sm"
+            />
+          }
+        >
+          <XIcon />
+          <span className="sr-only">Close</span>
+        </SheetClose>
+      )}
+    </UISheet.SheetContent>
   );
 }
 
-export { Drawer, DrawerClose, DrawerContent, DrawerTrigger };
+export { Sheet, SheetClose, SheetContent, SheetTrigger };
 export {
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerOverlay,
-  DrawerSwipeHandle,
-  DrawerTitle,
-} from "@/components/ui/drawer";
+  SheetDescription,
+  SheetFooter,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";

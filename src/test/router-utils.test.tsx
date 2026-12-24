@@ -4,7 +4,7 @@ import { createRoute, Link } from "@tanstack/react-router";
 import { renderWithRouter } from "./router-utils";
 
 test("loads a parameterized route with validated search and navigates home", async () => {
-  const { router, queryClient, transport } = renderWithRouter({
+  const { router, queryClient, transport } = await renderWithRouter({
     initialLocation: "/users/123?tab=settings",
     routes: (root) => {
       const user = createRoute({
@@ -50,7 +50,7 @@ test("loads a parameterized route with validated search and navigates home", asy
 });
 
 test("renders the route error boundary when loading fails", async () => {
-  renderWithRouter({
+  await renderWithRouter({
     routes: (root) => [
       createRoute({
         getParentRoute: () => root,
@@ -81,11 +81,11 @@ test("isolates routes, history and providers between renders", async () => {
       ],
     });
   }
-  const first = renderHome();
+  const first = await renderHome();
   await expect.element(page.getByRole("heading")).toBeVisible();
   first.queryClient.setQueryData(["user"], "Alex");
-  first.unmount();
-  const second = renderHome();
+  await first.unmount();
+  const second = await renderHome();
   await expect.element(page.getByRole("heading")).toBeVisible();
   expect(second.router.routeTree).not.toBe(first.router.routeTree);
   expect(second.router.history).not.toBe(first.router.history);

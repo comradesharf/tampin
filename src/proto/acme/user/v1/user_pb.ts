@@ -2,10 +2,10 @@
 // @generated from file acme/user/v1/user.proto (package acme.user.v1, edition 2024)
 /* eslint-disable */
 
-import type { GenEnum, GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { enumDesc, fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
-import type { Message } from "@bufbuild/protobuf";
+import type {GenEnum, GenFile, GenMessage} from "@bufbuild/protobuf/codegenv2";
+import {enumDesc, fileDesc, messageDesc} from "@bufbuild/protobuf/codegenv2";
+import {file_buf_validate_validate} from "../../../buf/validate/validate_pb";
+import type {Message} from "@bufbuild/protobuf";
 
 /**
  * Describes the file acme/user/v1/user.proto.

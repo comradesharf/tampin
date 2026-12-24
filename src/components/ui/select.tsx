@@ -1,7 +1,7 @@
 import * as React from "react"
 import * as SelectPrimitive from "@ui-sdk/react/select"
-import { cn } from "cn"
-import { ChevronDownIcon, CheckIcon } from "lucide-react"
+import {cn} from "cn"
+import {CheckIcon, ChevronDownIcon} from "lucide-react"
 
 const Select = SelectPrimitive.Select
 

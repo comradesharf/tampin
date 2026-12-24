@@ -1,11 +1,13 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { useSelector } from "@tanstack/react-form";
 import {
-  RadioGroup as UIRadioGroup,
-  RadioGroupItem as UIRadioGroupItem,
-} from "@/components/ui/radio-group";
-import { FieldLabel } from "@/components/ui/field";
-import { htmlInputId, useFieldContext } from "@/components/tampin/ui/context";
+  ToggleGroup as UIToggleGroup,
+  ToggleGroupItem as UIToggleGroupItem,
+} from "@/components/ui/toggle-group";
+import {
+  htmlInputId,
+  useFieldContext,
+} from "@/components/tampin/forms/ui/context";
 
 type ItemValue = string | number;
 
@@ -19,12 +21,12 @@ function decodeValue(key: string) {
   return key.startsWith("n:") ? Number(value) : value;
 }
 
-export function RadioGroup({
+export function ToggleGroup({
+  multiple,
   children,
   ...props
 }: Omit<
-  ComponentProps<typeof UIRadioGroup>,
-  | "name"
+  ComponentProps<typeof UIToggleGroup>,
   | "value"
   | "defaultValue"
   | "onValueChange"
@@ -33,21 +35,28 @@ export function RadioGroup({
   | "controller"
   | "children"
 > & { children: ReactNode }) {
-  const field = useFieldContext<ItemValue | null | undefined>();
+  const field = useFieldContext<ItemValue | ItemValue[] | null | undefined>();
   const isInvalid = useSelector(
     field.store,
     (state) => state.meta.isTouched && !state.meta.isValid,
   );
   const value = field.state.value;
+  const encodedValue = Array.isArray(value)
+    ? value.map(encodeValue)
+    : value == null
+      ? []
+      : [encodeValue(value)];
 
   return (
-    <UIRadioGroup
+    <UIToggleGroup
       {...props}
-      name={field.name}
-      value={value == null ? null : encodeValue(value)}
-      onValueChange={(next) => {
-        if (next !== null) {
-          field.handleChange(decodeValue(next));
+      multiple={multiple}
+      value={encodedValue}
+      onValueChange={(values) => {
+        if (multiple) {
+          field.handleChange(values.map(decodeValue));
+        } else {
+          field.handleChange(values.length ? decodeValue(values[0]) : null);
         }
       }}
       onBlur={(event) => {
@@ -59,18 +68,25 @@ export function RadioGroup({
       data-invalid={isInvalid}
     >
       {children}
-    </UIRadioGroup>
+    </UIToggleGroup>
   );
 }
 
-export function RadioGroupItem({
+export function ToggleGroupItem({
   value,
   ...props
 }: Omit<
-  ComponentProps<typeof UIRadioGroupItem>,
-  "id" | "value" | "aria-invalid" | "children"
+  ComponentProps<typeof UIToggleGroupItem>,
+  | "id"
+  | "value"
+  | "pressed"
+  | "defaultPressed"
+  | "onPressedChange"
+  | "onBlur"
+  | "aria-invalid"
+  | "controller"
 > & { value: ItemValue }) {
-  const field = useFieldContext<ItemValue | null | undefined>();
+  const field = useFieldContext<ItemValue | ItemValue[] | null | undefined>();
   const isInvalid = useSelector(
     field.store,
     (state) => state.meta.isTouched && !state.meta.isValid,
@@ -78,27 +94,11 @@ export function RadioGroupItem({
   const key = encodeValue(value);
 
   return (
-    <UIRadioGroupItem
+    <UIToggleGroupItem
       {...props}
       id={htmlInputId(field.form.formId, field.name, key)}
       value={key}
       aria-invalid={isInvalid}
     />
   );
-}
-
-export function RadioGroupLabel({
-  value,
-  ...props
-}: Omit<ComponentProps<typeof FieldLabel>, "id" | "htmlFor"> & {
-  value: ItemValue;
-}) {
-  const field = useFieldContext<ItemValue | null | undefined>();
-  const inputId = htmlInputId(
-    field.form.formId,
-    field.name,
-    encodeValue(value),
-  );
-
-  return <FieldLabel {...props} id={`${inputId}-label`} htmlFor={inputId} />;
 }

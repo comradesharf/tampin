@@ -1,10 +1,7 @@
 import * as React from "react"
-import {
-  CheckboxIndicator,
-  Checkbox as CheckboxPrimitive,
-} from "@ui-sdk/react/checkbox"
-import { cn } from "cn"
-import { CheckIcon } from "lucide-react"
+import {Checkbox as CheckboxPrimitive, CheckboxIndicator,} from "@ui-sdk/react/checkbox"
+import {cn} from "cn"
+import {CheckIcon} from "lucide-react"
 
 function Checkbox({
   className,

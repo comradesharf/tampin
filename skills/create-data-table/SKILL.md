@@ -101,3 +101,5 @@ Rows default to `row.id ?? String(index)` as their ID; pass `getRowId` (for exam
 ```
 
 `emptyState` is optional and defaults to `<Trans>No results found.</Trans>`. `InfiniteLoader` auto-loads via `IntersectionObserver` (200px root margin) and pauses when `isFetching` or `isFetchNextPageError` is true. Omit `FetchNextAlert`, `InfiniteLoader`, and `meta.query` for unpaginated tables, and render query errors with `<Alert variant="destructive">` instead.
+
+For formatting numeric, currency, bigint, and protobuf `Timestamp` cell values, use `NumberFormatter`, `DateTimeFormatter`, and range variants, or `useFormatter` for string contexts such as `aria-label` (see `skills/formatters/SKILL.md`).

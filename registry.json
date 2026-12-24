@@ -24,6 +24,7 @@
         "cn@^0.5.2"
       ],
       "registryDependencies": [
+        "comradesharf/tampin/number-input",
         "alert",
         "button",
         "checkbox",
@@ -45,74 +46,74 @@
           "target": "@components/tampin/forms/base.tsx"
         },
         {
-          "path": "src/components/tampin/ui/checkbox.tsx",
+          "path": "src/components/tampin/forms/ui/checkbox.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/checkbox.tsx"
+          "target": "@components/tampin/forms/ui/checkbox.tsx"
         },
         {
-          "path": "src/components/tampin/ui/checkbox-group.tsx",
+          "path": "src/components/tampin/forms/ui/checkbox-group.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/checkbox-group.tsx"
+          "target": "@components/tampin/forms/ui/checkbox-group.tsx"
         },
         {
-          "path": "src/components/tampin/ui/context.tsx",
+          "path": "src/components/tampin/forms/ui/context.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/context.tsx"
+          "target": "@components/tampin/forms/ui/context.tsx"
         },
         {
-          "path": "src/components/tampin/ui/field.tsx",
+          "path": "src/components/tampin/forms/ui/field.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/field.tsx"
+          "target": "@components/tampin/forms/ui/field.tsx"
         },
         {
-          "path": "src/components/tampin/ui/form.tsx",
+          "path": "src/components/tampin/forms/ui/form.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/form.tsx"
+          "target": "@components/tampin/forms/ui/form.tsx"
         },
         {
-          "path": "src/components/tampin/ui/input.tsx",
+          "path": "src/components/tampin/forms/ui/input.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/input.tsx"
+          "target": "@components/tampin/forms/ui/input.tsx"
         },
         {
-          "path": "src/components/tampin/ui/input-group.tsx",
+          "path": "src/components/tampin/forms/ui/input-group.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/input-group.tsx"
+          "target": "@components/tampin/forms/ui/input-group.tsx"
         },
         {
-          "path": "src/components/tampin/ui/number-input.tsx",
+          "path": "src/components/tampin/forms/ui/number-input.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/number-input.tsx"
+          "target": "@components/tampin/forms/ui/number-input.tsx"
         },
         {
-          "path": "src/components/tampin/ui/radio-group.tsx",
+          "path": "src/components/tampin/forms/ui/radio-group.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/radio-group.tsx"
+          "target": "@components/tampin/forms/ui/radio-group.tsx"
         },
         {
-          "path": "src/components/tampin/ui/select.tsx",
+          "path": "src/components/tampin/forms/ui/select.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/select.tsx"
+          "target": "@components/tampin/forms/ui/select.tsx"
         },
         {
-          "path": "src/components/tampin/ui/switch.tsx",
+          "path": "src/components/tampin/forms/ui/switch.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/switch.tsx"
+          "target": "@components/tampin/forms/ui/switch.tsx"
         },
         {
-          "path": "src/components/tampin/ui/textarea.tsx",
+          "path": "src/components/tampin/forms/ui/textarea.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/textarea.tsx"
+          "target": "@components/tampin/forms/ui/textarea.tsx"
         },
         {
-          "path": "src/components/tampin/ui/toggle.tsx",
+          "path": "src/components/tampin/forms/ui/toggle.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/toggle.tsx"
+          "target": "@components/tampin/forms/ui/toggle.tsx"
         },
         {
-          "path": "src/components/tampin/ui/toggle-group.tsx",
+          "path": "src/components/tampin/forms/ui/toggle-group.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/toggle-group.tsx"
+          "target": "@components/tampin/forms/ui/toggle-group.tsx"
         }
       ]
     },
@@ -151,9 +152,9 @@
           "target": "@components/tampin/forms/alert-dialog.tsx"
         },
         {
-          "path": "src/components/tampin/ui/alert-dialog.tsx",
+          "path": "src/components/tampin/forms/ui/alert-dialog.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/alert-dialog.tsx"
+          "target": "@components/tampin/forms/ui/alert-dialog.tsx"
         }
       ]
     },
@@ -171,9 +172,9 @@
           "target": "@components/tampin/forms/dialog.tsx"
         },
         {
-          "path": "src/components/tampin/ui/dialog.tsx",
+          "path": "src/components/tampin/forms/ui/dialog.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/dialog.tsx"
+          "target": "@components/tampin/forms/ui/dialog.tsx"
         }
       ]
     },
@@ -191,9 +192,9 @@
           "target": "@components/tampin/forms/drawer.tsx"
         },
         {
-          "path": "src/components/tampin/ui/drawer.tsx",
+          "path": "src/components/tampin/forms/ui/drawer.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/drawer.tsx"
+          "target": "@components/tampin/forms/ui/drawer.tsx"
         }
       ]
     },
@@ -215,9 +216,9 @@
           "target": "@components/tampin/forms/sheet.tsx"
         },
         {
-          "path": "src/components/tampin/ui/sheet.tsx",
+          "path": "src/components/tampin/forms/ui/sheet.tsx",
           "type": "registry:component",
-          "target": "@components/tampin/ui/sheet.tsx"
+          "target": "@components/tampin/forms/ui/sheet.tsx"
         }
       ]
     },
@@ -562,6 +563,71 @@
       ]
     },
     {
+      "name": "use-formatter",
+      "type": "registry:hook",
+      "title": "useFormatter hook",
+      "description": "Locale-reactive formatting functions for numbers, date/times, protobuf Timestamps, and ranges in string contexts where JSX formatter components cannot be used.",
+      "dependencies": ["@bufbuild/protobuf", "@lingui/react"],
+      "files": [
+        {
+          "path": "src/hooks/use-formatter.ts",
+          "type": "registry:hook",
+          "target": "@hooks/use-formatter.ts"
+        }
+      ]
+    },
+    {
+      "name": "number-formatter",
+      "type": "registry:component",
+      "title": "Number formatter",
+      "description": "Locale-reactive NumberFormatter and NumberRangeFormatter components supporting number, bigint, Intl.NumberFormatOptions, and customizable fallback values.",
+      "dependencies": ["@lingui/react"],
+      "registryDependencies": ["comradesharf/tampin/use-formatter"],
+      "files": [
+        {
+          "path": "src/components/tampin/ui/number-formatter.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/number-formatter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-time-formatter",
+      "type": "registry:component",
+      "title": "Date/time formatter",
+      "description": "Locale-reactive DateTimeFormatter and DateTimeRangeFormatter components supporting protobuf Timestamp and Date values, semantic <time> attributes, Intl.DateTimeFormatOptions, and customizable fallback values.",
+      "dependencies": ["@bufbuild/protobuf", "@lingui/react"],
+      "registryDependencies": ["comradesharf/tampin/use-formatter"],
+      "files": [
+        {
+          "path": "src/components/tampin/ui/date-time-formatter.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/date-time-formatter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:component",
+      "title": "Number input",
+      "description": "Locale-aware number and bigint input with formatting, minor-unit scaling, stepping, clamping, and controlled/uncontrolled state built on @ui-sdk/core and react-number-format.",
+      "dependencies": [
+        "@lingui/react",
+        "@ui-sdk/core@0.1.0-beta.25",
+        "@ui-sdk/react@0.1.0-beta.25",
+        "cn@^0.5.2",
+        "lucide-react",
+        "react-number-format@^5.4.5"
+      ],
+      "files": [
+        {
+          "path": "src/components/tampin/ui/number-input.tsx",
+          "type": "registry:component",
+          "target": "@components/tampin/ui/number-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:component",
       "title": "Data table",
@@ -705,6 +771,62 @@
           "path": "src/proto/google/api/field_behavior_pb.ts",
           "type": "registry:file",
           "target": "proto/google/api/field_behavior_pb.ts"
+        }
+      ]
+    },
+    {
+      "name": "number-input-demo",
+      "type": "registry:block",
+      "title": "Number input demo",
+      "description": "Standalone locale-aware NumberInput and InputGroupNumberInput showcase with stepping, clamping, currency editing, bigint minor units, and input states.",
+      "dependencies": [
+        "@lingui/core",
+        "@lingui/react",
+        "@tanstack/react-router"
+      ],
+      "registryDependencies": [
+        "comradesharf/tampin/number-input",
+        "card",
+        "field",
+        "input-group",
+        "label",
+        "select",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/routes/number-input.tsx",
+          "type": "registry:file",
+          "target": "routes/number-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "formatters-demo",
+      "type": "registry:block",
+      "title": "Formatters demo",
+      "description": "Locale-reactive showcase of NumberFormatter, NumberRangeFormatter, DateTimeFormatter, DateTimeRangeFormatter, and useFormatter with protobuf Timestamps and fallbacks.",
+      "dependencies": [
+        "@bufbuild/protobuf",
+        "@lingui/core",
+        "@lingui/react",
+        "@tanstack/react-router"
+      ],
+      "registryDependencies": [
+        "comradesharf/tampin/use-formatter",
+        "comradesharf/tampin/number-formatter",
+        "comradesharf/tampin/date-time-formatter",
+        "button",
+        "card",
+        "label",
+        "select",
+        "separator"
+      ],
+      "files": [
+        {
+          "path": "src/routes/formatters.tsx",
+          "type": "registry:file",
+          "target": "routes/formatters.tsx"
         }
       ]
     }

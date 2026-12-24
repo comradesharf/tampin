@@ -2,11 +2,11 @@ import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { expect, test } from "@rstest/core";
 import {
-  RouterProvider,
   createMemoryHistory,
   createRootRoute,
   createRoute,
   createRouter,
+  RouterProvider,
 } from "@tanstack/react-router";
 import {
   type ColumnDef,
@@ -15,13 +15,14 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
-import { act, render, renderHook, waitFor } from "@testing-library/react";
+import { page } from "@rstest/browser";
+import { act, render, renderHook } from "@rstest/browser-react";
 import { type ReactNode, useEffect } from "react";
 import {
-  DataTable,
-  type RouterSortingOptions,
   createAppColumnHelper,
+  DataTable,
   routerSortingFeature,
+  type RouterSortingOptions,
   useAppTable,
   useRouterSorting,
 } from "@/components/tampin/ui/data-table";
@@ -72,49 +73,46 @@ function InvoicesTable({ data }: { data: InvoiceRow[] }) {
   return <DataTable table={table} />;
 }
 
-test("renders distinct row types with generic DataTable", () => {
-  const view = render(
-    <I18nProvider i18n={i18n}>
+async function renderInRouter(element: ReactNode, initialEntry = "/") {
+  const router = createTestRouter(initialEntry, () => (
+    <I18nProvider i18n={i18n}>{element}</I18nProvider>
+  ));
+  return render(<RouterProvider router={router} />);
+}
+
+test("renders distinct row types with generic DataTable", async () => {
+  await renderInRouter(
+    <>
       <UsersTable data={[{ id: "u1", name: "Ada" }]} />
       <InvoicesTable data={[{ id: "i1", total: "$42.00" }]} />
-    </I18nProvider>,
+    </>,
   );
 
-  expect(view.getByText("Name")).toBeTruthy();
-  expect(view.getByText("Ada")).toBeTruthy();
-  expect(view.getByText("Total")).toBeTruthy();
-  expect(view.getByText("$42.00")).toBeTruthy();
+  await expect.element(page.getByText("Name")).toBeVisible();
+  await expect.element(page.getByText("Ada")).toBeVisible();
+  await expect.element(page.getByText("Total")).toBeVisible();
+  await expect.element(page.getByText("$42.00")).toBeVisible();
 });
 
-test("renders default empty state when no rows and emptyState is omitted", () => {
-  const view = render(
-    <I18nProvider i18n={i18n}>
-      <UsersTable data={[]} />
-    </I18nProvider>,
-  );
+test("renders default empty state when no rows and emptyState is omitted", async () => {
+  await renderInRouter(<UsersTable data={[]} />);
 
-  expect(view.getByText("No results found.")).toBeTruthy();
+  await expect.element(page.getByText("No results found.")).toBeVisible();
 });
 
-test("falls back to default empty state when emptyState is null", () => {
-  const view = render(
-    <I18nProvider i18n={i18n}>
-      <UsersTable data={[]} emptyState={null} />
-    </I18nProvider>,
-  );
+test("falls back to default empty state when emptyState is null", async () => {
+  await renderInRouter(<UsersTable data={[]} emptyState={null} />);
 
-  expect(view.getByText("No results found.")).toBeTruthy();
+  await expect.element(page.getByText("No results found.")).toBeVisible();
 });
 
-test("renders custom emptyState when provided", () => {
-  const view = render(
-    <I18nProvider i18n={i18n}>
-      <UsersTable data={[]} emptyState={<span>No matching records.</span>} />
-    </I18nProvider>,
+test("renders custom emptyState when provided", async () => {
+  await renderInRouter(
+    <UsersTable data={[]} emptyState={<span>No matching records.</span>} />,
   );
 
-  expect(view.getByText("No matching records.")).toBeTruthy();
-  expect(view.queryByText("No results found.")).toBeNull();
+  await expect.element(page.getByText("No matching records.")).toBeVisible();
+  await expect.element(page.getByText("No results found.")).not.toBeVisible();
 });
 
 interface SortRow {
@@ -193,29 +191,29 @@ test("useRouterSorting reads search param, updates multi-column order_by, and pr
     ),
   );
 
-  render(<RouterProvider router={router} />);
+  await render(<RouterProvider router={router} />);
 
-  await waitFor(() => {
-    expect(latestTable?.store.state.sorting).toEqual([
-      { id: "role", desc: false },
-    ]);
-  });
+  await expect
+    .poll(() => latestTable?.store.state.sorting)
+    .toEqual([{ id: "role", desc: false }]);
 
   await act(async () => {
     latestTable?.getColumn("name")?.toggleSorting(true, true);
   });
 
-  await waitFor(() => {
-    expect(router.state.location.search).toEqual({
+  await expect
+    .poll(() => router.state.location.search)
+    .toEqual({
       page: 2,
       filter: "active",
       order_by: "role,first_name desc",
     });
-    expect(latestTable?.store.state.sorting).toEqual([
+  await expect
+    .poll(() => latestTable?.store.state.sorting)
+    .toEqual([
       { id: "role", desc: false },
       { id: "name", desc: true },
     ]);
-  });
 });
 
 test("useRouterSorting supports custom searchParam and drops invalid or duplicate clauses", async () => {
@@ -237,25 +235,23 @@ test("useRouterSorting supports custom searchParam and drops invalid or duplicat
     ),
   );
 
-  render(<RouterProvider router={router} />);
+  await render(<RouterProvider router={router} />);
 
-  await waitFor(() => {
-    expect(latestTable?.store.state.sorting).toEqual([
-      { id: "role", desc: true },
-    ]);
-  });
+  await expect
+    .poll(() => latestTable?.store.state.sorting)
+    .toEqual([{ id: "role", desc: true }]);
 
   await act(async () => {
     latestTable?.getColumn("role")?.clearSorting();
   });
 
-  await waitFor(() => {
-    expect(router.state.location.search).toEqual({
+  await expect
+    .poll(() => router.state.location.search)
+    .toEqual({
       q: "ada",
       sort: undefined,
     });
-    expect(latestTable?.store.state.sorting).toEqual([]);
-  });
+  await expect.poll(() => latestTable?.store.state.sorting).toEqual([]);
 });
 
 test("useRouterSorting ignores search params and leaves URL unchanged when syncSearchParams is false", async () => {
@@ -274,11 +270,12 @@ test("useRouterSorting ignores search params and leaves URL unchanged when syncS
       data: sortData,
       columns: sortColumns,
       manualSorting: true,
-      state:
-        hookResult.sorting !== undefined
-          ? { sorting: hookResult.sorting }
-          : undefined,
-      onSortingChange: hookResult.onSortingChange,
+      ...(hookResult.sorting !== undefined
+        ? { state: { sorting: hookResult.sorting } }
+        : {}),
+      ...(hookResult.onSortingChange
+        ? { onSortingChange: hookResult.onSortingChange }
+        : {}),
     });
 
     useEffect(() => {
@@ -291,27 +288,25 @@ test("useRouterSorting ignores search params and leaves URL unchanged when syncS
 
   const router = createTestRouter("/?page=2&order_by=role", () => <Harness />);
 
-  render(<RouterProvider router={router} />);
+  await render(<RouterProvider router={router} />);
 
-  await waitFor(() => {
-    expect(latestHookResult?.sorting).toBeUndefined();
-    expect(latestHookResult?.onSortingChange).toBeUndefined();
-    expect(latestTable?.store.state.sorting).toEqual([]);
-  });
+  await expect.poll(() => latestHookResult?.sorting).toBeUndefined();
+  await expect.poll(() => latestHookResult?.onSortingChange).toBeUndefined();
+  await expect.poll(() => latestTable?.store.state.sorting).toEqual([]);
 
   await act(async () => {
     latestTable?.getColumn("name")?.toggleSorting(true, true);
   });
 
-  await waitFor(() => {
-    expect(latestTable?.store.state.sorting).toEqual([
-      { id: "name", desc: true },
-    ]);
-    expect(router.state.location.search).toEqual({
+  await expect
+    .poll(() => latestTable?.store.state.sorting)
+    .toEqual([{ id: "name", desc: true }]);
+  await expect
+    .poll(() => router.state.location.search)
+    .toEqual({
       page: 2,
       order_by: "role",
     });
-  });
 });
 
 test("useRouterSorting ignores columns without meta.sortField and discovers nested group leaf columns", async () => {
@@ -348,23 +343,21 @@ test("useRouterSorting ignores columns without meta.sortField and discovers nest
     ),
   );
 
-  render(<RouterProvider router={router} />);
+  await render(<RouterProvider router={router} />);
 
-  await waitFor(() => {
-    expect(latestTable?.store.state.sorting).toEqual([
-      { id: "name", desc: true },
-    ]);
-  });
+  await expect
+    .poll(() => latestTable?.store.state.sorting)
+    .toEqual([{ id: "name", desc: true }]);
 
   await act(async () => {
     latestTable?.getColumn("id")?.toggleSorting(false, true);
   });
 
-  await waitFor(() => {
-    expect(router.state.location.search).toEqual({
+  await expect
+    .poll(() => router.state.location.search)
+    .toEqual({
       order_by: "first_name desc",
     });
-  });
 });
 
 test("useAppTable with syncSearchParams false uses internal state and honors controlled overrides", async () => {
@@ -401,31 +394,29 @@ test("useAppTable with syncSearchParams false uses internal state and honors con
   }
 
   const router = createTestRouter("/?order_by=name", () => <Harness />);
-  render(<RouterProvider router={router} />);
+  await render(<RouterProvider router={router} />);
 
-  await waitFor(() => {
-    expect(uncontrolledTable?.store.state.sorting).toEqual([]);
-    expect(controlledTable?.store.state.sorting).toEqual([
-      { id: "name", desc: true },
-    ]);
-  });
+  await expect.poll(() => uncontrolledTable?.store.state.sorting).toEqual([]);
+  await expect
+    .poll(() => controlledTable?.store.state.sorting)
+    .toEqual([{ id: "name", desc: true }]);
 
   await act(async () => {
     uncontrolledTable?.getColumn("name")?.toggleSorting(false);
     controlledTable?.getColumn("name")?.toggleSorting(false);
   });
 
-  await waitFor(() => {
-    expect(uncontrolledTable?.store.state.sorting).toEqual([
-      { id: "name", desc: false },
-    ]);
-    expect(calls).toEqual([[{ id: "name", desc: false }]]);
-    expect(router.state.location.search).toEqual({ order_by: "name" });
-  });
+  await expect
+    .poll(() => uncontrolledTable?.store.state.sorting)
+    .toEqual([{ id: "name", desc: false }]);
+  await expect.poll(() => calls).toEqual([[{ id: "name", desc: false }]]);
+  await expect
+    .poll(() => router.state.location.search)
+    .toEqual({ order_by: "name" });
 });
 
-test("routerSortingFeature falls back to internal state when used without useRouterSorting", () => {
-  const { result } = renderHook(() =>
+test("routerSortingFeature falls back to internal state when used without useRouterSorting", async () => {
+  const { result } = await renderHook(() =>
     useTable({
       features: sortFeatures,
       data: sortData,
@@ -434,7 +425,7 @@ test("routerSortingFeature falls back to internal state when used without useRou
     }),
   );
 
-  act(() => {
+  await act(async () => {
     result.current.getColumn("name")?.toggleSorting(false);
   });
 
@@ -475,7 +466,7 @@ function HeaderHarness({
   );
 }
 
-test("routerSortingFeature automatically wraps sortable leaf headers and skips non-sortable and group headers", () => {
+test("routerSortingFeature automatically wraps sortable leaf headers and skips non-sortable and group headers", async () => {
   const defs: ColumnDef<typeof sortFeatures, SortRow, unknown>[] = [
     { accessorKey: "name", header: "Name" },
     { accessorKey: "role", header: () => <span>Role label</span> },
@@ -500,29 +491,45 @@ test("routerSortingFeature automatically wraps sortable leaf headers and skips n
     },
   ];
 
-  const view = render(
+  await render(
     <I18nProvider i18n={i18n}>
       <HeaderHarness defs={defs} />
     </I18nProvider>,
   );
 
-  expect(view.getByRole("button", { name: "Name" })).toBeTruthy();
-  expect(view.getByRole("button", { name: "Role label" })).toBeTruthy();
-  expect(view.getByRole("button", { name: "omitted" })).toBeTruthy();
-  expect(view.getByRole("button", { name: "Custom" })).toBeTruthy();
-  expect(view.getByRole("button", { name: "Grouped Name" })).toBeTruthy();
+  await expect
+    .element(page.getByRole("button", { name: "Name", exact: true }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Role label" }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "omitted" }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Custom" }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Grouped Name" }))
+    .toBeVisible();
 
-  expect(view.getByText("ID")).toBeTruthy();
-  expect(view.queryByRole("button", { name: "ID" })).toBeNull();
+  await expect.element(page.getByText("ID", { exact: true })).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "ID" }))
+    .not.toBeVisible();
 
-  expect(view.getByText("Actions")).toBeTruthy();
-  expect(view.queryByRole("button", { name: "Actions" })).toBeNull();
+  await expect.element(page.getByText("Actions")).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Actions" }))
+    .not.toBeVisible();
 
-  expect(view.getByText("Identity")).toBeTruthy();
-  expect(view.queryByRole("button", { name: "Identity" })).toBeNull();
+  await expect.element(page.getByText("Identity")).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Identity" }))
+    .not.toBeVisible();
 });
 
-test("routerSortingFeature hides sort dropdown on columns without meta.sortField when URL syncing is enabled", () => {
+test("routerSortingFeature hides sort dropdown on columns without meta.sortField when URL syncing is enabled", async () => {
   const defs: ColumnDef<typeof sortFeatures, SortRow, unknown>[] = [
     { accessorKey: "name", header: "Name", meta: { sortField: "first_name" } },
     { accessorKey: "role", header: "Role" },
@@ -545,21 +552,31 @@ test("routerSortingFeature hides sort dropdown on columns without meta.sortField
     },
   ];
 
-  const view = render(
+  await render(
     <I18nProvider i18n={i18n}>
       <HeaderHarness defs={defs} routerSorting={{ syncSearchParams: true }} />
     </I18nProvider>,
   );
 
-  expect(view.getByRole("button", { name: "Name" })).toBeTruthy();
-  expect(view.getByRole("button", { name: "Display Enabled" })).toBeTruthy();
+  await expect
+    .element(page.getByRole("button", { name: "Name", exact: true }))
+    .toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Display Enabled" }))
+    .toBeVisible();
 
-  expect(view.getByText("Role")).toBeTruthy();
-  expect(view.queryByRole("button", { name: "Role" })).toBeNull();
+  await expect.element(page.getByText("Role")).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Role" }))
+    .not.toBeVisible();
 
-  expect(view.getByText("ID")).toBeTruthy();
-  expect(view.queryByRole("button", { name: "ID" })).toBeNull();
+  await expect.element(page.getByText("ID", { exact: true })).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "ID" }))
+    .not.toBeVisible();
 
-  expect(view.getByText("Display No Flag")).toBeTruthy();
-  expect(view.queryByRole("button", { name: "Display No Flag" })).toBeNull();
+  await expect.element(page.getByText("Display No Flag")).toBeVisible();
+  await expect
+    .element(page.getByRole("button", { name: "Display No Flag" }))
+    .not.toBeVisible();
 });

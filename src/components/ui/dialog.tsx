@@ -1,9 +1,9 @@
 import * as React from "react"
 import * as DialogPrimitive from "@ui-sdk/react/dialog"
-import { cn } from "cn"
+import {cn} from "cn"
 
-import { Button } from "@/components/ui/button"
-import { XIcon } from "lucide-react"
+import {Button} from "@/components/ui/button"
+import {XIcon} from "lucide-react"
 
 function Dialog({
   ...props

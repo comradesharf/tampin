@@ -1,10 +1,9 @@
 import type { Transport } from "@connectrpc/connect";
+import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
 import { renderOverlay } from "@/test/router-utils";
 import { Route as FormDialog } from "./form-dialog.dialog";
 import { Route as FormDrawer } from "./form-drawer.drawer";
 import { Route as FormSheet } from "./form-sheet.sheet";
-import { screen } from "@testing-library/react";
-import { Code, ConnectError, createRouterTransport } from "@connectrpc/connect";
 import {
   ContactMethod,
   NotificationChannel,
@@ -21,9 +20,28 @@ describe.each([
   { name: "FormDrawer", route: FormDrawer },
   { name: "FormSheet", route: FormSheet },
 ])("$name", ({ route }) => {
-  function renderDialog(transport?: Transport) {
-    renderOverlay(route.options.component!, { transport });
+  async function renderDialog(transport?: Transport) {
+    await renderOverlay(route.options.component!, { transport });
     return page.getByRole("dialog");
+  }
+
+  function findFieldByLabel(label: string) {
+    const labelEl = Array.from(document.querySelectorAll("label")).find(
+      (el) => el.textContent?.trim() === label,
+    );
+    const id = labelEl?.getAttribute("for");
+    const control = id ? document.getElementById(id) : labelEl;
+    return control?.closest('[data-slot="field"]') ?? null;
+  }
+
+  function fieldContainsText(label: string, message: string) {
+    return findFieldByLabel(label)?.textContent?.includes(message) ?? false;
+  }
+
+  function alertContainsText(message: string) {
+    return Array.from(document.querySelectorAll('[data-slot="alert"]')).some(
+      (el) => el.textContent?.includes(message),
+    );
   }
 
   const fields = [
@@ -46,16 +64,11 @@ describe.each([
   test.each(fields)(
     "shows and clears %s errors on change",
     async (label, invalid, valid, message) => {
-      const dialog = renderDialog();
+      const dialog = await renderDialog();
       const input = dialog.getByRole("textbox", { name: label });
       await input.fill(invalid);
       await expect.element(input).toHaveAttribute("aria-invalid", "true");
-      expect(
-        screen
-          .getByRole("textbox", { name: label })
-          .closest('[data-slot="field"]')
-          ?.contains(screen.getByText(message)),
-      ).toBe(true);
+      await expect.poll(() => fieldContainsText(label, message)).toBe(true);
       await input.fill(valid);
       await expect.element(input).toHaveAttribute("aria-invalid", "false");
       await expect.element(dialog).not.toContainText(message);
@@ -79,39 +92,27 @@ describe.each([
         }),
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     await dialog.getByRole("button", { name: "Update" }).click();
     const idError = "A user ID is required to update the user.";
     await expect.element(dialog).toContainText(idError);
-    expect(
-      screen.getByText(idError).closest('[data-slot="alert"]'),
-    ).toBeTruthy();
+    expect(alertContainsText(idError)).toBe(true);
     for (const [label, , , message] of fields) {
       const input = dialog.getByRole("textbox", { name: label });
       await expect.element(input).toHaveAttribute("aria-invalid", "true");
-      expect(
-        screen
-          .getByRole("textbox", { name: label })
-          .closest('[data-slot="field"]')
-          ?.contains(screen.getByText(message)),
-      ).toBe(true);
+      await expect.poll(() => fieldContainsText(label, message)).toBe(true);
     }
   });
 
   test("requires a last name only while a first name is present", async () => {
-    const dialog = renderDialog();
+    const dialog = await renderDialog();
     const firstName = dialog.getByRole("textbox", { name: "First Name" });
     const lastName = dialog.getByRole("textbox", { name: "Last Name" });
     const message = "Enter a last name when you provide a first name.";
 
     await lastName.fill("");
     await expect.element(dialog).toContainText(message);
-    expect(
-      screen
-        .getByLabelText("Last Name")
-        .closest('[data-slot="field"]')
-        ?.contains(screen.getByText(message)),
-    ).toBe(true);
+    await expect.poll(() => fieldContainsText("Last Name", message)).toBe(true);
     await firstName.fill("");
     await expect.element(dialog).not.toContainText(message);
     await firstName.fill("Alex");
@@ -140,7 +141,7 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     const update = dialog.getByRole("button", { name: "Update" });
     const email = dialog.getByRole("textbox", { name: "Email" });
     const message = "Enter a valid email address.";
@@ -202,7 +203,7 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     const update = dialog.getByRole("button", { name: "Update" });
     const email = dialog.getByRole("textbox", { name: "Email" });
     const message = "Enter a valid email address.";
@@ -211,15 +212,8 @@ describe.each([
     await update.click();
     await expect.element(email).toHaveAttribute("aria-invalid", "true");
     await expect.element(dialog).toContainText(idError);
-    expect(
-      screen.getByText(idError).closest('[data-slot="alert"]'),
-    ).toBeTruthy();
-    expect(
-      screen
-        .getByRole("textbox", { name: "Email" })
-        .closest('[data-slot="field"]')
-        ?.contains(screen.getByText(message)),
-    ).toBe(true);
+    expect(alertContainsText(idError)).toBe(true);
+    await expect.poll(() => fieldContainsText("Email", message)).toBe(true);
     await update.click();
     await expect
       .element(page.getByRole("heading", { name: "Home" }))
@@ -246,7 +240,7 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     await dialog.getByRole("button", { name: "Update" }).click();
     await expect
       .element(dialog.getByRole("alert"))
@@ -274,7 +268,7 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     const role = dialog.getByRole("combobox", { name: "Role" });
     await expect.element(role).toContainText("User");
     await role.click();
@@ -304,19 +298,14 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     const role = dialog.getByRole("combobox", { name: "Role" });
     const message = "Select a valid role.";
     const update = dialog.getByRole("button", { name: "Update" });
 
     await update.click();
     await expect.element(role).toHaveAttribute("aria-invalid", "true");
-    expect(
-      screen
-        .getByLabelText("Role")
-        .closest('[data-slot="field"]')
-        ?.contains(screen.getByText(message)),
-    ).toBe(true);
+    await expect.poll(() => fieldContainsText("Role", message)).toBe(true);
     expect(roles).toEqual([]);
 
     await role.click();
@@ -347,7 +336,7 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     const emailOption = dialog.getByRole("radio", { name: "Email" });
     const smsOption = dialog.getByRole("radio", { name: "SMS" });
     await expect.element(emailOption).toHaveAttribute("aria-checked", "true");
@@ -377,7 +366,7 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     const smsOption = dialog.getByRole("radio", { name: "SMS" });
     const message = "Select a valid contact method.";
     const update = dialog.getByRole("button", { name: "Update" });
@@ -412,7 +401,7 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     const securityAlerts = dialog.getByRole("checkbox", {
       name: "Security alerts",
     });
@@ -454,7 +443,7 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     const securityAlerts = dialog.getByRole("checkbox", {
       name: "Security alerts",
     });
@@ -489,7 +478,7 @@ describe.each([
           },
         });
       });
-      const dialog = renderDialog(transport);
+      const dialog = await renderDialog(transport);
       const toggle = dialog.getByRole("switch", { name: "Allow deletion" });
       await expect
         .element(toggle)
@@ -527,7 +516,7 @@ describe.each([
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     const pushChannel = dialog.getByRole("button", { name: "Push" });
     const pinUser = dialog.getByRole("button", { name: "Pin user" });
     await pushChannel.click();
@@ -542,7 +531,7 @@ describe.each([
   });
 
   test("returns home on cancel", async () => {
-    const dialog = renderDialog();
+    const dialog = await renderDialog();
     await dialog.getByRole("button", { name: "Cancel" }).click();
     await expect
       .element(page.getByRole("heading", { name: "Home" }))

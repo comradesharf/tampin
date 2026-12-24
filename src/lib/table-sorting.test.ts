@@ -1,8 +1,8 @@
 import { expect, test } from "@rstest/core";
 import {
-  type SortFieldMap,
   orderByToSortingState,
   readOrder,
+  type SortFieldMap,
   sortingStateToOrderBy,
 } from "./table-sorting";
 

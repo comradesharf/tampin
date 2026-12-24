@@ -3,8 +3,8 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import {
-  DataTable,
   createAppColumnHelper,
+  DataTable,
   useAppTable,
 } from "@/components/tampin/ui/data-table";
 import { Alert, AlertDescription } from "@/components/ui/alert";

@@ -1,9 +1,9 @@
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { page } from "@rstest/browser";
+import { render } from "@rstest/browser-react";
 import { useAppForm } from "@/components/tampin/forms/base";
 import { expect, test } from "@rstest/core";
-import { fireEvent, render, waitFor } from "@testing-library/react";
 
 const i18n = setupI18n({ locale: "en", messages: { en: {} } });
 
@@ -60,44 +60,51 @@ function RadioGroupForm() {
 }
 
 test("radio group preserves typed values, shadcn spacing, disabled options and reset", async () => {
-  const view = render(
+  const { container } = await render(
     <I18nProvider i18n={i18n}>
       <RadioGroupForm />
     </I18nProvider>,
   );
-  const first = await view.findByRole("radio", { name: "Default" });
-  const group = first.closest('[data-slot="radio-group"]')!;
+  const first = page.getByRole("radio", { name: "Default" });
+  await expect.element(first).toBeVisible();
+  const group = container.querySelector('[data-slot="radio-group"]')!;
   expect(group.parentElement?.dataset.slot).toBe("field-set");
   expect(getComputedStyle(group).gap).toBe("12px");
   expect(getComputedStyle(group.parentElement!).gap).toBe("12px");
-  expect(first.getAttribute("aria-checked")).toBe("true");
-  const output = view.getByRole("status");
-  fireEvent.click(view.getByRole("radio", { name: "0" }));
-  await waitFor(() => expect(output.textContent).toBe('"0"'));
-  expect(first.getAttribute("aria-checked")).toBe("false");
-  fireEvent.click(view.getByRole("radio", { name: "sms" }));
-  await waitFor(() => expect(output.textContent).toBe('"sms"'));
-  fireEvent.click(view.getByText("Unavailable"));
-  await waitFor(() => expect(output.textContent).toBe('"sms"'));
-  fireEvent.click(view.getByText("Reset"));
-  await waitFor(() => expect(output.textContent).toBe("0"));
-  expect(first.getAttribute("aria-checked")).toBe("true");
+  await expect.element(first).toHaveAttribute("aria-checked", "true");
+  const output = page.getByRole("status");
+  await page.getByRole("radio", { name: "0" }).click();
+  await expect.element(output).toHaveText('"0"');
+  await expect.element(first).toHaveAttribute("aria-checked", "false");
+  await page.getByRole("radio", { name: "sms" }).click();
+  await expect.element(output).toHaveText('"sms"');
+  await page.getByText("Unavailable", { exact: true }).click({ force: true });
+  await expect.element(output).toHaveText('"sms"');
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect.element(output).toHaveText("0");
+  await expect.element(first).toHaveAttribute("aria-checked", "true");
 });
 
 test("radio group validates once focus leaves the group", async () => {
-  const view = render(
+  const { container } = await render(
     <I18nProvider i18n={i18n}>
       <RadioGroupForm />
     </I18nProvider>,
   );
-  const first = await view.findByRole("radio", { name: "Default" });
-  first.focus();
+  const first = page.getByRole("radio", { name: "Default" });
+  await expect.element(first).toBeVisible();
+  const reset = Array.from(
+    container.querySelectorAll<HTMLElement>("button"),
+  ).find((el) => el.textContent?.trim() === "Reset")!;
+  await first.focus();
   await page.keyboard.tab();
-  expect(document.activeElement).toBe(view.getByText("Reset"));
-  expect((await view.findByRole("alert")).textContent).toBe("Select a method");
+  expect(document.activeElement).toBe(reset);
+  await expect.element(page.getByRole("alert")).toHaveText("Select a method");
   expect(
-    first.closest('[data-slot="radio-group"]')?.getAttribute("aria-invalid"),
+    container
+      .querySelector('[data-slot="radio-group"]')
+      ?.getAttribute("aria-invalid"),
   ).toBe("true");
-  fireEvent.click(view.getByText("Reset"));
-  await waitFor(() => expect(view.queryByRole("alert")).toBeNull());
+  await page.getByRole("button", { name: "Reset" }).click();
+  await expect.element(page.getByRole("alert")).not.toBeVisible();
 });

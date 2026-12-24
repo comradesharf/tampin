@@ -1,9 +1,14 @@
 import { type ComponentProps, type ReactNode } from "react";
 import { useSelector } from "@tanstack/react-form";
-import { CheckboxGroup as UICheckboxGroup } from "@ui-sdk/react/checkbox";
-import { Checkbox as UICheckbox } from "@/components/ui/checkbox";
-import { FieldGroup, FieldLabel } from "@/components/ui/field";
-import { htmlInputId, useFieldContext } from "@/components/tampin/ui/context";
+import {
+  RadioGroup as UIRadioGroup,
+  RadioGroupItem as UIRadioGroupItem,
+} from "@/components/ui/radio-group";
+import { FieldLabel } from "@/components/ui/field";
+import {
+  htmlInputId,
+  useFieldContext,
+} from "@/components/tampin/forms/ui/context";
 
 type ItemValue = string | number;
 
@@ -17,11 +22,11 @@ function decodeValue(key: string) {
   return key.startsWith("n:") ? Number(value) : value;
 }
 
-export function CheckboxGroup({
+export function RadioGroup({
   children,
   ...props
 }: Omit<
-  ComponentProps<typeof UICheckboxGroup>,
+  ComponentProps<typeof UIRadioGroup>,
   | "name"
   | "value"
   | "defaultValue"
@@ -29,23 +34,25 @@ export function CheckboxGroup({
   | "onBlur"
   | "aria-invalid"
   | "controller"
-  | "allValues"
-  | "render"
   | "children"
 > & { children: ReactNode }) {
-  const field = useFieldContext<ItemValue[]>();
+  const field = useFieldContext<ItemValue | null | undefined>();
   const isInvalid = useSelector(
     field.store,
     (state) => state.meta.isTouched && !state.meta.isValid,
   );
+  const value = field.state.value;
 
   return (
-    <UICheckboxGroup
+    <UIRadioGroup
       {...props}
-      render={<FieldGroup data-slot="checkbox-group" />}
       name={field.name}
-      value={(field.state.value ?? []).map(encodeValue)}
-      onValueChange={(values) => field.handleChange(values.map(decodeValue))}
+      value={value == null ? null : encodeValue(value)}
+      onValueChange={(next) => {
+        if (next !== null) {
+          field.handleChange(decodeValue(next));
+        }
+      }}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) {
           field.handleBlur();
@@ -55,29 +62,18 @@ export function CheckboxGroup({
       data-invalid={isInvalid}
     >
       {children}
-    </UICheckboxGroup>
+    </UIRadioGroup>
   );
 }
 
-export function CheckboxGroupItem({
+export function RadioGroupItem({
   value,
   ...props
 }: Omit<
-  ComponentProps<typeof UICheckbox>,
-  | "id"
-  | "name"
-  | "value"
-  | "checked"
-  | "defaultChecked"
-  | "onCheckedChange"
-  | "onBlur"
-  | "aria-invalid"
-  | "indeterminate"
-  | "parent"
-  | "controller"
-  | "children"
+  ComponentProps<typeof UIRadioGroupItem>,
+  "id" | "value" | "aria-invalid" | "children"
 > & { value: ItemValue }) {
-  const field = useFieldContext<ItemValue[]>();
+  const field = useFieldContext<ItemValue | null | undefined>();
   const isInvalid = useSelector(
     field.store,
     (state) => state.meta.isTouched && !state.meta.isValid,
@@ -85,7 +81,7 @@ export function CheckboxGroupItem({
   const key = encodeValue(value);
 
   return (
-    <UICheckbox
+    <UIRadioGroupItem
       {...props}
       id={htmlInputId(field.form.formId, field.name, key)}
       value={key}
@@ -94,13 +90,13 @@ export function CheckboxGroupItem({
   );
 }
 
-export function CheckboxGroupLabel({
+export function RadioGroupLabel({
   value,
   ...props
 }: Omit<ComponentProps<typeof FieldLabel>, "id" | "htmlFor"> & {
   value: ItemValue;
 }) {
-  const field = useFieldContext<ItemValue[]>();
+  const field = useFieldContext<ItemValue | null | undefined>();
   const inputId = htmlInputId(
     field.form.formId,
     field.name,

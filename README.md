@@ -136,7 +136,7 @@ import { renderWithRouter } from "@/test/router-utils";
 
 test("loads the requested user", async () => {
   const transport = createMockTransport();
-  renderWithRouter({
+  await renderWithRouter({
     transport,
     initialLocation: `/users/${sampleLookupId}`,
     routes: (root) => {

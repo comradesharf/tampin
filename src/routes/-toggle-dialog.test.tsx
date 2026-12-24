@@ -1,20 +1,22 @@
 import type { Transport } from "@connectrpc/connect";
+import { createRouterTransport } from "@connectrpc/connect";
 import { createConnectQueryKey } from "@connectrpc/connect-query";
 import { QueryClient } from "@tanstack/react-query";
 import { renderOverlay } from "@/test/router-utils";
 import { Route } from "./toggle-dialog.dialog";
-import { createRouterTransport } from "@connectrpc/connect";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 import { sampleLookupId } from "@/mock-transport";
 import { page } from "@rstest/browser";
 import { expect, test } from "@rstest/core";
 
-function renderDialog(transport?: Transport, queryClient?: QueryClient) {
-  renderOverlay(Route.options.component!, { transport, queryClient });
+async function renderDialog(transport?: Transport, queryClient?: QueryClient) {
+  await renderOverlay(Route.options.component!, { transport, queryClient });
   return page.getByRole("alertdialog");
 }
 
-async function expectReturnedHome(dialog: ReturnType<typeof renderDialog>) {
+async function expectReturnedHome(
+  dialog: Awaited<ReturnType<typeof renderDialog>>,
+) {
   await expect
     .element(page.getByRole("heading", { name: "Home" }))
     .toBeVisible();
@@ -22,7 +24,7 @@ async function expectReturnedHome(dialog: ReturnType<typeof renderDialog>) {
 }
 
 test("returns home on Cancel", async () => {
-  const dialog = renderDialog();
+  const dialog = await renderDialog();
   await expect.element(dialog).toContainText("Verify user?");
   await dialog.getByRole("button", { name: "Cancel" }).click();
 
@@ -55,7 +57,7 @@ for (const { isVerified, action, description } of [
         },
       });
     });
-    const dialog = renderDialog(transport);
+    const dialog = await renderDialog(transport);
     await expect
       .element(dialog)
       .toContainText(isVerified ? "Remove verification?" : "Verify user?");
@@ -80,7 +82,7 @@ test("blocks verification for an invalid lookup ID", async () => {
       },
     });
   });
-  const dialog = renderDialog(transport);
+  const dialog = await renderDialog(transport);
   await dialog.getByRole("button", { name: "Verify" }).click();
   await expect
     .element(dialog)
@@ -100,7 +102,7 @@ test("keeps the dialog open after a failed update and retries the same change", 
       },
     });
   });
-  const dialog = renderDialog(transport);
+  const dialog = await renderDialog(transport);
   const verify = dialog.getByRole("button", { name: "Verify" });
   await verify.click();
   const error = "Could not update the user. Please try again.";
@@ -124,7 +126,7 @@ test("prevents duplicate submits and dismissal until the update settles", async 
       },
     });
   });
-  const dialog = renderDialog(transport);
+  const dialog = await renderDialog(transport);
   const cancel = dialog.getByRole("button", { name: "Cancel" });
   const verify = dialog.getByRole("button", { name: "Verify" });
   try {
@@ -150,7 +152,7 @@ test("retains the current user when the update response is missing the user", as
       updateUser: () => ({}),
     });
   });
-  const dialog = renderDialog(transport);
+  const dialog = await renderDialog(transport);
   await dialog.getByRole("button", { name: "Remove verification" }).click();
   await expect
     .element(dialog)
@@ -177,7 +179,7 @@ test("an older refetch cannot revert a successful verification", async () => {
     input: { id: sampleLookupId },
     transport,
   });
-  const dialog = renderDialog(transport, client);
+  const dialog = await renderDialog(transport, client);
   await expect.element(dialog).toContainText("Verify user?");
   const refetch = client.refetchQueries();
   try {

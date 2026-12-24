@@ -1,5 +1,8 @@
 import { createFormHook } from "@tanstack/react-form";
-import { fieldContext, formContext } from "@/components/tampin/ui/context";
+import {
+  fieldContext,
+  formContext,
+} from "@/components/tampin/forms/ui/context";
 import { lazy } from "react";
 
 type LazyComponent = Awaited<ReturnType<Parameters<typeof lazy>[0]>>["default"];
@@ -12,44 +15,50 @@ function lazyComponents<T extends Record<string, LazyComponent>>(
 }
 
 const lazySelect = lazyComponents(
-  () => import("@/components/tampin/ui/select"),
+  () => import("@/components/tampin/forms/ui/select"),
 );
 
 const lazyCheckbox = lazyComponents(
-  () => import("@/components/tampin/ui/checkbox"),
+  () => import("@/components/tampin/forms/ui/checkbox"),
 );
 
 const lazyCheckboxGroup = lazyComponents(
-  () => import("@/components/tampin/ui/checkbox-group"),
+  () => import("@/components/tampin/forms/ui/checkbox-group"),
 );
 
 const lazyRadioGroup = lazyComponents(
-  () => import("@/components/tampin/ui/radio-group"),
+  () => import("@/components/tampin/forms/ui/radio-group"),
 );
 
 const lazySwitch = lazyComponents(
-  () => import("@/components/tampin/ui/switch"),
+  () => import("@/components/tampin/forms/ui/switch"),
 );
 
 const lazyToggle = lazyComponents(
-  () => import("@/components/tampin/ui/toggle"),
+  () => import("@/components/tampin/forms/ui/toggle"),
 );
 
 const lazyToggleGroup = lazyComponents(
-  () => import("@/components/tampin/ui/toggle-group"),
+  () => import("@/components/tampin/forms/ui/toggle-group"),
 );
 
-const lazyField = lazyComponents(() => import("@/components/tampin/ui/field"));
-const lazyForm = lazyComponents(() => import("@/components/tampin/ui/form"));
-const lazyInputGroup = lazyComponents(
-  () => import("@/components/tampin/ui/input-group"),
+const lazyField = lazyComponents(
+  () => import("@/components/tampin/forms/ui/field"),
 );
-const lazyInput = lazyComponents(() => import("@/components/tampin/ui/input"));
+const lazyForm = lazyComponents(
+  () => import("@/components/tampin/forms/ui/form"),
+);
+const lazyInputGroup = lazyComponents(
+  () => import("@/components/tampin/forms/ui/input-group"),
+);
+const lazyInput = lazyComponents(
+  () => import("@/components/tampin/forms/ui/input"),
+);
 const lazyNumberInput = lazyComponents(
-  () => import("@/components/tampin/ui/number-input"),
+  () => import("@/components/tampin/forms/ui/number-input"),
 );
 const lazyTextarea = lazyComponents(
-  () => import("@/components/tampin/ui/textarea"),
+  () => import("@/components/tampin/forms/ui/textarea"),
 );
 
 export const {

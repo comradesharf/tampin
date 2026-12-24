@@ -4,10 +4,8 @@ import { NumericFormat } from "react-number-format";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { cn } from "cn";
 import { useLingui } from "@lingui/react/macro";
-import { useSelector } from "@tanstack/react-form";
 import { definePrimitive } from "@ui-sdk/core";
 import { usePart, usePrimitive } from "@ui-sdk/react/primitive";
-import { htmlInputId, useFieldContext } from "@/components/tampin/ui/context";
 
 const stepButtonClass =
   "grid place-items-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:inset-ring-2 focus-visible:inset-ring-ring data-disabled:pointer-events-none data-disabled:opacity-40";
@@ -123,6 +121,8 @@ const numberFieldPrimitive = definePrimitive({
 });
 
 type BaseNumberInputProps = {
+  id?: string;
+  name?: string;
   formatOptions?: Intl.NumberFormatOptions;
   placeholder?: string;
   className?: string;
@@ -130,10 +130,15 @@ type BaseNumberInputProps = {
   disabled?: boolean;
   readOnly?: boolean;
   required?: boolean;
-} & Omit<React.AriaAttributes, "aria-invalid">;
+  grouped?: boolean;
+  onBlur?: React.FocusEventHandler<HTMLInputElement>;
+} & React.AriaAttributes;
 
 type NumberModeProps = BaseNumberInputProps & {
   type?: "number";
+  value?: number | undefined;
+  defaultValue?: number | undefined;
+  onValueChange?: (value: number | undefined) => void;
   min?: number;
   max?: number;
   step?: number;
@@ -143,6 +148,9 @@ type NumberModeProps = BaseNumberInputProps & {
 
 type BigIntModeProps = BaseNumberInputProps & {
   type: "bigint";
+  value?: bigint | undefined;
+  defaultValue?: bigint | undefined;
+  onValueChange?: (value: bigint | undefined) => void;
   min?: bigint;
   max?: bigint;
   step?: bigint;
@@ -352,38 +360,56 @@ function DisplayInput({
 }
 
 export function NumberInput(props: NumberInputProps) {
-  return <NumberInputField {...props} grouped={false} />;
+  return <NumberInputBase {...props} grouped={props.grouped ?? false} />;
 }
 
-export function InputGroupNumberInput(props: NumberInputProps) {
-  return <NumberInputField {...props} grouped />;
+export function InputGroupNumberInput(
+  props: Omit<NumberInputProps, "grouped">,
+) {
+  return <NumberInputBase {...(props as NumberInputProps)} grouped />;
 }
 
-function NumberInputField({
-  grouped,
-  type = "number",
-  formatOptions,
-  placeholder,
-  className,
-  min,
-  max,
-  step,
-  smallStep,
-  largeStep,
-  wheel = false,
-  disabled = false,
-  readOnly = false,
-  required = false,
-  ...control
-}: NumberInputProps & { grouped: boolean }) {
+function NumberInputBase(props: NumberInputProps & { grouped: boolean }) {
+  const isControlled = Object.prototype.hasOwnProperty.call(props, "value");
+  const {
+    grouped,
+    id,
+    name,
+    type = "number",
+    value,
+    defaultValue,
+    onValueChange,
+    onBlur,
+    formatOptions,
+    placeholder,
+    className,
+    min,
+    max,
+    step,
+    smallStep,
+    largeStep,
+    wheel = false,
+    disabled = false,
+    readOnly = false,
+    required = false,
+    ...control
+  } = props;
+
   const isBigInt = type === "bigint";
-  const field = useFieldContext<number | bigint | undefined>();
   const { i18n, t } = useLingui();
-  const isInvalid = useSelector(
-    field.store,
-    (state) => state.meta.isTouched && !state.meta.isValid,
-  );
-  const rawFieldValue = useSelector(field.store, (state) => state.value);
+  const [internalValue, setInternalValue] = useState<
+    number | bigint | undefined
+  >(defaultValue);
+  const rawValue = isControlled ? value : internalValue;
+
+  const emitChange = (next: number | bigint | undefined) => {
+    if (!isControlled) {
+      setInternalValue(next);
+    }
+    (onValueChange as ((v: number | bigint | undefined) => void) | undefined)?.(
+      next,
+    );
+  };
 
   const [focused, setFocused] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
@@ -402,19 +428,15 @@ function NumberInputField({
   const maxNum = !isBigInt ? (max as number | undefined) : undefined;
 
   const atMin = isBigInt
-    ? typeof rawFieldValue === "bigint" &&
-      minBig !== undefined &&
-      rawFieldValue <= minBig
-    : typeof rawFieldValue === "number" &&
+    ? typeof rawValue === "bigint" && minBig !== undefined && rawValue <= minBig
+    : typeof rawValue === "number" &&
       minNum !== undefined &&
-      rawFieldValue <= minNum;
+      rawValue <= minNum;
   const atMax = isBigInt
-    ? typeof rawFieldValue === "bigint" &&
-      maxBig !== undefined &&
-      rawFieldValue >= maxBig
-    : typeof rawFieldValue === "number" &&
+    ? typeof rawValue === "bigint" && maxBig !== undefined && rawValue >= maxBig
+    : typeof rawValue === "number" &&
       maxNum !== undefined &&
-      rawFieldValue >= maxNum;
+      rawValue >= maxNum;
 
   const allowNegative = isBigInt
     ? minBig === undefined || minBig < 0n
@@ -425,7 +447,7 @@ function NumberInputField({
       const parsed = parseBigIntAgentValue(next, bigIntScale);
       const clamped =
         parsed !== undefined ? clampBigInt(parsed, minBig, maxBig) : undefined;
-      field.handleChange(clamped);
+      emitChange(clamped);
       setDraft(
         clamped !== undefined
           ? bigintToDecimalString(clamped, bigIntScale)
@@ -436,7 +458,7 @@ function NumberInputField({
     const parsed = parseNumberAgentValue(next);
     const clamped =
       parsed !== undefined ? clampNumber(parsed, minNum, maxNum) : undefined;
-    field.handleChange(clamped);
+    emitChange(clamped);
     setDraft(clamped !== undefined ? String(clamped) : null);
   };
 
@@ -450,8 +472,7 @@ function NumberInputField({
           : modifier === "small"
             ? ((smallStep as bigint | undefined) ?? 1n)
             : ((step as bigint | undefined) ?? 1n);
-      const current =
-        typeof rawFieldValue === "bigint" ? rawFieldValue : undefined;
+      const current = typeof rawValue === "bigint" ? rawValue : undefined;
       const base =
         current ?? (minBig !== undefined && minBig > 0n ? minBig : 0n);
       const next = clampBigInt(
@@ -459,7 +480,7 @@ function NumberInputField({
         minBig,
         maxBig,
       );
-      field.handleChange(next);
+      emitChange(next);
       setDraft(focused ? bigintToDecimalString(next, bigIntScale) : null);
       return;
     }
@@ -471,10 +492,9 @@ function NumberInputField({
           ? ((smallStep as number | undefined) ??
             ((step as number | undefined) ?? 1) / 10)
           : ((step as number | undefined) ?? 1);
-    const current =
-      typeof rawFieldValue === "number" ? rawFieldValue : undefined;
+    const current = typeof rawValue === "number" ? rawValue : undefined;
     const next = stepNumber(current, baseStep * direction, minNum, maxNum);
-    field.handleChange(next);
+    emitChange(next);
     setDraft(focused ? String(next) : null);
   };
 
@@ -483,15 +503,15 @@ function NumberInputField({
       setDraft(null);
     }
     blurSyncRef.current = false;
-  }, [rawFieldValue, focused]);
+  }, [rawValue, focused]);
 
   const primitive = usePrimitive(numberFieldPrimitive, {
     value:
-      rawFieldValue === undefined
+      rawValue === undefined
         ? null
-        : isBigInt && typeof rawFieldValue === "bigint"
-          ? bigintToDecimalString(rawFieldValue, bigIntScale)
-          : (rawFieldValue as number),
+        : isBigInt && typeof rawValue === "bigint"
+          ? bigintToDecimalString(rawValue, bigIntScale)
+          : (rawValue as number),
     disabled,
     readOnly,
     required,
@@ -502,29 +522,29 @@ function NumberInputField({
   });
 
   const canonicalString = useMemo(() => {
-    if (rawFieldValue === undefined) return "";
-    if (isBigInt && typeof rawFieldValue === "bigint") {
-      return bigintToDecimalString(rawFieldValue, bigIntScale);
+    if (rawValue === undefined) return "";
+    if (isBigInt && typeof rawValue === "bigint") {
+      return bigintToDecimalString(rawValue, bigIntScale);
     }
-    if (!isBigInt && typeof rawFieldValue === "number") {
-      return String(rawFieldValue);
+    if (!isBigInt && typeof rawValue === "number") {
+      return String(rawValue);
     }
     return "";
-  }, [rawFieldValue, isBigInt, bigIntScale]);
+  }, [rawValue, isBigInt, bigIntScale]);
 
   const blurredDisplayValue = useMemo(() => {
-    if (rawFieldValue === undefined) return "";
-    if (isBigInt && typeof rawFieldValue === "bigint") {
-      const dec = bigintToDecimalString(rawFieldValue, bigIntScale);
+    if (rawValue === undefined) return "";
+    if (isBigInt && typeof rawValue === "bigint") {
+      const dec = bigintToDecimalString(rawValue, bigIntScale);
       return meta.formatter.format(
         dec as unknown as Parameters<Intl.NumberFormat["format"]>[0],
       );
     }
-    if (!isBigInt && typeof rawFieldValue === "number") {
-      return meta.formatter.format(rawFieldValue);
+    if (!isBigInt && typeof rawValue === "number") {
+      return meta.formatter.format(rawValue);
     }
     return "";
-  }, [rawFieldValue, isBigInt, bigIntScale, meta.formatter]);
+  }, [rawValue, isBigInt, bigIntScale, meta.formatter]);
 
   const handleNumericValueChange = (
     values: NumberFormatValues,
@@ -534,7 +554,7 @@ function NumberInputField({
     setDraft(values.value);
     if (isBigInt) {
       const parsed = decimalStringToBigInt(values.value, bigIntScale);
-      field.handleChange(parsed);
+      emitChange(parsed);
       return;
     }
     if (
@@ -543,12 +563,12 @@ function NumberInputField({
       values.value === "." ||
       values.value === "-."
     ) {
-      field.handleChange(undefined);
+      emitChange(undefined);
       return;
     }
     const parsed = Number(values.value);
     if (Number.isFinite(parsed)) {
-      field.handleChange(parsed);
+      emitChange(parsed);
     }
   };
 
@@ -557,24 +577,24 @@ function NumberInputField({
     setDraft(canonicalString);
   };
 
-  const handleBlur = () => {
+  const handleBlur: React.FocusEventHandler<HTMLInputElement> = (event) => {
     blurSyncRef.current = true;
     setFocused(false);
     setDraft(null);
     if (isBigInt) {
-      if (typeof rawFieldValue === "bigint") {
-        const clamped = clampBigInt(rawFieldValue, minBig, maxBig);
-        if (clamped !== rawFieldValue) {
-          field.handleChange(clamped);
+      if (typeof rawValue === "bigint") {
+        const clamped = clampBigInt(rawValue, minBig, maxBig);
+        if (clamped !== rawValue) {
+          emitChange(clamped);
         }
       }
-    } else if (typeof rawFieldValue === "number") {
-      const clamped = clampNumber(rawFieldValue, minNum, maxNum);
-      if (clamped !== rawFieldValue) {
-        field.handleChange(clamped);
+    } else if (typeof rawValue === "number") {
+      const clamped = clampNumber(rawValue, minNum, maxNum);
+      if (clamped !== rawValue) {
+        emitChange(clamped);
       }
     }
-    field.handleBlur();
+    onBlur?.(event);
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -601,7 +621,6 @@ function NumberInputField({
     className,
   );
 
-  const inputId = htmlInputId(field.form.formId, field.name);
   const useUnformattedEditing = isCurrencyNumber;
   const displayValue = !focused
     ? blurredDisplayValue
@@ -641,13 +660,12 @@ function NumberInputField({
                         customInput={DisplayInput}
                         displayValue={displayValue}
                         onSyncFocus={handleFocus}
-                        id={inputId}
-                        name={field.name}
+                        id={id}
+                        name={name}
                         placeholder={placeholder}
                         disabled={disabled}
                         readOnly={readOnly}
                         required={required}
-                        aria-invalid={isInvalid}
                         data-slot={
                           grouped
                             ? "input-group-control"

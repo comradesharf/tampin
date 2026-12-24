@@ -2,14 +2,14 @@
 // @generated from file acme/user/v1/user_service.proto (package acme.user.v1, edition 2024)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { RoleInfo, User } from "./user_pb";
-import { file_acme_user_v1_user } from "./user_pb";
-import { file_buf_validate_validate } from "../../../buf/validate/validate_pb";
-import { file_google_api_field_behavior } from "../../../google/api/field_behavior_pb";
-import { file_protovalidate_lingui_v1_options } from "../../../protovalidate/lingui/v1/options_pb";
-import type { Message } from "@bufbuild/protobuf";
+import type {GenFile, GenMessage, GenService} from "@bufbuild/protobuf/codegenv2";
+import {fileDesc, messageDesc, serviceDesc} from "@bufbuild/protobuf/codegenv2";
+import type {RoleInfo, User} from "./user_pb";
+import {file_acme_user_v1_user} from "./user_pb";
+import {file_buf_validate_validate} from "../../../buf/validate/validate_pb";
+import {file_google_api_field_behavior} from "../../../google/api/field_behavior_pb";
+import {file_protovalidate_lingui_v1_options} from "../../../protovalidate/lingui/v1/options_pb";
+import type {Message} from "@bufbuild/protobuf";
 
 /**
  * Describes the file acme/user/v1/user_service.proto.
