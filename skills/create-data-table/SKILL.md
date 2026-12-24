@@ -31,7 +31,7 @@ const sortFields = {
 } as const satisfies SortFieldMap;
 ```
 
-2. Validate the `order_by` route search parameter with `readOrder`:
+2. Validate the `order_by` route search parameter with `readOrder` (supports comma-separated multi-column AIP-132 values; invalid or duplicate clauses are dropped):
 
 ```ts
 export const Route = createFileRoute("/data-table")({
@@ -42,31 +42,31 @@ export const Route = createFileRoute("/data-table")({
 });
 ```
 
-3. Define columns at module scope or in `useMemo` with `createAppColumnHelper<Row>()`. Use `header: ({ header }) => <header.ColumnHeader title={<Trans>…</Trans>} />` for headers.
+3. Define columns at module scope or in `useMemo` with `createAppColumnHelper<Row>()`. Write plain headers such as `header: () => <Trans>…</Trans>` (or strings); `routerSortingFeature` automatically wraps sortable leaf column headers with `ColumnHeader`.
    - Set `enableSorting: true` explicitly on `columnHelper.display` columns (TanStack Table disables sorting on display columns by default).
-   - Set `enableSorting: false` on `columnHelper.accessor` columns that should not be sortable (`ColumnHeader` renders plain text without a dropdown menu).
-4. Convert the URL `order_by` value to `SortingState` with `orderByToSortingState(order_by, sortFields)` and pass `orderBy: order_by ?? ""` to Connect Query:
+   - Set `enableSorting: false` on `columnHelper.accessor` columns that should not be sortable (they render plain header content without a dropdown menu).
+   - Group columns are not wrapped. `ColumnHeader` remains registered on `headerComponents` for custom layouts.
+4. Pass `orderBy: order_by ?? ""` from `Route.useSearch()` to Connect Query:
    - **Paginated**: use `useInfiniteQuery` with `pageParamKey` and `getNextPageParam`, and flatten `query.data?.pages` in `useMemo`.
    - **Unpaginated**: use `useQuery` and read the list directly from `query.data`.
-5. Create the table with `useAppTable({ data, columns, state: { sorting }, onSortingChange, ... })`. Update the URL search param in `onSortingChange` using `sortingStateToOrderBy`:
+5. Create the table with `useAppTable({ data, columns, routerSorting: { fields }, ... })`. `useAppTable` reads the sorting search param via `useSearch` and updates it via `useNavigate` automatically (defaults to `searchParam: "order_by"` and `replace: true`, with optional `resetScroll`):
 
 ```ts
 const table = useAppTable({
   data: rows,
   columns,
-  state: { sorting },
-  onSortingChange: (updater) => {
-    const nextOrderBy = sortingStateToOrderBy(updater, sorting, sortFields);
-    void navigate({
-      search: (prev) => ({ ...prev, order_by: nextOrderBy }),
-      replace: true,
-    });
+  routerSorting: {
+    fields: sortFields,
+    // Optional overrides:
+    // searchParam: "order_by",
+    // replace: true,
+    // resetScroll: false,
   },
   meta: { query }, // omit for unpaginated tables
 });
 ```
 
-Rows default to `row.id ?? String(index)` as their ID; pass `getRowId` (for example `getRowId: (row) => String(row.role)`) when rows lack an `id` field. Manual sorting (`manualSorting: true`) and `aria-sort` on `<TableHead>` are built into `DataTable`. `ColumnHeader` renders a dropdown menu with `Asc`, `Desc`, and `Clear` actions.
+Rows default to `row.id ?? String(index)` as their ID; pass `getRowId` (for example `getRowId: (row) => String(row.role)`) when rows lack an `id` field. Manual sorting (`manualSorting: true`), `routerSortingFeature`, and `aria-sort` on `<TableHead>` are built into `DataTable`. `ColumnHeader` renders a dropdown menu with multi-sort `Asc`, `Desc` (preserving other sorted columns), and `Clear` (removing only that column) actions.
 
 6. Render `DataTable` inside `table.AppTable`:
 

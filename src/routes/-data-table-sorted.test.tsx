@@ -114,16 +114,24 @@ test("sorted data table updates AIP-132 order_by and aria-sort from column heade
   await expect.element(usersHeader).toHaveAttribute("aria-sort", "descending");
   expect(requestedOrders).toContain("user_count desc");
 
-  await page.getByRole("button", { name: "Users" }).click();
-  await page.getByRole("menuitem", { name: "Clear" }).click();
-
-  await expect.element(usersHeader).not.toHaveAttribute("aria-sort");
-  expect(requestedOrders.at(-1)).toBe("");
-
   const nameHeader = page.getByRole("columnheader", { name: "Name" });
   await page.getByRole("button", { name: "Name" }).click();
   await page.getByRole("menuitem", { name: "Asc" }).click();
 
+  await expect.element(usersHeader).toHaveAttribute("aria-sort", "descending");
   await expect.element(nameHeader).toHaveAttribute("aria-sort", "ascending");
-  expect(requestedOrders).toContain("name");
+  expect(requestedOrders).toContain("user_count desc,name");
+
+  await page.getByRole("button", { name: "Users" }).click();
+  await page.getByRole("menuitem", { name: "Clear" }).click();
+
+  await expect.element(usersHeader).not.toHaveAttribute("aria-sort");
+  await expect.element(nameHeader).toHaveAttribute("aria-sort", "ascending");
+  expect(requestedOrders.at(-1)).toBe("name");
+
+  await page.getByRole("button", { name: "Name" }).click();
+  await page.getByRole("menuitem", { name: "Clear" }).click();
+
+  await expect.element(nameHeader).not.toHaveAttribute("aria-sort");
+  expect(requestedOrders.at(-1)).toBe("");
 });

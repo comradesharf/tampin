@@ -17,12 +17,7 @@ import {
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import {
-  type SortFieldMap,
-  orderByToSortingState,
-  readOrder,
-  sortingStateToOrderBy,
-} from "@/lib/table-sorting";
+import { type SortFieldMap, readOrder } from "@/lib/table-sorting";
 import { Role, type RoleInfo } from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 
@@ -44,14 +39,8 @@ const columnHelper = createAppColumnHelper<RoleInfo>();
 function RouteComponent() {
   const { t } = useLingui();
   const { order_by } = Route.useSearch();
-  const navigate = Route.useNavigate();
   const [simulateEmpty, setSimulateEmpty] = useState(false);
   const [simulateError, setSimulateError] = useState(false);
-
-  const sorting = useMemo(
-    () => orderByToSortingState(order_by, sortFields),
-    [order_by],
-  );
 
   const query = useQuery(UserService.method.listRoles, {
     orderBy: order_by ?? "",
@@ -68,29 +57,21 @@ function RouteComponent() {
     () =>
       columnHelper.columns([
         columnHelper.accessor("name", {
-          header: ({ header }) => (
-            <header.ColumnHeader title={<Trans>Name</Trans>} />
-          ),
+          header: () => <Trans>Name</Trans>,
           cell: (info) => info.getValue(),
         }),
         columnHelper.accessor("role", {
-          header: ({ header }) => (
-            <header.ColumnHeader title={<Trans>Role</Trans>} />
-          ),
+          header: () => <Trans>Role</Trans>,
           cell: (info) =>
             info.getValue() === Role.ADMIN ? "ROLE_ADMIN" : "ROLE_USER",
         }),
         columnHelper.accessor("description", {
           enableSorting: false,
-          header: ({ header }) => (
-            <header.ColumnHeader title={<Trans>Description</Trans>} />
-          ),
+          header: () => <Trans>Description</Trans>,
           cell: (info) => info.getValue(),
         }),
         columnHelper.accessor("userCount", {
-          header: ({ header }) => (
-            <header.ColumnHeader title={<Trans>Users</Trans>} />
-          ),
+          header: () => <Trans>Users</Trans>,
           cell: (info) => info.getValue(),
         }),
       ]),
@@ -101,15 +82,8 @@ function RouteComponent() {
     data: rows,
     columns,
     getRowId: (row) => String(row.role),
-    state: {
-      sorting,
-    },
-    onSortingChange: (updater) => {
-      const nextOrderBy = sortingStateToOrderBy(updater, sorting, sortFields);
-      void navigate({
-        search: (prev) => ({ ...prev, order_by: nextOrderBy }),
-        replace: true,
-      });
+    routerSorting: {
+      fields: sortFields,
     },
   });
 

@@ -2,16 +2,67 @@ import type { SortingState, Updater } from "@tanstack/react-table";
 
 export type SortFieldMap = Readonly<Record<string, string>>;
 
+interface ParsedOrderClause {
+  id: string;
+  field: string;
+  desc: boolean;
+}
+
+function parseOrderClause(
+  clause: string,
+  fields: SortFieldMap,
+): ParsedOrderClause | undefined {
+  const trimmed = clause.trim();
+  if (!trimmed) {
+    return undefined;
+  }
+  const isDesc = trimmed.endsWith(" desc");
+  const field = isDesc ? trimmed.slice(0, -" desc".length).trim() : trimmed;
+  if (!field) {
+    return undefined;
+  }
+  const entry = Object.entries(fields).find(([, f]) => f === field);
+  if (!entry) {
+    return undefined;
+  }
+  return { id: entry[0], field, desc: isDesc };
+}
+
+function formatOrderClause(field: string, desc: boolean): string {
+  return desc ? `${field} desc` : field;
+}
+
+function parseValidOrderClauses(
+  value: string,
+  fields: SortFieldMap,
+): ParsedOrderClause[] {
+  const seen = new Set<string>();
+  const clauses: ParsedOrderClause[] = [];
+
+  for (const part of value.split(",")) {
+    const parsed = parseOrderClause(part, fields);
+    if (!parsed || seen.has(parsed.field)) {
+      continue;
+    }
+    seen.add(parsed.field);
+    clauses.push(parsed);
+  }
+
+  return clauses;
+}
+
 export function readOrder(
   value: unknown,
   fields: SortFieldMap,
 ): string | undefined {
-  return typeof value === "string" &&
-    Object.values(fields).some(
-      (field) => value === field || value === `${field} desc`,
-    )
-    ? value
-    : undefined;
+  if (typeof value !== "string") {
+    return undefined;
+  }
+  const clauses = parseValidOrderClauses(value, fields);
+  if (clauses.length === 0) {
+    return undefined;
+  }
+  return clauses.map((c) => formatOrderClause(c.field, c.desc)).join(",");
 }
 
 export function orderByToSortingState(
@@ -21,13 +72,10 @@ export function orderByToSortingState(
   if (!orderBy) {
     return [];
   }
-  const isDesc = orderBy.endsWith(" desc");
-  const field = isDesc ? orderBy.slice(0, -" desc".length) : orderBy;
-  const entry = Object.entries(fields).find(([, f]) => f === field);
-  if (!entry) {
-    return [];
-  }
-  return [{ id: entry[0], desc: isDesc }];
+  return parseValidOrderClauses(orderBy, fields).map((c) => ({
+    id: c.id,
+    desc: c.desc,
+  }));
 }
 
 export function sortingStateToOrderBy(
@@ -36,13 +84,17 @@ export function sortingStateToOrderBy(
   fields: SortFieldMap,
 ): string | undefined {
   const next = typeof updater === "function" ? updater(current) : updater;
-  const first = next[0];
-  if (!first) {
-    return undefined;
+  const seen = new Set<string>();
+  const parts: string[] = [];
+
+  for (const sort of next) {
+    const field = fields[sort.id];
+    if (!field || seen.has(field)) {
+      continue;
+    }
+    seen.add(field);
+    parts.push(formatOrderClause(field, sort.desc));
   }
-  const field = fields[first.id];
-  if (!field) {
-    return undefined;
-  }
-  return first.desc ? `${field} desc` : field;
+
+  return parts.length > 0 ? parts.join(",") : undefined;
 }

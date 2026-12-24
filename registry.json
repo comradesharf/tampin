@@ -565,9 +565,10 @@
       "name": "data-table",
       "type": "registry:component",
       "title": "Data table",
-      "description": "TanStack Table v9 DataTable component with manual server-side sorting (ColumnHeader, aria-sort), AIP-132 order_by helpers, infinite pagination loader, fetch-next error alert, and customizable empty state.",
+      "description": "TanStack Table v9 DataTable component with router-synced multi-column sorting (routerSortingFeature, auto-wrapped ColumnHeader, aria-sort), AIP-132 order_by helpers, infinite pagination loader, fetch-next error alert, and customizable empty state.",
       "dependencies": [
         "@lingui/react",
+        "@tanstack/react-router",
         "@tanstack/react-table@^9.3.5",
         "cn@^0.5.2",
         "lucide-react"

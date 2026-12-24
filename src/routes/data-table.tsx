@@ -16,12 +16,7 @@ import {
 } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import {
-  type SortFieldMap,
-  orderByToSortingState,
-  readOrder,
-  sortingStateToOrderBy,
-} from "@/lib/table-sorting";
+import { type SortFieldMap, readOrder } from "@/lib/table-sorting";
 import { Role, type User } from "@/proto/acme/user/v1/user_pb";
 import { UserService } from "@/proto/acme/user/v1/user_service_pb";
 
@@ -50,14 +45,8 @@ const currencyFormatter = new Intl.NumberFormat("en-US", {
 function RouteComponent() {
   const { t } = useLingui();
   const { order_by } = Route.useSearch();
-  const navigate = Route.useNavigate();
   const [simulateEmpty, setSimulateEmpty] = useState(false);
   const [simulateError, setSimulateError] = useState(false);
-
-  const sorting = useMemo(
-    () => orderByToSortingState(order_by, sortFields),
-    [order_by],
-  );
 
   const query = useInfiniteQuery(
     UserService.method.listUsers,
@@ -81,22 +70,16 @@ function RouteComponent() {
         columnHelper.display({
           id: "name",
           enableSorting: true,
-          header: ({ header }) => (
-            <header.ColumnHeader title={<Trans>Name</Trans>} />
-          ),
+          header: () => <Trans>Name</Trans>,
           cell: ({ row }) =>
             `${row.original.firstName} ${row.original.lastName}`.trim(),
         }),
         columnHelper.accessor("email", {
-          header: ({ header }) => (
-            <header.ColumnHeader title={<Trans>Email</Trans>} />
-          ),
+          header: () => <Trans>Email</Trans>,
           cell: (info) => info.getValue(),
         }),
         columnHelper.accessor("role", {
-          header: ({ header }) => (
-            <header.ColumnHeader title={<Trans>Role</Trans>} />
-          ),
+          header: () => <Trans>Role</Trans>,
           cell: (info) =>
             info.getValue() === Role.ADMIN ? (
               <Trans>Admin</Trans>
@@ -105,16 +88,12 @@ function RouteComponent() {
             ),
         }),
         columnHelper.accessor("isVerified", {
-          header: ({ header }) => (
-            <header.ColumnHeader title={<Trans>Verified</Trans>} />
-          ),
+          header: () => <Trans>Verified</Trans>,
           cell: (info) =>
             info.getValue() ? <Trans>Yes</Trans> : <Trans>No</Trans>,
         }),
         columnHelper.accessor("savingsAmount", {
-          header: ({ header }) => (
-            <header.ColumnHeader title={<Trans>Savings</Trans>} />
-          ),
+          header: () => <Trans>Savings</Trans>,
           cell: (info) => currencyFormatter.format(info.getValue()),
         }),
       ]),
@@ -124,15 +103,8 @@ function RouteComponent() {
   const table = useAppTable({
     data: rows,
     columns,
-    state: {
-      sorting,
-    },
-    onSortingChange: (updater) => {
-      const nextOrderBy = sortingStateToOrderBy(updater, sorting, sortFields);
-      void navigate({
-        search: (prev) => ({ ...prev, order_by: nextOrderBy }),
-        replace: true,
-      });
+    routerSorting: {
+      fields: sortFields,
     },
     meta: {
       query: {

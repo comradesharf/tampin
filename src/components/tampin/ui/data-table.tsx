@@ -1,21 +1,45 @@
 import {
   type AppReactTable,
+  type CellData,
+  type Column,
+  type ColumnDef,
   createTableHook,
+  type HeaderContext,
   metaHelper,
   type RowData,
   rowSortingFeature,
+  type SortingState,
+  Subscribe,
+  type Table as TanStackTable,
+  type TableFeature,
+  type TableFeatures,
   tableFeatures,
   type TableState,
+  type Updater,
 } from "@tanstack/react-table";
-import { Activity, type ReactNode, useEffect, useRef } from "react";
-import { Trans } from "@lingui/react/macro";
+import { useNavigate, useSearch } from "@tanstack/react-router";
+import { cn } from "cn";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
   ChevronsUpDownIcon,
   XIcon,
 } from "lucide-react";
-import { cn } from "cn";
+import {
+  Activity,
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
+import { Trans } from "@lingui/react/macro";
+import {
+  type SortFieldMap,
+  orderByToSortingState,
+  readOrder,
+  sortingStateToOrderBy,
+} from "@/lib/table-sorting";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -34,6 +58,229 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
+export interface RouterSortingOptions {
+  /** Sort field mapping from TanStack Table column IDs to AIP-132 field names. */
+  fields: SortFieldMap;
+  /** Search param key to read and update. Defaults to `"order_by"`. */
+  searchParam?: string;
+  /** Replace the current history entry. Defaults to `true`. */
+  replace?: boolean;
+  /** Reset scroll position on sort navigation. Optional, forwarded when set. */
+  resetScroll?: boolean;
+}
+
+export interface TableOptions_RouterSorting {
+  routerSorting?: RouterSortingOptions;
+}
+
+declare module "@tanstack/react-table" {
+  interface Plugins {
+    routerSortingFeature: typeof routerSortingFeature;
+  }
+
+  interface FeatureSlotPrereqs {
+    routerSortingFeature: "rowSortingFeature";
+  }
+
+  interface TableOptions_FeatureMap<
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    TFeatures extends TableFeatures,
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    TData extends RowData,
+  > {
+    routerSortingFeature: TableOptions_RouterSorting;
+  }
+}
+
+export interface SortableColumn {
+  id: string;
+  getCanSort: () => boolean;
+  toggleSorting: (desc?: boolean, isMulti?: boolean) => void;
+  clearSorting: () => void;
+}
+
+interface BaseColumnHeaderProps<
+  TFeatures extends TableFeatures = TableFeatures,
+  TData extends RowData = RowData,
+> {
+  table: TanStackTable<TFeatures, TData>;
+  column: SortableColumn;
+  title: ReactNode;
+  className?: string;
+}
+
+function BaseColumnHeader<
+  TFeatures extends TableFeatures,
+  TData extends RowData,
+>({
+  table,
+  column,
+  title,
+  className,
+}: BaseColumnHeaderProps<TFeatures, TData>) {
+  if (!column.getCanSort()) {
+    return <div className={cn(className)}>{title}</div>;
+  }
+
+  return (
+    <Subscribe
+      source={table.store}
+      selector={(state) => {
+        const sorting = (state as { sorting?: SortingState }).sorting;
+        const columnSort = sorting?.find((s) => s.id === column.id);
+        return columnSort ? (columnSort.desc ? "desc" : "asc") : false;
+      }}
+    >
+      {(sorted) => (
+        <div className={cn("flex items-center gap-2", className)}>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="-ml-3 h-8 data-open:bg-accent"
+                />
+              }
+            >
+              <span>{title}</span>
+              {sorted === "desc" ? (
+                <ArrowDownIcon />
+              ) : sorted === "asc" ? (
+                <ArrowUpIcon />
+              ) : (
+                <ChevronsUpDownIcon />
+              )}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuItem
+                onClick={() => column.toggleSorting(false, true)}
+              >
+                <ArrowUpIcon />
+                <Trans>Asc</Trans>
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => column.toggleSorting(true, true)}
+              >
+                <ArrowDownIcon />
+                <Trans>Desc</Trans>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                disabled={!sorted}
+                onClick={() => column.clearSorting()}
+              >
+                <XIcon />
+                <Trans>Clear</Trans>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      )}
+    </Subscribe>
+  );
+}
+
+const WRAPPED_HEADER = Symbol("routerSorting.wrappedHeader");
+
+function wrapSortableHeader<
+  TFeatures extends TableFeatures,
+  TData extends RowData,
+  TValue extends CellData,
+>(column: Column<TFeatures, TData, TValue>) {
+  if (column.columns.length > 0) {
+    return;
+  }
+
+  const rawHeader = column.columnDef.header;
+  if (typeof rawHeader === "function" && WRAPPED_HEADER in rawHeader) {
+    return;
+  }
+
+  const wrapped = (context: HeaderContext<TFeatures, TData, TValue>) => {
+    const title =
+      typeof rawHeader === "function"
+        ? rawHeader(context)
+        : (rawHeader ?? context.column.id);
+
+    const sortableColumn = context.column as unknown as SortableColumn;
+    if (!sortableColumn.getCanSort()) {
+      return title;
+    }
+
+    return (
+      <BaseColumnHeader
+        table={context.table}
+        column={sortableColumn}
+        title={title}
+      />
+    );
+  };
+
+  Object.defineProperty(wrapped, WRAPPED_HEADER, { value: true });
+
+  column.columnDef = {
+    ...column.columnDef,
+    header: wrapped,
+  } as ColumnDef<TFeatures, TData, TValue>;
+}
+
+export function useRouterSorting(config: RouterSortingOptions | undefined): {
+  sorting: SortingState | undefined;
+  onSortingChange: ((updater: Updater<SortingState>) => void) | undefined;
+} {
+  const navigate = useNavigate();
+  const paramKey = config?.searchParam ?? "order_by";
+  const rawOrder = useSearch({
+    strict: false,
+    select: (search) => (search as Record<string, unknown>)[paramKey],
+  });
+
+  const sorting = useMemo(() => {
+    if (!config) {
+      return undefined;
+    }
+    const orderBy = readOrder(rawOrder, config.fields);
+    return orderByToSortingState(orderBy, config.fields);
+  }, [config, rawOrder]);
+
+  const onSortingChange = useCallback(
+    (updater: Updater<SortingState>) => {
+      if (!config) {
+        return;
+      }
+      const nextOrderBy = sortingStateToOrderBy(
+        updater,
+        sorting ?? [],
+        config.fields,
+      );
+
+      void navigate({
+        search: ((prev: Record<string, unknown>) => ({
+          ...prev,
+          [paramKey]: nextOrderBy,
+        })) as never,
+        replace: config.replace ?? true,
+        ...(config.resetScroll !== undefined
+          ? { resetScroll: config.resetScroll }
+          : {}),
+      });
+    },
+    [config, navigate, paramKey, sorting],
+  );
+
+  return {
+    sorting,
+    onSortingChange: config ? onSortingChange : undefined,
+  };
+}
+
+export const routerSortingFeature: TableFeature = {
+  initColumnInstanceData(column) {
+    wrapSortableHeader(column);
+  },
+};
+
 export interface TableMeta {
   query?: {
     hasNextPage: boolean;
@@ -47,6 +294,7 @@ export interface TableMeta {
 const features = tableFeatures({
   tableMeta: metaHelper<TableMeta>(),
   rowSortingFeature,
+  routerSortingFeature,
 });
 
 export type DataTableFeatures = typeof features;
@@ -122,60 +370,13 @@ function ColumnHeader({ title, className }: ColumnHeaderProps) {
   const table = useTableContext();
   const { column } = useHeaderContext();
 
-  if (!column.getCanSort()) {
-    return <div className={cn(className)}>{title}</div>;
-  }
-
   return (
-    <table.Subscribe
-      selector={(state) => {
-        const columnSort = state.sorting?.find((s) => s.id === column.id);
-        return columnSort ? (columnSort.desc ? "desc" : "asc") : false;
-      }}
-    >
-      {(sorted) => (
-        <div className={cn("flex items-center gap-2", className)}>
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="-ml-3 h-8 data-open:bg-accent"
-                />
-              }
-            >
-              <span>{title}</span>
-              {sorted === "desc" ? (
-                <ArrowDownIcon />
-              ) : sorted === "asc" ? (
-                <ArrowUpIcon />
-              ) : (
-                <ChevronsUpDownIcon />
-              )}
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              <DropdownMenuItem onClick={() => column.toggleSorting(false)}>
-                <ArrowUpIcon />
-                <Trans>Asc</Trans>
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => column.toggleSorting(true)}>
-                <ArrowDownIcon />
-                <Trans>Desc</Trans>
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem
-                disabled={!sorted}
-                onClick={() => column.clearSorting()}
-              >
-                <XIcon />
-                <Trans>Clear</Trans>
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      )}
-    </table.Subscribe>
+    <BaseColumnHeader
+      table={table}
+      column={column}
+      title={title}
+      className={className}
+    />
   );
 }
 
@@ -190,7 +391,7 @@ const tableComponents = {
 
 export const {
   createAppColumnHelper,
-  useAppTable,
+  useAppTable: useBaseAppTable,
   useTableContext,
   useCellContext,
   useHeaderContext,
@@ -202,6 +403,28 @@ export const {
   headerComponents,
   tableComponents,
 });
+
+export const useAppTable: typeof useBaseAppTable = (tableOptions, selector) => {
+  const { sorting, onSortingChange } = useRouterSorting(
+    tableOptions.routerSorting,
+  );
+
+  const mergedOptions = useMemo(() => {
+    if (!onSortingChange) {
+      return tableOptions;
+    }
+    return {
+      ...tableOptions,
+      state: {
+        ...(sorting !== undefined ? { sorting } : {}),
+        ...tableOptions.state,
+      },
+      onSortingChange: tableOptions.onSortingChange ?? onSortingChange,
+    };
+  }, [tableOptions, sorting, onSortingChange]);
+
+  return useBaseAppTable(mergedOptions, selector);
+};
 
 export interface DataTableProps<
   TData extends RowData,
